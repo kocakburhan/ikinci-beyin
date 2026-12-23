@@ -1,0 +1,302 @@
+/* Sayfa birleştirmesinin kendi sınıfları (sahibi müdür). Renkler --tk-* değişkenlerinden. */
+
+.tekrar-kart-alani {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.tekrar-kart-alani > .tekrar-kagit {
+  width: 100%;
+  /* Uzun içerik kart içinde kayar; derece düğmeleri ekranda kalır. */
+  max-height: max(425px, calc(100dvh - 230px));
+}
+
+.tekrar-odak .tekrar-kart-alani > .tekrar-kagit {
+  max-height: none;
+}
+
+.tekrar-durum-metni {
+  margin: auto;
+  color: var(--tk-soluk);
+  font-weight: 700;
+}
+
+.tekrar-islem-hatasi {
+  margin: 4px 0 0;
+  color: var(--tk-pembe);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tekrar-alt-sayi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tekrar-soluk {
+  color: var(--tk-soluk);
+}
+
+/* Dar ekranda ders seçimi kartın hemen üstünde de erişilebilir. */
+.tekrar-ders-secici-dar {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  .tekrar-ders-secici-dar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -8px 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tk-soluk);
+  }
+
+  .tekrar-ders-secici-dar select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--tk-cizgi);
+    border-radius: 12px;
+    background: var(--tk-kutu);
+    color: var(--tk-metin);
+    font: inherit;
+  }
+
+  .tekrar-odak .tekrar-ders-secici-dar {
+    display: none;
+  }
+}
+
+/* Diyalog içerikleri */
+.tekrar-diyalog-ust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tekrar-diyalog-ust h2 {
+  margin: 0;
+  font-size: 21px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tekrar-diyalog .tekrar-diyalog-metin {
+  margin: 12px 0;
+}
+
+.tekrar-diyalog-alt-baslik {
+  margin: 14px 0 0;
+  font-size: 18px;
+  color: var(--tk-metin);
+}
+
+.tekrar-diyalog-cevap {
+  margin: 10px 0;
+  color: var(--tk-metin);
+  font-weight: 700;
+}
+
+.tekrar-okuma {
+  font-family: var(--font-okuma, 'Literata', Georgia, serif);
+}
+
+.tekrar-diyalog-eylemler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tekrar-diyalog .tekrar-dugme-birincil {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.tekrar-diyalog a {
+  color: var(--tk-pembe);
+}
+
+.tekrar-kisayollar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  margin: 16px 0 6px;
+  align-items: center;
+}
+
+.tekrar-kisayollar dt,
+.tekrar-kisayollar dd {
+  margin: 0;
+}
+
+.tekrar-kisayollar kbd {
+  display: inline-block;
+  min-width: 28px;
+  padding: 3px 7px;
+  border: 1px solid var(--tk-cizgi);
+  border-radius: 7px;
+  background: var(--tk-tint);
+  color: var(--tk-metin);
+  font: 800 12px var(--font-arayuz, 'Nunito', sans-serif);
+  text-align: center;
+}
+
+.tekrar-liste {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.tekrar-liste-satir {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--tk-cizgi);
+  color: var(--tk-metin);
+}
+
+.tekrar-liste-satir > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.tekrar-derece-etiketi {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--tk-metin);
+  background: color-mix(in srgb, var(--tk-derece-g) 22%, transparent);
+}
+
+.tekrar-derece-1 { --tk-derece-g: var(--tk-g1); }
+.tekrar-derece-2 { --tk-derece-g: var(--tk-g2); }
+.tekrar-derece-3 { --tk-derece-g: var(--tk-g3); }
+.tekrar-derece-4 { --tk-derece-g: var(--tk-g4); }
+
+.tekrar-bitis-dereceler {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.tekrar-bitis img,
+.tekrar-bitis .maskot {
+  width: 130px;
+}
+
+/* Kart değişiminde odak, ekran okuyucu için soruya taşınır; görsel halka gerekmez. */
+.tekrar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tekrar-form-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--tk-soluk);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tekrar-form-alan textarea,
+.tekrar-form-alan input,
+.tekrar-form-alan select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--tk-cizgi);
+  border-radius: 12px;
+  background: var(--tk-kutu);
+  color: var(--tk-metin);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tekrar-form-alan textarea {
+  resize: vertical;
+}
+
+.tekrar-form-alan textarea:focus-visible,
+.tekrar-form-alan input:focus-visible,
+.tekrar-form-alan select:focus-visible {
+  outline: 3px solid var(--tk-odak);
+  outline-offset: 2px;
+}
+
+.tekrar-form-hata {
+  color: var(--tk-pembe) !important;
+}
+
+.tekrar-form-guncel {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid var(--tk-cizgi);
+  border-radius: 16px;
+  background: var(--tk-zemin);
+}
+
+.tekrar-dugme-tehlike {
+  background: var(--tk-d1);
+}
+
+.tekrar-dugme-tehlike:hover:not(:disabled) {
+  background: var(--tk-d1);
+  filter: brightness(1.08);
+}
+
+.tekrar-kart-soru[data-kart-baslik]:focus,
+.tekrar-kart-soru[data-kart-baslik]:focus-visible {
+  outline: none;
+}
+
+.tekrar-hafta-ozet b {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--tk-metin);
+  margin-right: 4px;
+}
+
+/* Uzun soru: yazı küçülür, kart içinde kayar; düğmeler her zaman görünür kalır. */
+.tekrar-kart-yuz--uzun.tekrar-kart-yuz--soru .tekrar-kart-soru .ib-okuyucu {
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+  text-wrap: pretty;
+}
+
+@media (max-width: 650px) {
+  .tekrar-kart-alani > .tekrar-kagit {
+    /* Üst başlık, oturum satırı, ders seçici ve alt gezinme çubuğu düşülür. */
+    max-height: max(340px, calc(100dvh - 380px));
+    min-height: 340px;
+  }
+
+  .tekrar-odak .tekrar-kart-alani > .tekrar-kagit {
+    max-height: calc(100dvh - 120px);
+  }
+}
+
+.tekrar-kart-yuz--uzun.tekrar-kart-yuz--cevap .tekrar-kart-soru .ib-okuyucu {
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}

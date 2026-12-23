@@ -1,0 +1,81 @@
+{
+  "kota": {
+    "bes_saatlik": { "kalan_yuzde": 80, "sifirlanma_zamani": 1800000000 },
+    "haftalik": { "kalan_yuzde": 70 }
+  },
+  "adimlar": [
+    {
+      "eslesme": "Osmanlı arşivleri",
+      "arac_adimlari": [
+        "Arşiv kataloğu taranıyor",
+        "Defter tasnifleri inceleniyor"
+      ],
+      "metin_parcalari": [
+        "Osmanlı arşivlerinde ",
+        "tahrir defterleri temel kaynaktır."
+      ],
+      "gecikme_ms": 350,
+      "dosyalar": [
+        {
+          "yol": "projeler/e2e-tarih/arsiv-notu.md",
+          "metin": "# Osmanlı Arşivleri\n\nTahrir defterleri iktisadi ve demografik temel kaynaktır.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Uzun analiz",
+      "arac_adimlari": [
+        "Kaynaklar toplanıyor",
+        "Dizin hazırlanıyor",
+        "Karşılaştırma yapılıyor"
+      ],
+      "metin_parcalari": [
+        "Birinci bölüm hazırlanıyor. ",
+        "İkinci bölüm ekleniyor. ",
+        "Sonuç yazılıyor."
+      ],
+      "gecikme_ms": 900
+    },
+    {
+      "eslesme": "Hata üret",
+      "hata": "Örnek model hatası oluştu",
+      "gecikme_ms": 50
+    },
+    {
+      "eslesme": "Kota düşük",
+      "kota": {
+        "bes_saatlik": { "kalan_yuzde": 12, "sifirlanma_zamani": 1800000000 },
+        "haftalik": { "kalan_yuzde": 45 }
+      },
+      "metin_parcalari": ["Kota düşükken kısa yanıt."],
+      "gecikme_ms": 50
+    },
+    {
+      "eslesme": "Kota doldu",
+      "kota": {
+        "bes_saatlik": { "kalan_yuzde": 0, "sifirlanma_zamani": 1800000000 }
+      }
+    },
+    {
+      "eslesme": "Hızlı mesaj",
+      "metin_parcalari": ["Kısa yanıt."],
+      "gecikme_ms": 0
+    },
+    {
+      "eslesme": "Arşiv notunu güncelle",
+      "metin_parcalari": ["Arşiv notunu güncelledim."],
+      "gecikme_ms": 50,
+      "dosyalar": [
+        {
+          "yol": "projeler/e2e-tarih/arsiv-notu.md",
+          "metin": "# Osmanlı Arşivleri\n\nTahrir defterleri ve mühimme defterleri.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Harita sorusu",
+      "metin_parcalari": ["Harita dalları dengeli görünüyor."],
+      "gecikme_ms": 50
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "Okuma notu hazırla",
+      "arac_adimlari": ["Okuma notunu yazıyorum"],
+      "metin_parcalari": ["Okuma notunu hazırladım.", " Proje dosyalarına kaydettim."],
+      "gecikme_ms": 850,
+      "dosyalar": [
+        {
+          "yol": "projeler/e2e-tarih/okuma.md",
+          "metin": "# Okuma\n\nKasada korunacak tarih notu.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Okuma notunu sil",
+      "arac_adimlari": ["Okuma notunu kaldırıyorum"],
+      "metin_parcalari": ["Okuma notunu kaldırdım."],
+      "dosyalar": [
+        { "yol": "projeler/e2e-tarih/okuma.md", "metin": null }
+      ]
+    }
+  ]
+}

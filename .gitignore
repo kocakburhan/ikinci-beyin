@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Node
+node_modules/
+node_modules
+dist/
+*.tsbuildinfo
+# Yerel
+.env
+*.db
+*.db-wal
+*.db-shm
+/var/
+.DS_Store
+deploy/yedek-drive/
+
+# Playwright
+/frontend/test-results/
+/frontend/playwright-report/

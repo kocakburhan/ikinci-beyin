@@ -1,0 +1,51 @@
+/* Soy ağacı bloğu: açık, sepya ve koyu okuma temalarına uyumlu */
+.ib-soy {
+  --soy-dal: var(--oku-cizgi, #f1e1e4);
+  --soy-kart-zemin: var(--oku-yuzey-yumusak, #fbf4f1);
+  --soy-kart-cizgi: var(--oku-cizgi, #f1e1e4);
+  --soy-metin: var(--oku-metin, #3a2a32);
+  --soy-vurgu: var(--oku-vurgu, #8e2c48);
+  --soy-vurgu-zemin: var(--oku-atif-zemin, #fbe3ea);
+  --soy-vurgu-metin: var(--oku-atif-metin, #8e2c48);
+  --soy-baglanti-alt: var(--oku-wiki-altcizgi, #f2bcca);
+}
+
+[data-okuma-tema='koyu'] .ib-soy {
+  --soy-dal: #5e4b53;
+  --soy-vurgu: #f2a7ba;
+}
+
+.ib-soy-kaydir {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--oku-cizgi, #f1e1e4);
+  background-color: var(--oku-yuzey, #ffffff);
+  -webkit-overflow-scrolling: touch;
+}
+
+.ib-soy-svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.ib-soy-dugum-buton {
+  cursor: pointer;
+}
+
+.ib-soy-dugum-buton:focus-visible {
+  outline: 2px solid var(--soy-vurgu);
+  outline-offset: 2px;
+}
+
+.ib-soy-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

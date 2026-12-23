@@ -1,0 +1,11 @@
+ad: "Deniz Örnek"
+unvan: { tr: "Tarih Bölümü Lisans Öğrencisi", en: "Undergraduate Student in History" }
+kurum: { tr: "Örnek Üniversitesi", en: "Example University" }
+biyografi:
+  tr: "Cumhuriyet tarihi üzerine okuyor, araştırıyor ve yazıyorum. Bu sitede çalışmalarımdan seçtiklerimi paylaşıyorum."
+  en: "I read, research and write on the history of the Turkish Republic. This site gathers a selection of my work."
+orcid: ""
+scholar: ""
+eposta: "ornek@example.com"
+sosyal: []
+paylasim_gorseli: dosyalar/paylasim.png

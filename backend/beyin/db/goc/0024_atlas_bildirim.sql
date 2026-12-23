@@ -1,0 +1,1 @@
+ALTER TABLE bildirim_tercih ADD COLUMN atlas INTEGER NOT NULL DEFAULT 1 CHECK (atlas IN (0, 1));

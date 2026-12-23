@@ -1,0 +1,119 @@
+@keyframes tk-bildirim-pop {
+  from {
+    opacity: 0.1;
+    transform: translateY(7px);
+  }
+}
+
+.tk-bildirim-kapsayici {
+  position: fixed;
+  z-index: 60;
+  top: 15px;
+  right: 15px;
+  width: min(345px, calc(100vw - 30px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tk-bildirim-karti {
+  background: var(--tk-panel);
+  border: 1px solid var(--tk-vurgu);
+  border-radius: var(--tk-yaricap);
+  padding: 17px;
+  box-shadow: 0 22px 90px #0006;
+  animation: tk-bildirim-pop 0.24s ease-out;
+}
+
+.tk-bildirim-satir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tk-bildirim-yay {
+  justify-content: space-between;
+}
+
+.tk-bildirim-ust {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--tk-vurgu);
+}
+
+.tk-bildirim-karti h3 {
+  margin: 6px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tk-metin);
+  overflow-wrap: anywhere;
+}
+
+.tk-bildirim-metin {
+  margin: 0;
+  color: var(--tk-soluk);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.tk-bildirim-eylemler {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tk-bildirim-dugme {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: var(--tk-dokunma);
+  padding: 0 12px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 0;
+  background: none;
+  color: var(--tk-metin);
+  transition: background var(--tk-gecis), transform var(--tk-gecis), color var(--tk-gecis);
+  touch-action: manipulation;
+}
+
+.tk-bildirim-dugme:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.tk-bildirim-dugme:active {
+  transform: scale(0.97);
+}
+
+.tk-bildirim-dugme:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.tk-bildirim-kare {
+  min-width: var(--tk-dokunma);
+  padding: 0;
+}
+
+.tk-bildirim-cerceve {
+  border: 1px solid var(--tk-cizgi);
+}
+
+.tk-bildirim-ana,
+.tk-bildirim-ana:hover {
+  background: var(--tk-ana);
+  color: var(--tk-ana-uzeri);
+}
+
+.tk-bildirim-ana:hover {
+  filter: brightness(1.13);
+}

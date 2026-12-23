@@ -1,0 +1,1613 @@
+/* Takvim Hafta ve Ay görünümleri (docs/TAKVIM.md §7, KARARLAR.md §12) */
+
+/* ==========================================================================
+   Ortak: kendiliğinden çipler, öneri görünümü, sürükleme hayaleti
+   ========================================================================== */
+
+.takvim-kendiliginden {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: var(--yaricap-cip);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+
+.takvim-kendiliginden--sinav {
+  background: var(--renk-bordo);
+  color: var(--renk-bordo-uzeri);
+}
+
+.takvim-kendiliginden--teslim {
+  background: var(--renk-seftali);
+  color: var(--renk-seftali-metin);
+  border-color: var(--renk-seftali-kart-cizgi);
+}
+
+.takvim-kendiliginden--yayin {
+  background: var(--renk-yesil-kart-zemin);
+  color: var(--renk-yesil-metin);
+  border-color: var(--renk-fistik);
+}
+
+.takvim-kendiliginden:hover {
+  filter: brightness(0.96);
+}
+
+/* Öneri görünümü (HaritaKutusu / tuval.css ile aynı dil) */
+.takvim-oneri {
+  opacity: 0.6;
+  border-style: dashed !important;
+  border-width: 2px !important;
+}
+
+.takvim-tasima-eski {
+  opacity: 0.45;
+}
+
+.takvim-tasima-hayalet {
+  opacity: 0.72;
+  border: 2px dashed var(--renk-bordo) !important;
+  background: var(--renk-toz-pembe) !important;
+  color: var(--renk-toz-pembe-metin) !important;
+}
+
+.takvim-oneri-dugmeler {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.takvim-oneri-dugme {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 7px;
+  border-radius: var(--yaricap-cip);
+  border: 1px solid var(--renk-cizgi);
+  font-family: var(--font-arayuz);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.takvim-oneri-dugme--onayla {
+  background: var(--renk-onay-zemin);
+  color: var(--renk-onay-metin);
+  border-color: var(--renk-fistik);
+}
+
+.takvim-oneri-dugme--reddet {
+  background: var(--renk-yuzey);
+  color: var(--renk-hata);
+  border-color: var(--renk-cizgi);
+}
+
+.takvim-tamam {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* Sürükleme hayaleti ve hedef saat etiketi */
+.takvim-surukle-hayalet {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  transform: translate(-50%, -120%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--yaricap-dugme-kucuk);
+  background: var(--renk-bordo);
+  color: var(--renk-bordo-uzeri);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(58, 42, 50, 0.25);
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.takvim-surukle-etiket {
+  padding: 2px 7px;
+  border-radius: var(--yaricap-cip);
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Hafta Görünümü (onaylı demo: tasarim/takvim/takvim-kaynak.html)
+   ========================================================================== */
+
+.tk.tk-hafta {
+  container-type: inline-size;
+  container-name: tk-hafta;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  background: var(--tk-panel);
+  border: 0;
+  border-radius: 0;
+  color: var(--tk-metin);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Saat seçme bilgi bandı */
+.tk-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: color-mix(in srgb, var(--tk-vurgu) 9%, var(--tk-panel));
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin: 8px 14px 4px;
+  color: var(--tk-vurgu);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tk-hafta .tk-notice__kapat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tk-dokunma);
+  min-height: var(--tk-dokunma);
+  padding: 0;
+  border: 0;
+  border-radius: var(--tk-yaricap-dugme);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tk-hafta .tk-notice__kapat:hover {
+  background: var(--tk-katman);
+}
+
+.tk-hafta .tk-notice__kapat:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+/* Proje süzgeci satırı (legend) */
+.tk-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 13px;
+  padding: 6px 18px 10px;
+  flex: none;
+}
+
+.tk-legend::-webkit-scrollbar {
+  display: none;
+}
+
+.tk-hafta .tk-legend__oge,
+.tk-hafta .tk-legend__tumu {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  white-space: nowrap;
+  min-height: 29px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: var(--tk-yaricap-dugme);
+  background: transparent;
+  color: var(--tk-soluk);
+  font-family: var(--font-arayuz);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--tk-gecis), color var(--tk-gecis), opacity var(--tk-gecis);
+}
+
+.tk-hafta .tk-legend__oge:hover,
+.tk-hafta .tk-legend__tumu:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.tk-hafta .tk-legend__oge:focus-visible,
+.tk-hafta .tk-legend__tumu:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.tk-hafta .tk-legend__tumu {
+  margin-left: auto;
+  color: var(--tk-vurgu);
+}
+
+.tk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--c);
+  display: inline-block;
+  flex: none;
+}
+
+.tk-off {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+/* Gün başlıkları + tüm gün şeridi + çizelge ortak sütun ızgarası */
+.tk-days,
+.tk-week {
+  display: grid;
+  grid-template-columns: 54px repeat(7, minmax(0, 1fr));
+}
+
+.tk-hafta--dar .tk-days,
+.tk-hafta--dar .tk-week {
+  grid-template-columns: 46px repeat(3, minmax(0, 1fr));
+}
+
+.tk-days {
+  border-block: 1px solid var(--tk-cizgi);
+  flex: none;
+}
+
+.tk-days > * {
+  border-left: 1px solid var(--tk-ince);
+  min-width: 0;
+}
+
+.tk-days > :first-child {
+  border-left: 0;
+}
+
+.tk-days__kose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tk-soluk);
+}
+
+.tk-hafta .tk-day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  min-height: 0;
+  padding: 9px 7px 10px;
+  border: 0;
+  border-left: 1px solid var(--tk-ince);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tk-metin);
+  font-family: var(--font-arayuz);
+  cursor: pointer;
+  transition: background var(--tk-gecis);
+}
+
+.tk-hafta .tk-day:hover {
+  background: var(--tk-katman);
+  color: var(--tk-metin);
+}
+
+.tk-hafta .tk-day:active {
+  transform: none;
+}
+
+.tk-hafta .tk-day:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: -2px;
+}
+
+.tk-hafta .tk-day.tk-today,
+.tk-today {
+  background: color-mix(in srgb, var(--tk-vurgu) 4%, transparent);
+}
+
+.tk-day__ust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.tk-day__ust small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tk-soluk);
+}
+
+.tk-day__ust b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  border-radius: 50%;
+}
+
+.tk-day.tk-today .tk-day__ust b {
+  background: var(--tk-ana);
+  color: var(--tk-ana-uzeri);
+}
+
+/* Günlük yük çubuğu (planlanan + çalışılan ince ikinci çizgi) */
+.tk-load {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 7px 3px 0;
+  width: calc(100% - 6px);
+}
+
+.tk-load__yol {
+  display: block;
+  width: 100%;
+  height: 4px;
+  flex: none;
+  background: var(--tk-cizgi);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.tk-load__planlanan {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--tk-yuk);
+  transform-origin: left;
+  animation: tk-fill 0.4s ease-out;
+  transition: width var(--tk-gecis);
+}
+
+.tk-today .tk-load__planlanan {
+  background: var(--tk-vurgu);
+}
+
+.tk-load--asimi .tk-load__planlanan {
+  background: var(--tk-uyari);
+}
+
+.tk-load__calisilan-yol {
+  display: block;
+  width: 100%;
+  height: 2px;
+  flex: none;
+  border-radius: 5px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.tk-load__calisilan {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--tk-ton-yesil);
+  transition: width var(--tk-gecis);
+}
+
+@keyframes tk-fill {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+
+/* Tüm gün şeridi */
+.tk-all {
+  border-top: none;
+  font-size: 11px;
+  align-items: stretch;
+}
+
+.tk-all__etiket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  color: var(--tk-soluk);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tk-all__hucre {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  padding: 4px;
+  min-height: 33px;
+  gap: 4px;
+  cursor: cell;
+}
+
+.tk-all__cip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 24px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--c, var(--tk-metin));
+  background: color-mix(in srgb, var(--c, var(--tk-vurgu)) 12%, var(--tk-panel));
+  border: 0;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tk-all__cip:hover {
+  background: color-mix(in srgb, var(--c, var(--tk-vurgu)) 20%, var(--tk-panel));
+}
+
+.tk-all__cip:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.tk-all__cip--baglanti {
+  justify-content: center;
+  text-align: center;
+}
+
+.tk-all__metin {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tk-all__gorev {
+  touch-action: none;
+  cursor: grab;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.tk-all__gorev.tk-done {
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.tk-hafta .tk-all__kutu {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--c, var(--tk-vurgu));
+  border-radius: 4px;
+  background: transparent;
+  color: var(--tk-panel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+  transition: background var(--tk-gecis), color var(--tk-gecis);
+}
+
+.tk-hafta .tk-all__kutu svg {
+  width: 10px;
+  height: 10px;
+}
+
+.tk-hafta .tk-all__kutu--tamam {
+  background: var(--c, var(--tk-vurgu));
+  color: var(--tk-panel);
+}
+
+.tk-hafta .tk-all__kutu:hover {
+  background: color-mix(in srgb, var(--c, var(--tk-vurgu)) 18%, transparent);
+  color: var(--tk-panel);
+}
+
+.tk-hafta .tk-all__kutu--tamam:hover {
+  background: var(--c, var(--tk-vurgu));
+  color: var(--tk-panel);
+}
+
+.tk-hafta .tk-all__kutu:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.tk-hafta .tk-all__baslik {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-arayuz);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tk-hafta .tk-all__baslik:hover {
+  background: transparent;
+  color: inherit;
+}
+
+.tk-hafta .tk-all__baslik:active {
+  transform: none;
+}
+
+.tk-hafta .tk-all__baslik:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+/* 24 saatlik çizelge */
+.tk-timeline {
+  --saat: 56px;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.tk-week {
+  height: calc(24 * var(--saat));
+  position: relative;
+}
+
+.tk-times,
+.tk-col {
+  position: relative;
+}
+
+.tk-times span {
+  position: absolute;
+  right: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  transform: translateY(-50%);
+  color: var(--tk-soluk);
+  pointer-events: none;
+  user-select: none;
+}
+
+.tk-col {
+  border-left: 1px solid var(--tk-ince);
+  background-image: linear-gradient(var(--tk-ince) 1px, transparent 1px);
+  background-size: 100% var(--saat);
+  cursor: cell;
+  touch-action: pan-y;
+}
+
+.tk-placing .tk-col {
+  background-color: color-mix(in srgb, var(--tk-ton-yesil) 6%, transparent);
+}
+
+.tk-col--hedef {
+  background-color: color-mix(in srgb, var(--tk-vurgu) 6%, transparent);
+}
+
+/* Şimdiki saat çizgisi */
+.tk-now {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 3;
+  background: var(--tk-uyari);
+  pointer-events: none;
+}
+
+.tk-now::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: inherit;
+  transform: translate(-4px, -3px);
+}
+
+.tk-now span {
+  position: absolute;
+  right: calc(100% + 4px);
+  top: -10px;
+  font: 800 11px/20px var(--font-arayuz);
+  color: var(--tk-zemin);
+  border-radius: 5px;
+  background: var(--tk-uyari);
+  padding: 0 4px;
+}
+
+/* Zaman blokları */
+.tk-block {
+  position: absolute;
+  box-sizing: border-box;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 7px 7px 4px 9px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c, var(--tk-vurgu)) 16%, var(--tk-panel));
+  color: var(--tk-metin);
+  border: 1px solid color-mix(in srgb, var(--c, var(--tk-vurgu)) 24%, transparent);
+  border-left: 3px solid var(--c, var(--tk-vurgu));
+  overflow: hidden;
+  min-height: 0;
+  cursor: grab;
+  line-height: 1.24;
+  z-index: 1;
+  user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  container-type: inline-size;
+  container-name: tk-blok;
+  transition: background var(--tk-gecis);
+}
+
+.tk-block:hover {
+  background: color-mix(in srgb, var(--c, var(--tk-vurgu)) 24%, var(--tk-panel));
+  z-index: 4;
+}
+
+.tk-block:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+  z-index: 5;
+}
+
+.tk-block--etkinlik,
+.tk-block.tk-done {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.tk-block small {
+  font-size: 11px;
+  color: var(--c, var(--tk-vurgu));
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.tk-block small svg {
+  flex: none;
+}
+
+@container tk-blok (max-width: 96px) {
+  .tk-block small {
+    font-size: 10px;
+    gap: 3px;
+  }
+
+  .tk-block small svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@container tk-blok (max-width: 74px) {
+  .tk-block small .tk-finish {
+    display: none;
+  }
+}
+
+@container tk-blok (max-width: 48px) {
+  .tk-block small svg {
+    display: none;
+  }
+}
+
+.tk-block strong {
+  font-size: 13px;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.tk-block__proje {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--tk-soluk);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: auto;
+}
+
+.tk-block--gorev .tk-block__proje {
+  margin-bottom: 8px;
+}
+
+.tk-block__tek {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.tk-block__tasima-soru {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tk-done strong,
+.tk-done .tk-all__baslik,
+.tk-done .tk-block__tek {
+  text-decoration: line-through;
+  opacity: 0.62;
+}
+
+.tk-fade {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.tk-block.tk-short {
+  padding: 3px 5px;
+  gap: 1px;
+}
+
+.tk-block.tk-short strong {
+  font-size: 12px;
+  line-height: 1.18;
+}
+
+.tk-block.tk-tiny {
+  padding: 0 4px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 10px;
+}
+
+/* Alt kenar süre değiştirme tutamacı */
+.tk-resize {
+  position: absolute;
+  height: 15px;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  cursor: ns-resize;
+  touch-action: none;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 3px;
+}
+
+.tk-resize::after {
+  content: '';
+  height: 3px;
+  width: 22px;
+  border-radius: 4px;
+  background: var(--c, var(--tk-vurgu));
+  opacity: 0.45;
+}
+
+/* Sürükleme hayaleti ve parmak üstü etiketi */
+.tk-ghost {
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  border: 2px dashed var(--tk-vurgu);
+  background: color-mix(in srgb, var(--tk-vurgu) 15%, var(--tk-panel));
+  color: var(--tk-vurgu);
+  border-radius: 10px;
+  z-index: 6;
+  pointer-events: none;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.25;
+  padding: 6px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  box-shadow: 0 0 24px var(--tk-golge);
+  transition: top 0.06s, height 0.08s;
+  box-sizing: border-box;
+}
+
+.tk-ghost--kotu {
+  border-color: var(--tk-uyari);
+  background: var(--tk-hayalet-kotu);
+  color: var(--tk-metin);
+}
+
+.tk-draglabel {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  transform: translateX(-50%);
+  background: var(--tk-metin);
+  color: var(--tk-zemin);
+  box-shadow: 0 9px 35px var(--tk-golge);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body.tk-surukleniyor {
+  user-select: none;
+  cursor: grabbing;
+}
+
+body.tk-surukleniyor .tk-col {
+  cursor: grabbing;
+}
+
+/* Alttaki haftalık özet */
+.tk-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 15px;
+  border-top: 1px solid var(--tk-cizgi);
+  font-size: 12px;
+  color: var(--tk-soluk);
+  font-weight: 700;
+}
+
+.tk-stats__oge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tk-stats b {
+  color: var(--tk-metin);
+  font-weight: 800;
+}
+
+.tk-stats svg {
+  color: var(--tk-vurgu);
+}
+
+/* Kısa yerel bildirim */
+.tk-hafta-bildirim {
+  position: fixed;
+  z-index: 80;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tk-metin);
+  color: var(--tk-zemin);
+  padding: 10px 16px;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px var(--tk-golge);
+  font-size: 13px;
+  font-weight: 700;
+  max-width: 92vw;
+}
+
+/* Çakışma çözüm penceresi (<dialog>, demo dialog stili) */
+dialog.tk-dialog {
+  color: var(--tk-metin);
+  background: var(--tk-panel);
+  border-radius: 22px;
+  border: 1px solid var(--tk-cizgi);
+  width: min(475px, 94vw);
+  padding: 22px;
+  max-height: 90dvh;
+  box-shadow: 0 30px 90px var(--tk-golge);
+  scrollbar-width: thin;
+}
+
+dialog.tk-dialog::backdrop {
+  background: color-mix(in srgb, var(--tk-zemin) 68%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+dialog.tk-dialog[open] {
+  animation: tk-pop 0.24s ease-out;
+}
+
+@keyframes tk-pop {
+  from {
+    opacity: 0.1;
+    transform: translateY(7px);
+  }
+}
+
+.tk-dialog__ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tk-dialog__baslik {
+  margin: 0;
+  font: 600 20px/1.28 var(--font-okuma);
+  letter-spacing: -0.4px;
+  color: var(--tk-metin);
+}
+
+.tk-dialog__kapat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tk-dokunma);
+  min-height: var(--tk-dokunma);
+  padding: 0;
+  border: 0;
+  border-radius: var(--tk-yaricap-dugme);
+  background: transparent;
+  color: var(--tk-soluk);
+  cursor: pointer;
+}
+
+.tk-dialog__kapat:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.tk-dialog__kapat:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.tk-dialog__metin {
+  margin: 8px 0 16px;
+  color: var(--tk-soluk);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.tk-dialog__eylemler {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tk-dialog__dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: var(--tk-dokunma);
+  padding: 0 14px;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 1px solid var(--tk-cizgi);
+  background: transparent;
+  color: var(--tk-metin);
+  font-family: var(--font-arayuz);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--tk-gecis), color var(--tk-gecis);
+}
+
+.tk-dialog__dugme:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.tk-dialog__dugme:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.tk-dialog__dugme:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.tk-dialog__dugme--akilli {
+  border-color: color-mix(in srgb, var(--tk-vurgu) 30%, var(--tk-cizgi));
+  background: color-mix(in srgb, var(--tk-vurgu) 8%, var(--tk-panel));
+  color: var(--tk-vurgu);
+}
+
+/* Kullanılabilir genişliğe göre duyarlılık (@container tk-hafta) */
+@container tk-hafta (max-width: 720px) {
+  .tk-legend {
+    gap: 8px;
+    padding: 4px 12px 8px;
+  }
+
+  .tk-hafta .tk-legend__oge,
+  .tk-hafta .tk-legend__tumu {
+    font-size: 11px;
+  }
+
+  .tk-days,
+  .tk-week {
+    grid-template-columns: 48px repeat(7, minmax(0, 1fr));
+  }
+
+  .tk-hafta .tk-day {
+    padding: 7px 3px 8px;
+  }
+
+  .tk-day__ust {
+    gap: 3px;
+  }
+
+  .tk-day__ust small {
+    font-size: 11px;
+  }
+
+  .tk-day__ust b {
+    font-size: 15px;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+  }
+
+  .tk-times span {
+    font-size: 10px;
+    right: 6px;
+  }
+
+  .tk-block {
+    padding: 6px 5px 4px 7px;
+  }
+
+  .tk-block small {
+    font-size: 10.5px;
+  }
+
+  .tk-block strong {
+    font-size: 12px;
+  }
+
+  .tk-all__etiket {
+    font-size: 10px;
+  }
+
+  .tk-all__hucre {
+    padding: 3px;
+  }
+
+  .tk-all__cip {
+    padding: 2px 4px;
+  }
+
+  .tk-stats {
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-size: 11.5px;
+  }
+}
+
+@container tk-hafta (max-width: 579px) {
+  .tk-legend {
+    gap: 6px;
+    padding: 4px 10px 8px;
+  }
+
+  .tk-days,
+  .tk-week {
+    grid-template-columns: 46px repeat(3, minmax(0, 1fr));
+  }
+
+  .tk-hafta .tk-day {
+    padding: 7px 4px 8px;
+  }
+
+  .tk-day__ust {
+    gap: 5px;
+  }
+
+  .tk-load {
+    margin: 5px 2px 0;
+    width: calc(100% - 4px);
+  }
+
+  .tk-now span {
+    font-size: 10px;
+    right: calc(100% + 3px);
+    padding: 0 3px;
+  }
+
+  .tk-block strong {
+    font-size: 12px;
+  }
+
+  .tk-stats {
+    justify-content: space-around;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .tk-stats svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tk-stats__oge:last-child {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Ay Görünümü (docs/TAKVIM.md §9, Takvim.html monthly())
+   ========================================================================== */
+
+.takvim-ay {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+.takvim-ay__kutu {
+  background: var(--tk-panel);
+  border: 1px solid var(--tk-cizgi);
+  border-radius: var(--tk-yaricap);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.takvim-ay__hafta-baslik {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--tk-panel);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--tk-cizgi);
+}
+
+.takvim-ay__gun-adi {
+  padding: 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tk-metin);
+}
+
+.takvim-ay__izgara {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: minmax(110px, 1fr);
+  min-height: 100%;
+}
+
+.takvim-ay__hucre {
+  min-height: 110px;
+  padding: 4px;
+  border-right: 1px solid var(--tk-ince);
+  border-bottom: 1px solid var(--tk-ince);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--tk-panel);
+  transition: background var(--tk-gecis);
+  box-sizing: border-box;
+}
+
+.takvim-ay__hucre:nth-child(7n) {
+  border-right: 0;
+}
+
+.takvim-ay__hucre:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: -2px;
+}
+
+.takvim-ay__hucre--dis {
+  opacity: 0.35;
+}
+
+.takvim-ay__hucre--bugun {
+  background: color-mix(in srgb, var(--tk-vurgu) 4%, transparent);
+}
+
+.takvim-ay__hucre--secili {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+.takvim-ay__hucre--hedef {
+  background: color-mix(in srgb, var(--tk-ton-yesil) 10%, var(--tk-panel));
+  outline: 2px dashed var(--tk-vurgu);
+  outline-offset: -2px;
+}
+
+.takvim-ay__hucre-ust {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.takvim-ay .takvim-ay__gun-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tk-metin);
+  cursor: pointer;
+  transition: background var(--tk-gecis), color var(--tk-gecis);
+}
+
+.takvim-ay .takvim-ay__gun-no:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.takvim-ay .takvim-ay__gun-no:focus-visible,
+.takvim-ay .takvim-ay__fazla:focus-visible,
+.takvim-ay .takvim-ay__oge:focus-visible,
+.takvim-ay .takvim-ay__panel-dugme:focus-visible,
+.takvim-ay .takvim-ay__panel-oge-dugme:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.takvim-ay .takvim-ay__hucre--bugun .takvim-ay__gun-no {
+  background: var(--tk-ana);
+  color: var(--tk-ana-uzeri);
+  font-weight: 800;
+}
+
+.takvim-ay__satirlar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  width: 100%;
+}
+
+.takvim-ay .takvim-ay__oge {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px 5px;
+  border: 0;
+  border-left: 3px solid var(--c, var(--tk-vurgu));
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  justify-content: flex-start;
+  color: var(--c, var(--tk-vurgu));
+  background: color-mix(in srgb, var(--c, var(--tk-vurgu)) 12%, var(--tk-panel));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background var(--tk-gecis);
+}
+
+.takvim-ay__oge-saat {
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+.takvim-ay .takvim-ay__oge:hover {
+  background: color-mix(in srgb, var(--c, var(--tk-vurgu)) 20%, var(--tk-panel));
+  color: var(--c, var(--tk-vurgu));
+}
+
+.takvim-ay__oge--gorev {
+  touch-action: none;
+  cursor: grab;
+}
+
+.takvim-ay__oge--gorev:active {
+  cursor: grabbing;
+}
+
+.takvim-ay .takvim-ay__fazla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 18px;
+  padding: 1px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tk-soluk);
+  cursor: pointer;
+}
+
+.takvim-ay .takvim-ay__fazla:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+/* Mobil nokta görünümü (geniş ekranda gizli) */
+.takvim-ay__noktalar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.takvim-ay__nokta {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.takvim-ay__nokta--sinav {
+  background: var(--tk-ton-gul);
+}
+
+.takvim-ay__nokta--teslim {
+  background: var(--tk-ton-amber);
+}
+
+.takvim-ay__nokta--yayin {
+  background: var(--tk-ton-yesil);
+}
+
+.takvim-ay__nokta--etkinlik {
+  background: var(--c, var(--tk-vurgu));
+}
+
+.takvim-ay__nokta--gorev {
+  background: var(--c, var(--tk-soluk));
+}
+
+.takvim-ay__nokta--oneri {
+  background: transparent;
+  border: 1.5px dashed var(--tk-vurgu);
+  box-sizing: border-box;
+}
+
+.takvim-ay__nokta-sayi {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--tk-soluk);
+}
+
+/* Ay günü detay paneli */
+.takvim-ay__panel {
+  background: var(--tk-panel);
+  border: 1px solid var(--tk-cizgi);
+  border-radius: var(--tk-yaricap);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.takvim-ay__panel-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.takvim-ay__panel-tarih {
+  margin: 0;
+  font: 600 18px/1.28 var(--font-okuma);
+  color: var(--tk-metin);
+}
+
+.takvim-ay__panel-eylemler {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.takvim-ay .takvim-ay__panel-dugme {
+  min-height: var(--tk-dokunma);
+  padding: 0 14px;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-zemin);
+  color: var(--tk-metin);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.takvim-ay .takvim-ay__panel-dugme:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.takvim-ay .takvim-ay__panel-dugme--ekle,
+.takvim-ay .takvim-ay__panel-dugme--ekle:hover {
+  background: var(--tk-ana);
+  color: var(--tk-ana-uzeri);
+  border-color: var(--tk-ana);
+}
+
+.takvim-ay__panel-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.takvim-ay__panel-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--tk-dokunma);
+  padding: 6px 10px;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-zemin);
+  box-sizing: border-box;
+}
+
+.takvim-ay .takvim-ay__panel-oge-dugme {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tk-metin);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  justify-content: flex-start;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.takvim-ay__panel-saat {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tk-soluk);
+  flex-shrink: 0;
+}
+
+.takvim-ay__panel-bos {
+  margin: 0;
+  font-size: 13px;
+  color: var(--tk-soluk);
+}
+
+@container (max-width: 739px) {
+  .takvim-ay__hucre {
+    padding: 3px;
+  }
+
+  .takvim-ay .takvim-ay__oge {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+
+  .takvim-ay .takvim-ay__fazla {
+    font-size: 11px;
+    padding: 0 3px;
+  }
+}
+
+@container (max-width: 579px) {
+  .takvim-ay__izgara {
+    grid-auto-rows: minmax(60px, 1fr);
+  }
+
+  .takvim-ay__hucre {
+    min-height: 60px;
+    padding: 4px 3px;
+  }
+
+  .takvim-ay__satirlar {
+    display: none;
+  }
+
+  .takvim-ay__noktalar {
+    display: flex;
+  }
+
+  .takvim-ay .takvim-ay__gun-no {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    font-size: 12px;
+  }
+}
+
+
+
+/* Ay gün panelindeki görev işaret kutusu */
+.takvim-ay__panel-kutu {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--tk-ana);
+  cursor: pointer;
+}

@@ -1,0 +1,63 @@
+#!/usr/bin/env node
+
+const varliklar = {
+    "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'",
+};
+
+function tekSatir(metin) {
+    return metin.replaceAll(/[\r\n\t]+/g, " ")
+        .replaceAll(/[\x00-\x1f\x7f-\x9f]/g, "");
+}
+
+function duzMetin(metin) {
+    const etiketlerdenArinmis = metin.replaceAll(/&(?:amp|lt|gt|quot|#x27);/g, (varlik) => varliklar[varlik])
+        .replaceAll(/<!--[\s\S]*?-->|<\/?[a-z][^>]*>/gi, "");
+    return tekSatir(etiketlerdenArinmis).trim();
+}
+
+async function calistir([sorgu, ...secenekler]) {
+    const kullanim = 'Kullanım: beyin-ara "sorgu" [--tur kaynak|wiki|not|hepsi] [--sayi N]';
+    if (sorgu === "--help" && secenekler.length === 0) {
+        console.log(kullanim);
+        return;
+    }
+    if (!sorgu?.trim() || secenekler.length % 2) throw new Error(kullanim);
+
+    const sorguParametreleri = new URLSearchParams({ q: sorgu });
+    for (let i = 0; i < secenekler.length; i += 2) {
+        const [secenek, deger] = secenekler.slice(i, i + 2);
+        if (secenek === "--tur" && ["kaynak", "wiki", "not", "hepsi"].includes(deger)) {
+            sorguParametreleri.set("tur", deger);
+        } else if (secenek === "--sayi" && /^[0-9]+$/.test(deger) && Number(deger) >= 1 && Number(deger) <= 50) {
+            sorguParametreleri.set("sayi", deger);
+        } else {
+            throw new Error(kullanim);
+        }
+    }
+
+    const { BEYIN_IC_ARAMA_API_IP: ip, BEYIN_IC_ARAMA_ANAHTARI: anahtar } = process.env;
+    if (!ip || !anahtar) throw new Error("Ajan araması kapalı.");
+    const adres = new URL("/ic/ara", `http://${ip}:8000`);
+    adres.search = sorguParametreleri.toString();
+    const yanit = await fetch(adres, {
+        headers: { "X-Beyin-Arama-Anahtari": anahtar },
+        redirect: "error",
+        signal: AbortSignal.timeout(30000),
+    }).catch(() => {
+        throw new Error("Ajan aramasına bağlanılamadı.");
+    });
+    if (!yanit.ok) throw new Error(`Arama tamamlanamadı (${yanit.status}).`);
+
+    const sonuclar = await yanit.json();
+    if (!sonuclar.length) console.log("Sonuç bulunamadı.");
+    for (const { yol, citekey, sayfa, alinti } of sonuclar) {
+        const ayrinti = [citekey, sayfa].filter(Boolean).map(tekSatir);
+        console.log(ayrinti.length ? `${tekSatir(yol)} (${ayrinti.join(", ")})` : tekSatir(yol));
+        console.log(`  ${duzMetin(alinti)}`);
+    }
+}
+
+calistir(process.argv.slice(2)).catch((hata) => {
+    console.error(hata.message);
+    process.exitCode = 1;
+});

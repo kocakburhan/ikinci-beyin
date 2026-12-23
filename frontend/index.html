@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8E2C48" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>İkinci Beyin</title>
+    <script>
+      (function () {
+        try {
+          var kayitli = localStorage.getItem('ikinci-beyin-tema');
+          var secim =
+            kayitli === 'acik' || kayitli === 'koyu' || kayitli === 'cihaza-uy'
+              ? kayitli
+              : 'cihaza-uy';
+          var koyuMu =
+            secim === 'koyu' ||
+            (secim === 'cihaza-uy' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var kok = document.documentElement;
+          kok.dataset.tema = koyuMu ? 'koyu' : 'acik';
+          kok.dataset.temaSecimi = secim;
+          var boyut = localStorage.getItem('ikinci-beyin-yazi-boyutu');
+          var olcek = boyut === 'buyuk' ? '1.1' : boyut === 'cok-buyuk' ? '1.2' : '';
+          if (olcek) {
+            kok.dataset.yaziBoyutu = boyut;
+            kok.style.setProperty('zoom', olcek);
+          }
+        } catch (e) {
+          document.documentElement.dataset.tema = 'acik';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

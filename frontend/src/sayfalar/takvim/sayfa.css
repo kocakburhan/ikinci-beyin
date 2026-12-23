@@ -1,0 +1,1339 @@
+/*
+ * Takvim sayfası iskeleti, çalışma alanı, SıradakiKart, Planlanacaklar,
+ * diyaloglar (Odak, Plan önerisi, Gecikenler, Zil, Haftalık yük), Asistan paneli ve toast.
+ * Onaylı demo: tasarim/takvim/takvim-kaynak.html
+ * Tüm renkler takvim-belirtec.css --tk-* değişkenlerinden gelir.
+ */
+
+.tk {
+  container-type: inline-size;
+  container-name: tk;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  max-width: 1690px;
+  margin: 0 auto;
+  padding: 16px clamp(12px, 2.2cqi, 32px) 12px;
+  background: var(--tk-zemin);
+  color: var(--tk-metin);
+  font: 500 14px/1.4 var(--font-arayuz);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.tk *,
+.tk-katman * {
+  box-sizing: border-box;
+}
+
+/* Ortak temel düğme ve yardımcılar — .tk/.tk-katman kapsamı liste.css'deki .tk button kuralını yener */
+.tk .tk-dugme,
+.tk-katman .tk-dugme {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-height: var(--tk-dokunma);
+  padding: 0 12px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border-radius: var(--tk-yaricap-dugme);
+  transition: background var(--tk-gecis), transform var(--tk-gecis), color var(--tk-gecis), filter var(--tk-gecis);
+  touch-action: manipulation;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.tk .tk-dugme:hover:not(:disabled),
+.tk-katman .tk-dugme:hover:not(:disabled) {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.tk .tk-dugme:active:not(:disabled),
+.tk-katman .tk-dugme:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tk .tk-dugme:disabled,
+.tk-katman .tk-dugme:disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.tk .tk-dugme:focus-visible,
+.tk a:focus-visible,
+.tk input:focus-visible,
+.tk select:focus-visible,
+.tk-katman button:focus-visible,
+.tk-katman a:focus-visible,
+.tk-katman input:focus-visible,
+.tk-katman select:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.tk .tk-dugme--kare,
+.tk-katman .tk-dugme--kare {
+  min-width: var(--tk-dokunma);
+  padding: 0;
+}
+
+.tk .tk-dugme--cerceve,
+.tk-katman .tk-dugme--cerceve {
+  border: 1px solid var(--tk-cizgi);
+  border-radius: var(--tk-yaricap-dugme);
+}
+
+.tk .tk-dugme--ana,
+.tk .tk-dugme--ana:hover:not(:disabled),
+.tk-katman .tk-dugme--ana,
+.tk-katman .tk-dugme--ana:hover:not(:disabled) {
+  background: var(--tk-ana);
+  color: var(--tk-ana-uzeri);
+}
+
+.tk .tk-dugme--ana:hover:not(:disabled),
+.tk-katman .tk-dugme--ana:hover:not(:disabled) {
+  filter: brightness(1.13);
+}
+
+.tk .tk-dugme--etkin,
+.tk-katman .tk-dugme--etkin {
+  background: color-mix(in srgb, var(--tk-vurgu) 14%, var(--tk-panel));
+  color: var(--tk-vurgu);
+}
+
+.tk .tk-dugme--akilli,
+.tk-katman .tk-dugme--akilli {
+  border: 1px solid color-mix(in srgb, var(--tk-vurgu) 30%, var(--tk-cizgi));
+  background: color-mix(in srgb, var(--tk-vurgu) 8%, var(--tk-panel));
+  color: var(--tk-vurgu);
+  width: 100%;
+  min-height: var(--tk-dokunma);
+  margin-top: 9px;
+}
+
+.tk .tk-dugme--akilli:hover:not(:disabled),
+.tk-katman .tk-dugme--akilli:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tk-vurgu) 15%, var(--tk-panel));
+  color: var(--tk-vurgu);
+}
+
+.tk .tk-dugme--uyari,
+.tk-katman .tk-dugme--uyari {
+  color: var(--tk-uyari);
+}
+
+.tk .tk-dugme--vurgu,
+.tk-katman .tk-dugme--vurgu {
+  color: var(--tk-vurgu);
+}
+
+.tk .tk-dugme--kucuk,
+.tk-katman .tk-dugme--kucuk {
+  font-size: 12px;
+  min-height: 36px;
+}
+
+.tk-satir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tk-satir--sar {
+  flex-wrap: wrap;
+}
+
+.tk-satir--ayir {
+  justify-content: space-between;
+}
+
+.tk-esne {
+  flex: 1;
+  min-width: 0;
+}
+
+.tk-soluk {
+  color: var(--tk-soluk);
+}
+
+.tk-uyari-metin {
+  color: var(--tk-uyari);
+}
+
+.tk-rozet {
+  background: var(--tk-katman);
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 20px;
+  font-weight: 800;
+}
+
+.tk-nokta {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--c, var(--tk-ton-notr));
+  display: inline-block;
+  flex: none;
+}
+
+.tk-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tk-soluk);
+  font-weight: 700;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+/* Üst çubuk (demo header) */
+.tk-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.tk-marka {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tk-marka-ikon {
+  width: 31px;
+  height: 31px;
+  color: var(--tk-vurgu);
+  flex: none;
+}
+
+.tk-marka h1 {
+  margin: 0;
+  font: var(--tk-baslik-font);
+  letter-spacing: -0.7px;
+  color: var(--tk-metin);
+}
+
+.tk-sekmeler {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--tk-panel);
+  border: 1px solid var(--tk-cizgi);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.tk-sekmeler .tk-dugme {
+  color: var(--tk-soluk);
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+.tk-sekmeler .tk-dugme[aria-selected='true'] {
+  background: color-mix(in srgb, var(--tk-vurgu) 14%, var(--tk-panel));
+  color: var(--tk-vurgu);
+}
+
+.tk-araclar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.tk .tk-araclar .tk-dugme--ana {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+}
+
+.tk .tk-asistan-dugme {
+  padding: 0 10px;
+}
+
+.tk-zil {
+  position: relative;
+}
+
+.tk-zil--uyari::after {
+  position: absolute;
+  content: '';
+  right: 9px;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--tk-uyari);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--tk-zemin);
+}
+
+/* Bantlar (asistan durumu, uyarılar) */
+.tk-bant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--tk-vurgu) 10%, var(--tk-panel));
+  border: 1px solid color-mix(in srgb, var(--tk-vurgu) 24%, var(--tk-cizgi));
+  color: var(--tk-vurgu);
+}
+
+.tk-bant--uyari {
+  background: color-mix(in srgb, var(--tk-ton-amber) 14%, var(--tk-panel));
+  border-color: color-mix(in srgb, var(--tk-ton-amber) 34%, var(--tk-cizgi));
+  color: var(--tk-metin);
+}
+
+/* Dış gövde: çalışma alanı + isteğe bağlı sağ Asistan paneli */
+.tk-dis-govde {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+
+.tk-calisma {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: clamp(237px, 21cqi, 306px) minmax(0, 1fr);
+  gap: 20px;
+  min-height: 610px;
+  height: calc(100dvh - 156px);
+}
+
+.tk-kenar,
+.tk-ana {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tk-kart,
+.tk-ana {
+  background: var(--tk-panel);
+  border: 1px solid var(--tk-cizgi);
+  border-radius: var(--tk-yaricap);
+  overflow: hidden;
+}
+
+.tk-kart {
+  padding: 17px;
+}
+
+.tk-ana {
+  gap: 0;
+}
+
+/* Ana üst çubuk (demo .bar) */
+.tk-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 17px;
+  flex: none;
+  min-width: 0;
+  border-bottom: 1px solid var(--tk-ince);
+}
+
+.tk-bar h2 {
+  margin: 0 6px 0 0;
+  font: 600 20px/1.28 var(--font-okuma);
+  letter-spacing: -0.5px;
+  color: var(--tk-metin);
+  overflow-wrap: anywhere;
+}
+
+.tk .tk-bar .tk-dugme--kare {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.tk .tk-bar .tk-dugme--cerceve {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.tk .tk-hedef-ekle-dugme {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.tk .tk-oneri-cip {
+  border: 1.5px dashed var(--tk-vurgu);
+  background: color-mix(in srgb, var(--tk-vurgu) 11%, var(--tk-panel));
+  color: var(--tk-vurgu);
+  border-radius: 20px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tk .tk-mobil-planla {
+  display: none;
+  min-height: 38px;
+  padding: 0 11px;
+}
+
+/* Saat seçme uyarısı (demo .notice) */
+.tk-uyari-cubugu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: color-mix(in srgb, var(--tk-vurgu) 9%, var(--tk-panel));
+  border-radius: 12px;
+  padding: 8px 13px;
+  margin: 8px 14px 4px;
+  color: var(--tk-vurgu);
+  font-weight: 700;
+  font-size: 13px;
+  flex: none;
+}
+
+.tk-gorunum-alani {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yükleniyor iskeleti ve hata */
+.tk-durum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+.tk-iskelet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  width: 100%;
+}
+
+.tk-iskelet-satir {
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--tk-katman) 25%,
+    color-mix(in srgb, var(--tk-cizgi) 60%, var(--tk-katman)) 50%,
+    var(--tk-katman) 75%
+  );
+  background-size: 200% 100%;
+  animation: tk-iskelet-ak 1.4s ease-in-out infinite;
+}
+
+@keyframes tk-iskelet-ak {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Sıradaki görev / gün batımı kartı (demo .hero) */
+.tk-hero {
+  background: linear-gradient(115deg, #3c233b, #773650);
+  background-color: var(--tk-gb-zemin);
+  position: relative;
+  isolation: isolate;
+  color: var(--tk-gb-metin);
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--tk-gb-ust) 32%, transparent);
+  border-radius: var(--tk-yaricap);
+  overflow: hidden;
+  flex: none;
+}
+
+.tk-hero-art {
+  position: absolute;
+  width: 100%;
+  max-width: 390px;
+  height: 100%;
+  inset: 0;
+  left: auto;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 25%);
+}
+
+.tk-hero-ust {
+  position: relative;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  font-size: 10.5px;
+  color: var(--tk-gb-ust);
+}
+
+.tk .tk-hero h2,
+.tk-katman .tk-hero h2 {
+  position: relative;
+  margin: 8px 0 5px;
+  font: 600 20px/1.3 var(--font-okuma);
+  letter-spacing: -0.5px;
+  max-width: 78%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--tk-gb-metin);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk .tk-hero-alt,
+.tk-katman .tk-hero-alt {
+  position: relative;
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tk-gb-alt);
+}
+
+.tk-hero-eylem {
+  position: relative;
+  margin-top: 14px;
+}
+
+.tk .tk-hero-dugme,
+.tk-katman .tk-hero-dugme {
+  background: var(--tk-gb-dugme);
+  color: var(--tk-gb-dugme-metin);
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: filter var(--tk-gecis), transform var(--tk-gecis);
+}
+
+.tk .tk-hero-dugme:hover,
+.tk-katman .tk-hero-dugme:hover {
+  background: var(--tk-gb-dugme);
+  color: var(--tk-gb-dugme-metin);
+  filter: brightness(1.06);
+}
+
+.tk .tk-hero-dugme:active,
+.tk-katman .tk-hero-dugme:active {
+  transform: scale(0.97);
+}
+
+.tk-hero-sayac {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Planlanacaklar (demo .queue) */
+.tk-kuyruk {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  padding: 12px;
+}
+
+.tk-kuyruk-baslik h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.tk-kuyruk-aciklama {
+  font-size: 12px;
+  margin: 2px 0 8px;
+  line-height: 1.45;
+  color: var(--tk-soluk);
+}
+
+.tk-havuz {
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tk-cizgi) transparent;
+}
+
+.tk-havuz-oge {
+  background: color-mix(in srgb, var(--tk-katman) 72%, var(--tk-panel));
+  border: 1px solid var(--tk-cizgi);
+  border-radius: 13px;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  padding: 8px 4px;
+  gap: 0;
+  user-select: none;
+  min-height: 62px;
+}
+
+.tk-havuz-govde {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tk .tk-tutamac,
+.tk-katman .tk-tutamac {
+  padding: 0;
+  min-width: 29px;
+  width: 29px;
+  min-height: 44px;
+  color: var(--tk-soluk);
+  touch-action: none;
+  cursor: grab;
+  flex: none;
+}
+
+.tk .tk-havuz-saat,
+.tk-katman .tk-havuz-saat {
+  padding: 0;
+  min-width: 34px;
+  width: 34px;
+  min-height: 44px;
+  flex: none;
+}
+
+.tk .tk-ad,
+.tk-katman .tk-ad {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding: 1px 4px;
+  min-height: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tk-metin);
+  overflow-wrap: anywhere;
+  width: 100%;
+  white-space: normal;
+  justify-content: flex-start;
+}
+
+.tk .tk-havuz-oge .tk-meta,
+.tk-katman .tk-havuz-oge .tk-meta {
+  margin-left: 4px;
+  margin-top: 2px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow: hidden;
+  gap: 5px;
+}
+
+.tk-havuz-proje {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tk-havuz-sure {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tk-bos {
+  padding: 24px 8px;
+  color: var(--tk-soluk);
+  text-align: center;
+  margin: 0;
+  font-size: 13px;
+}
+
+.tk-geciken-dugme {
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+/* Yük çubuğu (demo .load) */
+.tk-yuk {
+  height: 6px;
+  background: var(--tk-cizgi);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.tk-yuk-dolgu {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--tk-vurgu);
+  transform-origin: left;
+  animation: tk-dol 0.4s ease-out;
+}
+
+.tk-yuk-dolgu--asildi {
+  background: var(--tk-uyari);
+}
+
+@keyframes tk-dol {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+
+/* Asistan yan paneli (≥1000px) */
+.tk-asistan-yan {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 380px;
+  width: 380px;
+  min-height: 0;
+  min-width: 0;
+  height: calc(100dvh - 156px);
+  background: var(--tk-panel);
+  border: 1px solid var(--tk-cizgi);
+  border-radius: var(--tk-yaricap);
+  overflow: hidden;
+}
+
+.tk-asistan-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--tk-cizgi);
+  background: var(--tk-panel);
+  flex: none;
+}
+
+.tk-asistan-kimlik {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tk-asistan-baslik {
+  margin: 0;
+  font: 600 17px/1.25 var(--font-okuma);
+  color: var(--tk-metin);
+}
+
+.tk-asistan-govde {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Portal edilen katmanlar (diyaloglar, alttan açılan Asistan, toast) */
+.tk-diyalog-arka {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 8, 13, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.tk-diyalog {
+  color: var(--tk-metin);
+  background: var(--tk-panel);
+  border-radius: 22px;
+  border: 1px solid var(--tk-cizgi);
+  width: min(475px, 94vw);
+  max-height: 90dvh;
+  padding: 22px;
+  overflow: auto;
+  box-shadow: 0 30px 90px var(--tk-golge);
+  scrollbar-width: thin;
+  animation: tk-pop 0.24s ease-out;
+}
+
+@keyframes tk-pop {
+  from {
+    opacity: 0.1;
+    transform: translateY(7px);
+  }
+}
+
+.tk-diyalog-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tk-diyalog-ust h2 {
+  margin: 0;
+  font: 600 20px/1.28 var(--font-okuma);
+  letter-spacing: -0.5px;
+}
+
+.tk-diyalog-metin {
+  color: var(--tk-soluk);
+  line-height: 1.6;
+  margin: 8px 0 14px;
+  font-size: 14px;
+}
+
+.tk-diyalog-alt {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* Diyalog içi liste satırları (demo .line) */
+.tk-satir-liste {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--tk-ince);
+}
+
+.tk-satir-liste input[type='checkbox'] {
+  accent-color: var(--tk-ana);
+  width: 20px;
+  height: 20px;
+  flex: none;
+  cursor: pointer;
+}
+
+.tk-satir-baslik {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--tk-metin);
+  overflow-wrap: anywhere;
+}
+
+/* Odak penceresi (demo .focusTime) */
+.tk-odak-icerik {
+  text-align: center;
+}
+
+.tk-odak-sure {
+  font: 600 44px/1.1 var(--font-okuma);
+  font-variant-numeric: tabular-nums;
+  margin: 20px 0 12px;
+  color: var(--tk-metin);
+}
+
+.tk-odak-eylemler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+/* Zil paneli izin uyarısı */
+.tk-izin-uyari {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tk-uyari) 12%, var(--tk-panel));
+  border: 1px solid color-mix(in srgb, var(--tk-uyari) 30%, var(--tk-cizgi));
+  color: var(--tk-uyari);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Plan önerisi yerleşmeyenler ve yük özeti */
+.tk-yerlesmeyen {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tk-uyari) 8%, var(--tk-panel));
+  border: 1px solid color-mix(in srgb, var(--tk-uyari) 24%, var(--tk-cizgi));
+}
+
+.tk-yerlesmeyen h3,
+.tk-yuk-ozet h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tk-yuk-ozet {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tk-yuk-satir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-size: 13px;
+}
+
+.tk-yuk-gun {
+  width: 56px;
+  text-align: left;
+  font-weight: 700;
+  flex: none;
+}
+
+.tk-yuk-sure {
+  width: 84px;
+  text-align: right;
+  font-weight: 700;
+  flex: none;
+}
+
+/* Dar ekranda alttan açılan Asistan sayfası */
+.tk-asistan-alt-arka {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: rgba(15, 8, 13, 0.56);
+}
+
+.tk-asistan-alt-sayfa {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: min(84dvh, 680px);
+  background: var(--tk-panel);
+  border-top: 1px solid var(--tk-cizgi);
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -12px 32px var(--tk-golge);
+  animation: tk-pop 0.24s ease-out;
+}
+
+/* Geri al ve hata toast'ı (demo #toast) */
+.tk-toast {
+  position: fixed;
+  z-index: 100;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tk-metin);
+  color: var(--tk-zemin);
+  border-radius: 14px;
+  box-shadow: 0 10px 50px var(--tk-golge);
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  gap: 10px;
+  max-width: 94vw;
+  width: max-content;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tk-toast .tk-dugme {
+  background: var(--tk-zemin);
+  color: var(--tk-metin);
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+/* Konteyner genişliği kuralları (§9.7) */
+@container tk (max-width: 1190px) {
+  .tk-calisma {
+    gap: 14px;
+  }
+
+  .tk .tk-sekmeler .tk-dugme {
+    padding: 0 9px;
+  }
+
+  .tk-bar {
+    padding: 10px 14px;
+  }
+
+  .tk-bar h2 {
+    font-size: 18px;
+  }
+
+  .tk-kuyruk {
+    padding: 10px;
+  }
+
+  .tk-hero {
+    padding: 14px;
+  }
+
+  .tk .tk-hero h2 {
+    font-size: 19px;
+  }
+
+  .tk-marka h1 {
+    font-size: 23px;
+  }
+
+  .tk-marka-ikon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .tk-marka {
+    gap: 7px;
+  }
+
+  .tk-araclar {
+    gap: 3px;
+  }
+
+  .tk .tk-araclar .tk-dugme--ana {
+    padding: 0 14px;
+  }
+}
+
+@container tk (min-width: 960px) and (max-width: 1110px) {
+  .tk-calisma {
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .tk-hero {
+    padding: 14px;
+  }
+
+  .tk .tk-hero h2 {
+    font-size: 18px;
+  }
+
+  .tk-hero-art {
+    right: -13px;
+  }
+
+  .tk .tk-havuz-oge .tk-meta {
+    font-size: 11.5px;
+  }
+
+  .tk .tk-ad {
+    font-size: 13.5px;
+  }
+
+  .tk-kuyruk {
+    padding: 10px;
+  }
+
+  .tk-kuyruk-aciklama {
+    font-size: 11.5px;
+  }
+
+  .tk-bar h2 {
+    font-size: 17px;
+  }
+}
+
+@container tk (max-width: 959px) {
+  .tk-masa {
+    display: none;
+  }
+
+  .tk-calisma {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 540px;
+  }
+
+  .tk-kenar {
+    display: none;
+  }
+
+  .tk .tk-mobil-planla {
+    display: inline-flex;
+  }
+
+  .tk-ust {
+    gap: 6px;
+  }
+
+  .tk-bar {
+    flex-wrap: nowrap;
+  }
+
+  .tk .tk-sekmeler .tk-dugme {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+
+  .tk-hero {
+    margin-bottom: 14px;
+  }
+}
+
+/* Dikey tablet (600–959 cqi; 820x1180 ve 1024x768 yan menü sonrası): Hafta'da Planlanacaklar yatay şerit */
+@container tk (min-width: 600px) and (max-width: 959px) {
+  .tk-calisma--hafta {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .tk-calisma--hafta .tk-kenar {
+    display: block;
+  }
+
+  .tk-calisma--hafta .tk-kenar .tk-hero,
+  .tk-calisma--hafta .tk-kuyruk-aciklama,
+  .tk-calisma--hafta .tk-kuyruk-baslik,
+  .tk-calisma--hafta .tk-geciken-dugme,
+  .tk-calisma--hafta .tk-kuyruk > .tk-dugme--akilli {
+    display: none;
+  }
+
+  .tk-calisma--hafta .tk-kuyruk {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tk-calisma--hafta .tk-havuz {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .tk-calisma--hafta .tk-havuz-oge {
+    flex: 0 0 215px;
+    max-width: 240px;
+    margin: 0;
+    padding: 7px 4px;
+    min-height: 60px;
+  }
+
+  .tk-calisma--hafta .tk-ad {
+    font-size: 13px;
+  }
+
+  .tk-calisma--hafta .tk-havuz-oge .tk-meta {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .tk-calisma--hafta .tk-bar h2 {
+    font-size: 16px;
+  }
+}
+
+@container tk (min-width: 600px) and (max-width: 720px) {
+  .tk-marka h1 {
+    font-size: 20px;
+  }
+
+  .tk-marka-ikon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tk .tk-sekmeler .tk-dugme {
+    font-size: 12px;
+    padding: 0 7px;
+    min-height: 36px;
+  }
+
+  .tk .tk-araclar .tk-dugme--kare {
+    min-width: 36px;
+  }
+
+  .tk .tk-araclar .tk-dugme--ana {
+    padding: 0 12px;
+    height: 40px;
+    min-height: 40px;
+  }
+}
+
+@container tk (max-width: 599px) {
+  .tk-ust {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .tk-sekmeler {
+    order: 4;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tk-sekmeler::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tk .tk-sekmeler .tk-dugme {
+    flex: 1 1 auto;
+    padding: 0 5px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+
+  .tk-marka h1 {
+    font-size: 21px;
+  }
+
+  .tk-marka-ikon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tk-hero {
+    min-height: 165px;
+  }
+
+  .tk .tk-hero h2 {
+    max-width: 71%;
+    font-size: 19px;
+  }
+
+  .tk-hero-art {
+    max-width: 340px;
+  }
+
+  .tk .tk-tutamac {
+    touch-action: pan-y;
+  }
+
+  .tk-bar {
+    padding: 8px 10px;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+
+  .tk-bar h2 {
+    font-size: 14px;
+    margin-right: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .tk .tk-bar .tk-dugme--kare {
+    min-width: 30px;
+    width: 30px;
+    min-height: 36px;
+    padding: 0;
+  }
+
+  .tk .tk-bar .tk-dugme--cerceve {
+    border: 0;
+    padding: 0 5px;
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  .tk .tk-mobil-planla {
+    padding: 0 7px;
+    min-height: 36px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .tk-mobil-planla-etiket,
+  .tk-ekle-etiket {
+    display: none;
+  }
+
+  .tk .tk-araclar .tk-dugme--kare {
+    min-width: 36px;
+  }
+
+  .tk .tk-araclar .tk-dugme--ana {
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+  }
+}
+
+@media (max-height: 820px) {
+  @container tk (min-width: 960px) {
+    .tk-kuyruk-aciklama {
+      font-size: 11px;
+    }
+
+    .tk-havuz-oge {
+      margin-bottom: 7px;
+      padding-block: 6px;
+    }
+
+    .tk-hero {
+      padding: 13px 16px;
+    }
+
+    .tk-hero-eylem {
+      margin-top: 10px;
+    }
+
+    .tk .tk-hero h2 {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+
+    .tk-kuyruk {
+      padding: 10px;
+    }
+
+    .tk .tk-ad {
+      font-size: 13px;
+    }
+  }
+}

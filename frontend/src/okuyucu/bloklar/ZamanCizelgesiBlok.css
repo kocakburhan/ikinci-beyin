@@ -1,0 +1,53 @@
+/* Zaman çizelgesi bloğu: açık, sepya ve koyu okuma temalarına uyumlu */
+.ib-zaman {
+  --zaman-eksen: var(--oku-cizgi, #f1e1e4);
+  --zaman-serit: var(--oku-yuzey-yumusak, #fbf4f1);
+  --zaman-nokta: var(--oku-wiki-altcizgi, #f2bcca);
+  --zaman-nokta-kenar: var(--oku-yuzey, #ffffff);
+  --zaman-bar: var(--oku-atif-zemin, #fbe3ea);
+  --zaman-bar-kenar: var(--oku-vurgu, #8e2c48);
+  --zaman-vurgu: var(--oku-vurgu, #8e2c48);
+  --zaman-vurgu-uzeri: #ffffff;
+  --zaman-metin: var(--oku-metin, #3a2a32);
+  --zaman-ikincil: var(--oku-ikincil, #766069);
+}
+
+[data-okuma-tema='koyu'] .ib-zaman {
+  --zaman-vurgu: #b0405f;
+  --zaman-vurgu-uzeri: #ffffff;
+  --zaman-bar-kenar: #f2a7ba;
+}
+
+.ib-zaman-kaydir {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--oku-cizgi, #f1e1e4);
+  background-color: var(--oku-yuzey, #ffffff);
+  -webkit-overflow-scrolling: touch;
+}
+
+.ib-zaman-svg {
+  display: block;
+}
+
+.ib-zaman-olay-buton {
+  cursor: pointer;
+}
+
+.ib-zaman-olay-buton:focus-visible {
+  outline: 2px solid var(--zaman-vurgu);
+  outline-offset: 2px;
+}
+
+.ib-zaman-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

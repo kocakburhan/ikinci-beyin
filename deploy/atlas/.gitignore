@@ -1,0 +1,10 @@
+# Üretilen veri ve geçici dosyalar depoya girmez
+*.pmtiles
+*.geojson
+*.geojson.zip
+*.mbtiles
+*.ndjson
+cikti/
+__pycache__/
+*.pyc
+.pytest_cache/

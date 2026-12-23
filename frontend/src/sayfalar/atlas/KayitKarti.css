@@ -1,0 +1,401 @@
+.atlas-kart {
+  position: relative;
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 20px;
+  box-shadow:
+    0 3px 8px rgba(52, 34, 23, 0.08),
+    0 10px 28px rgba(59, 37, 21, 0.12);
+  width: clamp(304px, 24vw, 368px);
+  max-width: 100%;
+  max-height: calc(100dvh - 3.5rem - var(--atlas-bas, 64px) - var(--atlas-alt, 232px) - 72px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  font-family: var(--font-arayuz);
+  animation: atlas-kart-gel 0.24s ease;
+}
+
+.atlas-kart::after {
+  content: '';
+  display: block;
+  position: sticky;
+  bottom: 0;
+  height: 20px;
+  margin-top: -20px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--renk-yuzey));
+}
+
+/* Tip renkleri — açık tema (demo atlas.css ile uyumlu) */
+.atlas-tip-olay {
+  --atlas-vurgu: #992e43;
+  --atlas-acik: #f8e2e0;
+  --atlas-koyu: #90263b;
+}
+
+.atlas-tip-kisi {
+  --atlas-vurgu: #246d69;
+  --atlas-acik: #e0efea;
+  --atlas-koyu: #1e6662;
+}
+
+.atlas-tip-kurum {
+  --atlas-vurgu: #665089;
+  --atlas-acik: #eee8f5;
+  --atlas-koyu: #614884;
+}
+
+.atlas-tip-yer {
+  --atlas-vurgu: #4a7a2c;
+  --atlas-acik: #edf5e4;
+  --atlas-koyu: #3a6321;
+}
+
+.atlas-tip-donem {
+  --atlas-vurgu: #94501c;
+  --atlas-acik: #fdebd8;
+  --atlas-koyu: #824416;
+}
+
+/* Tip renkleri — koyu tema */
+[data-tema='koyu'] .atlas-tip-olay {
+  --atlas-acik: #592e39;
+  --atlas-koyu: #ffb6bb;
+}
+
+[data-tema='koyu'] .atlas-tip-kisi {
+  --atlas-acik: #254845;
+  --atlas-koyu: #a2ddd5;
+}
+
+[data-tema='koyu'] .atlas-tip-kurum {
+  --atlas-acik: #443753;
+  --atlas-koyu: #ddc3ff;
+}
+
+[data-tema='koyu'] .atlas-tip-yer {
+  --atlas-acik: #283a22;
+  --atlas-koyu: #b5d99a;
+}
+
+[data-tema='koyu'] .atlas-tip-donem {
+  --atlas-acik: #45311f;
+  --atlas-koyu: #f2c094;
+}
+
+.atlas-kart-kapat {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--renk-zemin);
+  color: var(--renk-metin);
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.atlas-kart-kapat:hover {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-bordo);
+}
+
+.atlas-kart-icerik {
+  padding: 20px 22px 18px;
+}
+
+.atlas-kart-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding-right: 36px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--atlas-koyu);
+  letter-spacing: 0.2px;
+}
+
+.atlas-kart-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.atlas-kart-ayirici {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.atlas-kart-tarih {
+  color: var(--atlas-koyu);
+}
+
+.atlas-kart-tarih-not {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--renk-seftali);
+  color: var(--renk-seftali-metin);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.atlas-kart-baslik {
+  margin: 8px 0 10px;
+  font-family: var(--font-okuma);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  color: var(--renk-metin);
+}
+
+.atlas-kart-ozgun-tarih {
+  margin: -4px 0 10px;
+  font-size: 12.5px;
+  color: var(--renk-ikincil);
+}
+
+.atlas-kart-konumlar {
+  margin-bottom: 14px;
+}
+
+.atlas-kart-konum-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.atlas-kart-konum-satir {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--renk-ikincil);
+}
+
+.atlas-kart-konum-satir svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--atlas-koyu);
+}
+
+.atlas-kart-konum-satir strong {
+  color: var(--renk-metin);
+  font-weight: 700;
+}
+
+.atlas-kart-konum-yok svg {
+  color: var(--renk-ikincil);
+  opacity: 0.7;
+}
+
+.atlas-kart-kesinlik {
+  font-weight: 600;
+  color: var(--renk-seftali-metin);
+}
+
+.atlas-kart-ozet {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--renk-metin);
+}
+
+.atlas-kart-bagli {
+  border-top: 1px solid var(--renk-cizgi);
+  padding-top: 13px;
+  margin-bottom: 16px;
+}
+
+.atlas-kart-alt-baslik {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--renk-metin);
+}
+
+.atlas-kart-bagli-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.atlas-kart-cip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--atlas-acik);
+  color: var(--atlas-koyu);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.16s, transform 0.12s;
+}
+
+.atlas-kart-cip:hover {
+  filter: brightness(0.95);
+}
+
+.atlas-kart-cip:active {
+  transform: scale(0.97);
+}
+
+.atlas-kart-altlik {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.atlas-kart-ana-dugme {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--renk-bordo);
+  color: var(--renk-bordo-uzeri);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.16s;
+}
+
+.atlas-kart-ana-dugme:hover {
+  background: var(--renk-bordo-hover);
+  color: var(--renk-bordo-uzeri);
+}
+
+.atlas-kart-ok {
+  margin-left: auto;
+  display: inline-flex;
+}
+
+.atlas-kart-sohbet-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 12px;
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  font-family: var(--font-arayuz);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.16s, border-color 0.16s;
+}
+
+.atlas-kart-sohbet-dugme:hover {
+  background: var(--renk-zemin);
+  border-color: var(--renk-bordo);
+}
+
+.atlas-kart-odak-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 12px;
+  background: var(--renk-yuzey);
+  color: var(--renk-bordo);
+  cursor: pointer;
+  transition: background-color 0.16s, border-color 0.16s;
+}
+
+.atlas-kart-odak-dugme:hover {
+  background: var(--renk-zemin);
+  border-color: var(--renk-bordo);
+}
+
+.atlas-kart-dayanak {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--renk-ince-cizgi);
+  opacity: 0.78;
+}
+
+.atlas-kart-dayanak-baslik {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--renk-ikincil);
+}
+
+.atlas-kart-dayanak-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--renk-ikincil);
+}
+
+.atlas-kart-dayanak-bag {
+  color: var(--renk-ikincil);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.atlas-kart-dayanak-bag:hover {
+  color: var(--renk-baglanti);
+}
+
+@keyframes atlas-kart-gel {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 740px) {
+  .atlas-kart {
+    width: 100%;
+    max-height: calc(100dvh - 7.5rem - var(--atlas-bas, 54px) - var(--atlas-alt, 236px) - 72px);
+    border-radius: 16px;
+  }
+
+  .atlas-kart-icerik {
+    padding: 15px 16px 14px;
+  }
+
+  .atlas-kart-baslik {
+    font-size: 20px;
+  }
+}

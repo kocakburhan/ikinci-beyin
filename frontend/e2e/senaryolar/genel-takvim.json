@@ -1,0 +1,32 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "Bu haftayı birlikte planlayalım",
+      "arac_adimlari": ["Takvim dosyalarına önerileri yazıyorum"],
+      "metin_parcalari": [
+        "Bu hafta için üç öneri hazırladım: ",
+        "bir görev, bir okuma oturumu ve bir haftalık hedef. Onaylarsan takvimine eklenir."
+      ],
+      "dosyalar": [
+        {
+          "yol": "takvim/gorevler.md",
+          "metin": "---\ntip: takvim-gorevleri\n---\n\n<!-- gorev:a1b2c3 durum:acik gun:2026-12-10 saat:15:00 sure:45 yazan:ai oneri -->\n## Tımar kayıtlarını özetle\nBaşbakanlık Osmanlı Arşivi notlarından kısa özet çıkar.\n"
+        },
+        {
+          "yol": "takvim/etkinlikler.md",
+          "metin": "---\ntip: takvim-etkinlikleri\n---\n\n<!-- etkinlik:d4e5f6 tarih:2026-12-10 baslangic:16:30 bitis:17:30 yazan:ai oneri -->\n## Arşiv okuma oturumu\nKütüphane sessiz çalışma salonu.\n"
+        },
+        {
+          "yol": "takvim/hedefler.md",
+          "metin": "---\ntip: takvim-hedefleri\n---\n\n<!-- hedef:9a8b7c donem:hafta baslangic:2026-12-07 bitis:2026-12-13 olcu:elle hedef_deger:4 ilerleme:1 yazan:ai oneri -->\n## 4 arşiv belgesi çözümle\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Takvimime bakarak bugün neye odaklanmamı önerirsin",
+      "metin_parcalari": [
+        "Bugün önce saatli okuma görevini bitirip sonra kısa bir tekrar yapabilirsin."
+      ]
+    }
+  ]
+}

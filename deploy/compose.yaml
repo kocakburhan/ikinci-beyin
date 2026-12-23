@@ -1,0 +1,433 @@
+name: ikinci-beyin
+
+x-servis: &servis
+  user: "10001:10001"
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+
+x-backend: &backend
+  <<: *servis
+  image: ${BEYIN_BACKEND_IMAGE:-ikinci-beyin-backend:local}
+  environment: &backend-ortam
+    BEYIN_ORIGIN: https://beyin.example.com
+    BEYIN_RP_ID: example.com
+    BEYIN_VERI_DIZINI: /veri
+    BEYIN_VAULT_DIZINI: /kasa/vault
+    BEYIN_VAULT_SABLON_DIZINI: /uygulama/vault-sablonu
+    BEYIN_AJAN_VAULT_DIZINI: /vault
+    BEYIN_CODEX_BASLATICI: '["/usr/local/bin/beyin-ajan-baglan"]'
+    BEYIN_CODEX_IKILI: /usr/local/bin/codex
+    BEYIN_OPENCODE_ADRESI: http://agent-kontrol:4501
+    BEYIN_OPENCODE_MODEL: ${BEYIN_OPENCODE_MODEL:-}
+    BEYIN_OPENCODE_ARKA_PLAN_MODELI: ${BEYIN_OPENCODE_ARKA_PLAN_MODELI:-}
+    BEYIN_OPENCODE_ARKA_PLAN_EFFORT: ${BEYIN_OPENCODE_ARKA_PLAN_EFFORT:-max}
+    BEYIN_OPENCODE_PAROLA: ${BEYIN_OPENCODE_PAROLA:-}
+    BEYIN_WIKI_BAKIM_GUN: ${BEYIN_WIKI_BAKIM_GUN:-6}
+    BEYIN_WIKI_BAKIM_SAAT: ${BEYIN_WIKI_BAKIM_SAAT:-3}
+    BEYIN_WIKI_BAKIM_DAKIKA: ${BEYIN_WIKI_BAKIM_DAKIKA:-0}
+    BEYIN_VAPID_ACIK_ANAHTAR: ${BEYIN_VAPID_ACIK_ANAHTAR:-}
+    BEYIN_ICERIK_AJAN_ADRESI: agent-icerik:4500
+    BEYIN_ANLAM_MODELI: ${BEYIN_ANLAM_MODELI-BAAI/bge-m3-int8}
+    BEYIN_ANLAM_ONBELLEGI: ${BEYIN_ANLAM_ONBELLEGI:-/uygulama/anlam-onbellegi}
+  volumes:
+    - vault:/kasa
+    - veri:/veri
+
+services:
+  web:
+    <<: *servis
+    image: ${BEYIN_WEB_IMAGE:-ikinci-beyin-web:local}
+    read_only: true
+    tmpfs:
+      - /data:uid=10001,gid=10001,mode=0700
+      - /config:uid=10001,gid=10001,mode=0700
+    # Caddy, root olmayan kullanıcıyla 80 numaralı porta bağlanabilsin.
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "80"
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    volumes:
+      - atlas-veri:/atlas-veri:ro
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1/api/saglik"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      http:
+        ipv4_address: ${BEYIN_WEB_IP:-172.30.240.2}
+      proxy:
+        aliases: [ikinci-beyin-web]
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-ortam
+      BEYIN_HTTP_API_IP: ${BEYIN_API_IP:-172.30.240.3}
+      BEYIN_IC_ARAMA_ANAHTARI: ${BEYIN_IC_ARAMA_ANAHTARI:-}
+      BEYIN_IC_ARAMA_API_IP: ${BEYIN_IC_ARAMA_API_IP:-172.30.240.18}
+      BEYIN_IC_ARAMA_AJAN_IP: ${BEYIN_AJAN_IP:-172.30.240.19}
+      BEYIN_IC_ARAMA_ICERIK_AJAN_IP: ${BEYIN_IC_ARAMA_ICERIK_AJAN_IP:-172.30.240.20}
+      BEYIN_IC_ARAMA_ARKA_PLAN_AJAN_IP: ${BEYIN_ARKA_PLAN_AJAN_IP:-172.30.240.21}
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        BEYIN_ANLAM_MODELI: ${BEYIN_ANLAM_MODELI-BAAI/bge-m3-int8}
+        BEYIN_ANLAM_ONBELLEGI: ${BEYIN_ANLAM_ONBELLEGI:-/uygulama/anlam-onbellegi}
+    command:
+      - uvicorn
+      - beyin.main:create_app
+      - --factory
+      - --workers=1
+      - --host=0.0.0.0
+      - --port=8000
+      - --proxy-headers
+      - --forwarded-allow-ips=${BEYIN_WEB_IP:-172.30.240.2}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://${BEYIN_API_IP:-172.30.240.3}:8000/api/saglik', timeout=3).close()"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      agent:
+        condition: service_healthy
+    networks:
+      http:
+        ipv4_address: ${BEYIN_API_IP:-172.30.240.3}
+      beyin-ic:
+        ipv4_address: ${BEYIN_IC_ARAMA_API_IP:-172.30.240.18}
+      ajan-ic: {}
+
+  worker:
+    <<: *backend
+    pull_policy: never
+    environment:
+      <<: *backend-ortam
+      BEYIN_ARKA_PLAN_AJAN_KOKU: /vault
+      BEYIN_YOUTUBE_TRANSKRIPT_ANAHTARI: ${BEYIN_YOUTUBE_TRANSKRIPT_ANAHTARI:-}
+      BEYIN_ARKA_PLAN_CODEX_BASLATICI: '["/usr/local/bin/beyin-ajan-baglan", "arka-plan"]'
+      BEYIN_ARKA_PLAN_OPENCODE_ADRESI: http://agent-arka-plan:4501
+      BEYIN_VAPID_OZEL_ANAHTAR: ${BEYIN_VAPID_OZEL_ANAHTAR:-}
+      BEYIN_VAPID_ILETISIM: ${BEYIN_VAPID_ILETISIM:-}
+      BEYIN_ATLAS_YAYINDA: "1"
+    # Bildirimler mevcut kaynak-cikis ağı üzerinden gönderilir.
+    command: [nice, -n, "10", python, -m, beyin.bildirim.worker, --isleyici-modulu, beyin.kaynak.isler, --isleyici-modulu, beyin.sinav.isler, --isleyici-modulu, beyin.icerik.isler, --isleyici-modulu, beyin.site.isler, --isleyici-modulu, beyin.yazim.cikti, --isleyici-modulu, beyin.atlas.isler, --isleyici-modulu, beyin.wiki.donem_ata, --isleyici-modulu, beyin.kartlar.isler, --isleyici-modulu, beyin.sohbet.ozet]
+    init: true
+    stop_grace_period: 5m
+    volumes:
+      - vault:/kasa
+      - veri:/veri
+      - site-kanal:/kanal:ro
+      - atlas-kanal:/atlas-kanal:ro
+    depends_on:
+      agent-icerik:
+        condition: service_healthy
+      agent-arka-plan:
+        condition: service_healthy
+      site-derleyici:
+        condition: service_started
+      atlas-derleyici:
+        condition: service_started
+      api:
+        condition: service_healthy
+    networks:
+      ajan-ic: {}
+      arka-plan-ic: {}
+      kaynak-cikis:
+        gw_priority: 1
+      icerik-ic: {}
+
+  site-derleyici:
+    <<: *servis
+    user: "0:0"
+    build:
+      context: ..
+      dockerfile: deploy/site-derleyici.Dockerfile
+    network_mode: none
+    read_only: true
+    init: true
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, KILL, SETGID, SETUID, SYS_CHROOT]
+    pids_limit: 128
+    mem_limit: 1536m
+    tmpfs:
+      - /kafes/is:size=256m,mode=0755,nr_inodes=16384,nosuid,nodev
+      - /tmp:size=160m,mode=0700,nosuid,nodev,noexec
+    volumes:
+      - site-kanal:/kanal
+
+  atlas-derleyici:
+    <<: *servis
+    image: ${BEYIN_ATLAS_DERLEYICI_IMAGE:-ikinci-beyin-atlas-derleyici:local}
+    build:
+      context: ..
+      dockerfile: deploy/atlas-derleyici.Dockerfile
+    network_mode: none
+    read_only: true
+    init: true
+    pids_limit: 128
+    mem_limit: 2048m
+    tmpfs:
+      - /tmp:size=512m,uid=10001,gid=10001,mode=0700,nosuid,nodev,noexec
+    volumes:
+      - atlas-kanal:/kanal
+      - atlas-veri:/atlas-veri
+
+  site-depo-hazirla:
+    <<: *servis
+    image: ${BEYIN_BACKEND_IMAGE:-ikinci-beyin-backend:local}
+    pull_policy: never
+    restart: "no"
+    network_mode: none
+    command: [mkdir, -p, /veri/site]
+    volumes:
+      - veri:/veri
+
+  site:
+    <<: *servis
+    image: caddy:2-alpine
+    read_only: true
+    tmpfs:
+      - /data:uid=10001,gid=10001,mode=0700
+      - /config:uid=10001,gid=10001,mode=0700
+    volumes:
+      - ./site.Caddyfile:/etc/caddy/Caddyfile:ro
+      - type: volume
+        source: veri
+        target: /site
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: site
+    depends_on:
+      site-depo-hazirla:
+        condition: service_completed_successfully
+    networks:
+      proxy:
+        aliases: [ikinci-beyin-site]
+
+  vault-hazirla:
+    <<: *servis
+    image: ${BEYIN_BACKEND_IMAGE:-ikinci-beyin-backend:local}
+    pull_policy: never
+    restart: "no"
+    network_mode: none
+    command:
+      - python
+      - -c
+      - |
+        from pathlib import Path
+        from beyin.sohbet.kopya import sohbet_kopya_koku
+        from beyin.vault import Vault
+        from beyin.vault.arka_plan import kopya_koku
+
+        vault = Vault(Path("/kasa/vault"), Path("/uygulama/vault-sablonu"))
+        vault.vault_hazirla()
+        if not vault.hazir_mi():
+            raise SystemExit("Vault hazırlanamadı.")
+        kopya_koku(vault).mkdir(mode=0o700, exist_ok=True)
+        sohbet_kopya_koku(vault).mkdir(mode=0o700, exist_ok=True)
+    volumes:
+      - vault:/kasa
+
+  agent: &agent
+    <<: *servis
+    image: ${BEYIN_AGENT_IMAGE:-ikinci-beyin-agent:local}
+    init: true
+    read_only: true
+    tmpfs: &ajan-tmpfs
+      - /tmp:mode=1777
+      - /home/beyin/.cache:uid=10001,gid=10001,mode=0700
+      - /home/beyin/.config:uid=10001,gid=10001,mode=0700
+      - /home/beyin/.local/state:uid=10001,gid=10001,mode=0700
+      - /home/beyin/.npm:uid=10001,gid=10001,mode=0700
+    build:
+      context: ..
+      dockerfile: deploy/agent.Dockerfile
+      args:
+        CODEX_SURUMU: ${CODEX_SURUMU:-0.177.3}
+        OPENCODE_SURUMU: ${OPENCODE_SURUMU:-2.3.0}
+    environment: &ajan-ortam
+      BEYIN_AJAN_IP: ${BEYIN_AJAN_KONTROL_IP:-172.30.241.3}
+      BEYIN_OPENCODE_DINLE: "1"
+      OPENCODE_PASSWORD: ${BEYIN_OPENCODE_PAROLA:-}
+      BEYIN_IC_ARAMA_ANAHTARI: ${BEYIN_IC_ARAMA_ANAHTARI:-}
+      BEYIN_IC_ARAMA_API_IP: ${BEYIN_IC_ARAMA_API_IP:-172.30.240.18}
+    depends_on:
+      vault-hazirla:
+        condition: service_completed_successfully
+    volumes:
+      - type: volume
+        source: vault
+        target: /vault
+        volume:
+          nocopy: true
+          subpath: vault-sohbet
+      - codex-home:/codex-home
+      - opencode-home:/home/beyin/.local/share/opencode
+    healthcheck:
+      # 4500 ve 4501 dinleyicilerini fazladan süreç açmadan kontrol eder.
+      test: [CMD, awk, '$$4 == "0A" && $$2 ~ /:1194$$/ {codex=1} $$4 == "0A" && $$2 ~ /:1195$$/ {opencode=1} END {exit !(codex && opencode)}', /proc/net/tcp]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    networks:
+      beyin-ic:
+        ipv4_address: ${BEYIN_AJAN_IP:-172.30.240.19}
+      ajan-ic:
+        ipv4_address: ${BEYIN_AJAN_KONTROL_IP:-172.30.241.3}
+        aliases: [agent-kontrol]
+      ajan-cikis:
+        gw_priority: 1
+
+  agent-arka-plan:
+    <<: *agent
+    environment:
+      <<: *ajan-ortam
+      BEYIN_AJAN_IP: ${BEYIN_ARKA_PLAN_KONTROL_IP:-172.30.241.35}
+      # Owner kararı (2026-12-14): OpenCode'un oturum başlığı gibi küçük işleri de arka plan modeliyle (Ember) yapılır;
+      # yoksa OpenCode kendiliğinden ücretli bir küçük model (GPT-6 Luna) seçiyor.
+      OPENCODE_CONFIG_CONTENT: ${BEYIN_OPENCODE_ARKA_PLAN_AYARI:-}
+    depends_on:
+      vault-hazirla:
+        condition: service_completed_successfully
+    volumes:
+      - type: volume
+        source: vault
+        target: /vault
+        volume:
+          nocopy: true
+          subpath: vault-arka-plan
+      - codex-home:/codex-home
+      - opencode-home:/home/beyin/.local/share/opencode
+    networks:
+      beyin-ic:
+        ipv4_address: ${BEYIN_ARKA_PLAN_AJAN_IP:-172.30.240.21}
+      arka-plan-ic:
+        ipv4_address: ${BEYIN_ARKA_PLAN_KONTROL_IP:-172.30.241.35}
+      arka-plan-cikis:
+        gw_priority: 1
+
+  agent-icerik:
+    <<: *servis
+    image: ${BEYIN_AGENT_IMAGE:-ikinci-beyin-agent:local}
+    init: true
+    read_only: true
+    tmpfs: *ajan-tmpfs
+    environment:
+      BEYIN_AJAN_IP: ${BEYIN_ICERIK_AJAN_KONTROL_IP:-172.30.241.19}
+      BEYIN_IC_ARAMA_ANAHTARI: ${BEYIN_IC_ARAMA_ANAHTARI:-}
+      BEYIN_IC_ARAMA_API_IP: ${BEYIN_IC_ARAMA_API_IP:-172.30.240.18}
+    depends_on:
+      agent:
+        condition: service_healthy
+    volumes:
+      - type: volume
+        source: vault
+        target: /vault
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: vault
+      - codex-home:/codex-home
+    healthcheck:
+      test: [CMD, awk, '$$2 ~ /:1194$$/ && $$4 == "0A" {ok=1} END {exit !ok}', /proc/net/tcp]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    networks:
+      icerik-ic:
+        ipv4_address: ${BEYIN_ICERIK_AJAN_KONTROL_IP:-172.30.241.19}
+      beyin-ic:
+        ipv4_address: ${BEYIN_IC_ARAMA_ICERIK_AJAN_IP:-172.30.240.20}
+      icerik-cikis:
+        gw_priority: 1
+
+  yedek:
+    <<: *servis
+    image: ${BEYIN_YEDEK_IMAGE:-ikinci-beyin-yedek:local}
+    init: true
+    build:
+      context: ..
+      dockerfile: deploy/yedek.Dockerfile
+    environment:
+      BEYIN_YEDEK_ARALIK_SANIYE: ${BEYIN_YEDEK_ARALIK_SANIYE:-86400}
+      BEYIN_YEDEK_YEREL_ADET: ${BEYIN_YEDEK_YEREL_ADET:-7}
+      RESTIC_REPOSITORY: ${RESTIC_REPOSITORY:-}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-}
+      B2_ACCOUNT_ID: ${B2_ACCOUNT_ID:-}
+      B2_ACCOUNT_KEY: ${B2_ACCOUNT_KEY:-}
+      # Google Drive'a okunur klasör yapısıyla yedek (YEDEK.md). Boşsa kapalı.
+      BEYIN_DRIVE_HEDEFI: ${BEYIN_DRIVE_HEDEFI:-}
+      RCLONE_CONFIG: /yedek-ayar/rclone.conf
+    volumes:
+      - vault:/kasa:ro
+      # rclone giriş bilgisi; yenilenen erişim anahtarını yazabilmesi için yazılabilir.
+      - ./yedek-drive:/yedek-ayar
+      # SQLite salt okunur bağlantıda bile WAL eşgüdümü için yan dosya açabilir.
+      - veri:/veri
+      - yedek:/yedek
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [yedek-cikis]
+
+networks:
+  icerik-ic:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BEYIN_ICERIK_ALT_AG:-172.30.241.16/28}
+  icerik-cikis:
+  proxy:
+    external: true
+    name: beyin-proxy
+  http:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BEYIN_HTTP_ALT_AG:-172.30.240.0/28}
+  beyin-ic:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BEYIN_AJAN_ALT_AG:-172.30.240.16/28}
+  ajan-ic:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BEYIN_AJAN_KONTROL_ALT_AG:-172.30.241.0/28}
+  ajan-cikis:
+  arka-plan-ic:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BEYIN_ARKA_PLAN_KONTROL_ALT_AG:-172.30.241.32/28}
+  arka-plan-cikis:
+  kaynak-cikis:
+  yedek-cikis:
+
+volumes:
+  vault:
+  veri:
+  codex-home:
+  opencode-home:
+  site-kanal:
+  atlas-kanal:
+  atlas-veri:
+  yedek:

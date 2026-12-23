@@ -1,0 +1,16 @@
+.mini-atlas-harita {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--renk-zemin);
+  border: 1px solid var(--renk-ince-cizgi);
+  pointer-events: none;
+  user-select: none;
+}
+
+.mini-atlas-harita > * {
+  width: 100%;
+  height: 100%;
+}

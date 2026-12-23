@@ -1,0 +1,153 @@
+/* Liste için küçük kapak (~52x73) */
+.kaynak-kapak {
+  position: relative;
+  display: block;
+  width: 52px;
+  flex: none;
+  aspect-ratio: 0.715;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 3px 6px rgba(16, 3, 10, 0.38);
+  overflow: hidden;
+  transition: transform 0.32s ease;
+}
+
+.kaynak-kapak svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cilt sırtı ve kağıt parlaması */
+.kaynak-kapak::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.33),
+    transparent 2%,
+    rgba(255, 255, 255, 0.2) 4%,
+    rgba(0, 0, 0, 0.2) 6%,
+    transparent 9%,
+    rgba(255, 255, 255, 0.07) 85%,
+    rgba(0, 0, 0, 0.08)
+  );
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Büyük ayrıntı sahnesi (tam genişlik İstanbul gün batımı) */
+.kaynak-sahne {
+  position: relative;
+  width: 100%;
+  height: 238px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #57313d;
+}
+
+.kaynak-sahne-gokyuzu {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.kaynak-sahne .kaynak-kapak-buyuk {
+  width: 133px;
+  transform: perspective(700px) rotateY(-12deg) rotateZ(-4deg);
+  box-shadow:
+    3px 1px #d7bda3,
+    5px 2px #957763,
+    7px 3px #441e24,
+    9px 15px 16px rgba(20, 11, 16, 0.65);
+  animation: kaynak-kapak-giris 0.45s ease-out;
+}
+
+.kaynak-sahne:hover .kaynak-kapak-buyuk {
+  transform: rotate(0deg) scale(1.04);
+}
+
+@keyframes kaynak-kapak-giris {
+  from {
+    opacity: 0.35;
+    translate: 0 12px;
+  }
+}
+
+.kaynak-sahne-dugme {
+  position: absolute;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(36, 21, 28, 0.62);
+  backdrop-filter: blur(9px);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.kaynak-sahne-dugme:hover {
+  background: rgba(73, 38, 51, 0.88);
+}
+
+.kaynak-sahne-dugme:active {
+  transform: scale(0.96);
+}
+
+.kaynak-sahne-dugme:focus-visible {
+  outline: 2px solid #f4a6b9;
+  outline-offset: 2px;
+}
+
+.kaynak-sahne-favori {
+  right: 14px;
+}
+
+.kaynak-sahne-favori[aria-pressed='true'] {
+  color: #f4a6b9;
+}
+
+.kaynak-sahne-geri {
+  left: 14px;
+}
+
+@media (min-width: 1024px) {
+  .kaynak-sahne-geri {
+    display: none;
+  }
+}
+
+@media (max-width: 1140px) {
+  .kaynak-sahne {
+    height: 205px;
+  }
+
+  .kaynak-sahne .kaynak-kapak-buyuk {
+    width: 113px;
+  }
+}
+
+@media (max-width: 650px) {
+  .kaynak-kapak:not(.kaynak-kapak-buyuk) {
+    width: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kaynak-kapak,
+  .kaynak-sahne .kaynak-kapak-buyuk,
+  .kaynak-sahne-dugme {
+    animation: none;
+    transition: none;
+  }
+}

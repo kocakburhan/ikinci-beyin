@@ -1,0 +1,84 @@
+/*
+ * Takvim yenilemesinin renk ve ölçü belirteçleri (onaylı demo: Takvim.html).
+ * Bütün yeni takvim bileşenleri yalnızca bu değişkenleri kullanır; sabit renk yazılmaz.
+ * Koyu/açık değerler demonun body ve body.light değerleridir.
+ */
+[data-tema='koyu'] .tk,
+[data-tema='koyu'] .tk-katman {
+  --tk-zemin: #1c171a;
+  --tk-panel: #251f23;
+  --tk-katman: #30282d;
+  --tk-cizgi: #40353b;
+  --tk-ince: #352d32;
+  --tk-metin: #fff4f2;
+  --tk-soluk: #bfaeb6;
+  --tk-vurgu: #ffacc1;
+  --tk-ana: #ac3d5e;
+  --tk-ana-uzeri: #ffffff;
+  --tk-uyari: #ff99af;
+  --tk-ton-gul: #ff99af;
+  --tk-ton-mavi: #94c9f5;
+  --tk-ton-yesil: #8ad7bc;
+  --tk-ton-amber: #efbc82;
+  --tk-ton-mor: #c7adff;
+  --tk-ton-notr: #d9a3b5;
+  --tk-yuk: #a58391;
+  --tk-hayalet-kotu: #6b273c;
+  --tk-golge: #10091066;
+}
+
+/* Açık tema varsayılandır; koyu blok daha özgül olduğu için koyu temada o kazanır. */
+.tk,
+.tk-katman {
+  --tk-zemin: #faf5f1;
+  --tk-panel: #fffefd;
+  --tk-katman: #f5ecea;
+  --tk-cizgi: #e4d7d6;
+  --tk-ince: #f1e7e4;
+  --tk-metin: #33262d;
+  --tk-soluk: #79636c;
+  --tk-vurgu: #9a304e;
+  --tk-ana: #ac3d5e;
+  --tk-ana-uzeri: #ffffff;
+  --tk-uyari: #b93759;
+  --tk-ton-gul: #b93759;
+  --tk-ton-mavi: #296da4;
+  --tk-ton-yesil: #197b60;
+  --tk-ton-amber: #a55a19;
+  --tk-ton-mor: #7451ae;
+  --tk-ton-notr: #9a304e;
+  --tk-yuk: #c9a9b5;
+  --tk-hayalet-kotu: #f7d6df;
+  --tk-golge: #4a243326;
+}
+
+/* Değişmeyen ölçüler ve yazı tipleri. */
+.tk,
+.tk-katman {
+  --tk-baslik-font: 600 26px/1.28 var(--font-okuma);
+  --tk-yaricap: 19px;
+  --tk-yaricap-dugme: 11px;
+  --tk-yaricap-blok: 9px;
+  --tk-dokunma: 44px;
+  --tk-gecis: 0.16s;
+  font-family: var(--font-arayuz);
+  color: var(--tk-metin);
+}
+
+/* Odak sayacı ve gün batımı kartı iki temada da koyu kalır (demo .hero). */
+.tk-gunbatimi {
+  --tk-gb-zemin: #462337;
+  --tk-gb-metin: #fff2e9;
+  --tk-gb-ust: #ffc3cc;
+  --tk-gb-alt: #ffe0e1;
+  --tk-gb-dugme: #ffdae2;
+  --tk-gb-dugme-metin: #5a2339;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk *,
+  .tk-katman * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

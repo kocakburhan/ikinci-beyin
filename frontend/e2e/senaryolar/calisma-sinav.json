@@ -1,0 +1,148 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "Vize için çalışma planı ve konu özeti hazırla",
+      "metin_parcalari": [
+        "Vize çalışma planı ve konu özeti hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/notlar/calisma-plani.md",
+          "metin": "---\ntip: not\nbaslik: Vize çalışma planı\nalan: alan-e2e-calisma\nkaynaklar: []\n---\n# Vize çalışma planı\n\n## 10 Aralık\nTımarı 25 dakika çalış, kavramları tekrarla ve bir karşılaştırma sorusu çöz.\n\n## 11 Aralık\nGenel tekrar yap ve süre tutarak deneme çöz.\n"
+        },
+        {
+          "yol": "dersler/e2e-calisma/notlar/timar-ozet.md",
+          "metin": "---\ntip: not\nbaslik: Tımar ve iltizam özeti\nalan: alan-e2e-calisma\nkaynaklar: []\n---\n# Tımar ve iltizam özeti\n\n## Ana fikir\nTımar ve iltizam, vergi gelirlerinin farklı biçimlerde tahsis edilmesini sağladı. [@genel]\n\n## Kronoloji\nKlasik dönemde tımar yaygın bir dirlik biçimiydi. [@genel]\n\n## Kavramlar\n[[timar]] hizmet karşılığında vergi geliri tahsisidir. [@genel]\n\n## Olası sorular\n- Tımar ile iltizamı karşılaştırın.\n- Tımarlı sipahinin yükümlülüğü neydi?\n"
+        },
+        {
+          "yol": "dersler/e2e-calisma/_alan.md",
+          "metin": "---\nid: alan-e2e-calisma\ntip: alan\nalan_turu: ders\nbaslik: Osmanlı Maliye Tarihi\n---\n## Şu anki durum\n10–11 Aralık vize çalışma planı hazırlandı.\n\n## Açık sorular\n\n## Bu alanın kuralları\n\n## Son oturum\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Çalışma planını 35 dakikaya güncelle",
+      "metin_parcalari": [
+        "Çalışma süresini güncelledim."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/notlar/calisma-plani.md",
+          "metin": "---\ntip: not\nbaslik: Vize çalışma planı\nalan: alan-e2e-calisma\nkaynaklar: []\n---\n# Vize çalışma planı\n\n## 10 Aralık\nTımarı 35 dakika çalış, kavramları tekrarla ve bir karşılaştırma sorusu çöz.\n\n## 11 Aralık\nGenel tekrar yap ve süre tutarak deneme çöz.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Tımar özetini kaldır",
+      "metin_parcalari": [
+        "Tımar özetini kaldırdım."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/notlar/timar-ozet.md",
+          "metin": null
+        }
+      ]
+    },
+    {
+      "eslesme": "Ders bağlamını kaydet",
+      "metin_parcalari": [
+        "Ders kartı ve konu sayfaları hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/ders.md",
+          "metin": "---\nid: e2e-calisma\ntip: ders\nhoca: \"Dr. Ayşe Kaya\"\nakademik_donem: 2026-guz\nsinavlar:\n  - {tur: vize, tarih: 2026-12-11, bicim: karma, kapsam: \"Tımar ve iltizam\"}\nhaftalar:\n  - {hafta: 1, konu: \"Osmanlı maliyesi\", kaynaklar: []}\n---\n## Değerlendirme\nKavramları karşılaştırma ve örnekleme önemlidir.\n\n## Hocanın vurguları\nVergi toplama yetkisini mülkiyetten ayır.\n"
+        },
+        {
+          "yol": "wiki/kavramlar/timar.md",
+          "metin": "---\nid: timar\ntip: kavram\nbaslik: Tımar\ndurum: taslak\nolusturan: ai\nguncellendi: 2026-12-10\ntanim_kisa: \"Hizmet karşılığında vergi geliri tahsis edilen bir dirlik türüdür.\"\n---\n## Tanım\nHizmet karşılığında vergi geliri tahsis edilen bir dirlik türüdür. [@genel]\n"
+        },
+        {
+          "yol": "wiki/kavramlar/iltizam.md",
+          "metin": "---\nid: iltizam\ntip: kavram\nbaslik: İltizam\ndurum: taslak\nolusturan: ai\nguncellendi: 2026-12-10\ntanim_kisa: \"Vergi toplama hakkının belirli bir bedel karşılığında devredilmesidir.\"\n---\n## Tanım\nVergi toplama hakkının belirli bir bedel karşılığında devredilmesidir. [@genel]\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Geçmiş sınavı arşivle",
+      "metin_parcalari": [
+        "Geçmiş sınavı arşivledim."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/sinavlar/cikmis-2025-vize.md",
+          "metin": "---\ntip: sinav\nsinav_turu: cikmis\nders: e2e-calisma\ntarih: 2025-12-11\nbicim: klasik\nsinav: vize\ntoplam_puan: 100\n---\n## Soru 1 (100 puan)\nDirlik gelirinin mülkiyetle ilişkisini açıklayın.\nKonu: [[timar]]\n\n### Örnek cevap\nDirlik sahibine vergi geliri tahsis edilirdi. [@genel]\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Ders kartına vize tarihini kaydet",
+      "metin_parcalari": [
+        "Vize tarihini ders kartına yazdım."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/ders.md",
+          "metin": "---\nid: e2e-calisma\ntip: ders\nhoca: \"Dr. Ayşe Kaya\"\nakademik_donem: 2026-guz\nsinavlar:\n  - {tur: vize, tarih: 2026-12-11, bicim: karma, kapsam: \"Tımar ve iltizam\"}\nhaftalar:\n  - {hafta: 1, konu: \"Osmanlı maliyesi\", kaynaklar: []}\n---\n## Değerlendirme\nKavramları karşılaştırma ve örnekleme önemlidir.\n\n## Hocanın vurguları\nVergi toplama yetkisini mülkiyetten ayır.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Tımar ve iltizam kartları ekle",
+      "metin_parcalari": [
+        "İki tekrar kartı hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/kartlar.md",
+          "metin": "---\nid: e2e-calisma-kartlar\ntip: kartlar\nders: e2e-calisma\n---\n<!-- kart:7f3a2c -->\n**S:** Tımarlı sipahi sefere kiminle giderdi?\n**C:** Yükümlülüğü oranında yetiştirdiği cebelülerle.\nKonu: [[timar]] · Kaynak: [@genel]\n---\n<!-- kart:9c0d11 -->\n**S:** İltizamda vergi toplama hakkını alan kişiye ne denir?\n**C:** Mültezim.\nKonu: [[iltizam]] · Kaynak: [@genel]\n"
+        },
+        {
+          "yol": "wiki/kavramlar/timar.md",
+          "metin": "---\nid: timar\ntip: kavram\nbaslik: Tımar\ndurum: taslak\nolusturan: ai\nguncellendi: 2026-12-10\ntanim_kisa: \"Hizmet karşılığında vergi geliri tahsis edilen bir dirlik türüdür.\"\n---\n## Tanım\nHizmet karşılığında vergi geliri tahsis edilen bir dirlik türüdür. [@genel]\n"
+        },
+        {
+          "yol": "wiki/kavramlar/iltizam.md",
+          "metin": "---\nid: iltizam\ntip: kavram\nbaslik: İltizam\ndurum: taslak\nolusturan: ai\nguncellendi: 2026-12-10\ntanim_kisa: \"Vergi toplama hakkının belirli bir bedel karşılığında devredilmesidir.\"\n---\n## Tanım\nVergi toplama hakkının belirli bir bedel karşılığında devredilmesidir. [@genel]\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "sinav-hazirla/SKILL.md` C bölümünü",
+      "metin_parcalari": [
+        "Deneme sınavı hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/sinavlar/deneme-2026-12-10.md",
+          "metin": "---\ntip: sinav\nsinav_turu: deneme\nders: e2e-calisma\ntarih: 2026-12-10\nbicim: karma\nsinav: vize\nsure_dakika: 45\ntoplam_puan: 100\n---\n\n## Soru 1 (50 puan)\nTımar düzeninde sipahinin yükümlülüğünü açıklayın.\nKonu: [[timar]]\n\n## Soru 2 (50 puan)\nVergi toplama hakkının bedel karşılığında verilmesine ne ad verilir?\nA) İltizam\nB) Tımar\nC) Müsadere\nKonu: [[iltizam]]\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "sinav-degerlendir/SKILL.md` ile",
+      "metin_parcalari": [
+        "Değerlendirme hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/sinavlar/deneme-2026-12-10.md",
+          "metin": "---\ntip: sinav\nsinav_turu: deneme\nders: e2e-calisma\ntarih: 2026-12-10\nbicim: karma\nsinav: vize\nsure_dakika: 45\ntoplam_puan: 100\nalinan_puan: 70\nkonu_sonuclari:\n  - {konu: timar, oran: 0.4}\n  - {konu: iltizam, oran: 1}\n---\n\n## Soru 1 (50 puan)\nTımar düzeninde sipahinin yükümlülüğünü açıklayın.\nKonu: [[timar]]\n\n### Cevap\nSipahi, tahsis edilen vergi geliri karşılığında sefere katılır.\n\n### Değerlendirme\nPuan: 20/50\nÖlçütler: Doğruluk 20/25 · Kapsam 0/25\n**Güçlü:** Vergi geliri ile askerî hizmeti ilişkilendirdin.\n**Eksik:** Cebelü yetiştirme yükümlülüğünü de belirtmelisin.\n**Yanlış:** Yok.\n\n### Örnek cevap\nSipahi sefere katılır ve gelirine göre cebelü yetiştirir. [@genel]\n\n## Soru 2 (50 puan)\nVergi toplama hakkının bedel karşılığında verilmesine ne ad verilir?\nA) İltizam\nB) Tımar\nC) Müsadere\nKonu: [[iltizam]]\n\n### Cevap\nA\n\n### Değerlendirme\nPuan: 50/50\nDoğru şık: A\n**Güçlü:** İltizamı doğru tanıdın.\n**Eksik:** Yok.\n**Yanlış:** Yok.\n\n### Örnek cevap\nİltizam, vergi toplama hakkının bedel karşılığında verilmesidir. [@genel]\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "sinav-hazirla/SKILL.md` D bölümünü",
+      "metin_parcalari": [
+        "Eksik konular için kartlar hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "dersler/e2e-calisma/kartlar.md",
+          "metin": "---\nid: e2e-calisma-kartlar\ntip: kartlar\nders: e2e-calisma\n---\n<!-- kart:7f3a2c -->\n**S:** Tımarlı sipahi sefere kiminle giderdi?\n**C:** Yükümlülüğü oranında yetiştirdiği cebelülerle.\nKonu: [[timar]] · Kaynak: [@genel]\n---\n<!-- kart:9c0d11 -->\n**S:** Cebelü yetiştirme yükümlülüğü neye göre değişirdi?\n**C:** Sipahiye tahsis edilen dirliğin gelirine göre.\nKonu: [[timar]] · Kaynak: [@genel]\n"
+        }
+      ]
+    }
+  ]
+}

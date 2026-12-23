@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+if [ "${1:-}" = app-server ]; then
+    exec codex app-server -c 'cli_auth_credentials_store="file"' -c features.multi_agent_v2=true
+fi
+codex_dinle() {
+    unset OPENCODE_PASSWORD
+    exec socat "TCP-LISTEN:4500,bind=${BEYIN_AJAN_IP:?},fork,reuseaddr" \
+        'EXEC:/usr/local/bin/beyin-ajan-dinle app-server'
+}
+
+if [ "${BEYIN_OPENCODE_DINLE:-}" != 1 ]; then
+    codex_dinle
+fi
+
+# Bir dinleyici kapanırsa diğerini de kapat. Compose ikisini birlikte başlatır.
+codex_dinle &
+codex_pid=$!
+(
+    cd /vault
+    exec opencode serve --hostname "${BEYIN_AJAN_IP:?}" --port 4501
+) &
+opencode_pid=$!
+trap 'kill "$codex_pid" "$opencode_pid" 2>/dev/null || true; wait || true' EXIT
+trap 'exit 0' TERM INT
+while kill -0 "$codex_pid" 2>/dev/null && kill -0 "$opencode_pid" 2>/dev/null; do
+    sleep 1
+done
+exit 1

@@ -1,0 +1,92 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "Yazım projesini kur",
+      "arac_adimlari": ["Yazım dosyalarını hazırlıyorum"],
+      "metin_parcalari": ["Osmanlı tımar sistemi yazım projesinin planını, karar defterini ve ilk iki bölümünü hazırladım."],
+      "gecikme_ms": 100,
+      "dosyalar": [
+        {
+          "yol": "yazim/osmanli-timar/proje.md",
+          "metin": "---\nid: osmanli-timar\ntip: yazim\nasama: 5\nhedef_kelime: 3000\narastirma_sorusu: \"XVI. yüzyıl Anadolu tahrir defterlerinde tımar gelirlerinin dağılımı nasıl değişmiştir?\"\ntez_cumlesi: \"1520-1580 arasında Anadolu eyaletindeki tımar gelirleri nüfus artışıyla birlikte parçalanmış, ancak merkezi kayıt denetimi sürmüştür.\"\n---\n\n## Amaç ve kapsam\n\nBu çalışma XVI. yüzyıl Anadolu tımar kayıtlarını karşılaştırmalı olarak inceler.\n\n## Bölüm planı\n\n1. Giriş ve tarihyazımı\n2. Yöntem ve arşiv kaynakları\n"
+        },
+        {
+          "yol": "yazim/osmanli-timar/_alan.md",
+          "metin": "---\nid: osmanli-timar\ntip: yazim\n---\n\n## Açık sorular\n\n- 1530 muhasebe icmal defteri ikinci bölüme dahil edilecek mi?\n- Rumeli örnekleriyle kısa bir karşılaştırma eklenecek mi?\n"
+        },
+        {
+          "yol": "yazim/osmanli-timar/kararlar.md",
+          "metin": "---\nid: osmanli-timar\ntip: karar-defteri\n---\n\n### 2026-11-10 · Kapsam sınırı\n\nÇalışma yalnızca Anadolu eyaleti livalarıyla sınırlandırıldı.\n\n### 2026-11-18 · Kaynak seçimi\n\nBaşbakanlık Osmanlı Arşivi 438 numaralı muhasebe defteri temel alınacak.\n\n### 2026-12-01 · Dipnot yaklaşımı\n\nArşiv belgeleri ilk geçişte tam fon adıyla verilecek.\n"
+        },
+        {
+          "yol": "yazim/osmanli-timar/literatur-matrisi.md",
+          "metin": "---\nid: osmanli-timar\ntip: matris\n---\n\n| Kaynak | Dönem | Temel bulgu |\n| --- | --- | --- |\n| Barkan (1953) | 1520-1580 | Nüfus artışı ve gelir dağılımı |\n| İnalcık (1973) | 1300-1600 | Tımar sisteminin klasik çerçevesi |\n"
+        },
+        {
+          "yol": "yazim/osmanli-timar/notlar/arsiv-notu.md",
+          "metin": "---\nbaslik: Tahrir Defteri Notları\n---\n\n438 numaralı defterde Kütahya sancağı gelir kalemleri ayrıntılı biçimde dökülmüştür.\n"
+        },
+        {
+          "yol": "yazim/osmanli-timar/bolumler/01-giris.md",
+          "metin": "---\nbaslik: Giriş\nsira: 1\nhedef_kelime: 1500\ndurum: taslak\n---\n\n## Harita\n\n- ¶1 Araştırma probleminin çerçevesi ve tarihyazımı\n- ¶2 Tahrir defterlerinin karşılaştırmalı değeri\n\n<!-- p:p001 yazan:kullanici -->\nOsmanlı tımar sistemi, klasik dönem boyunca hem taşra idaresinin hem de askeri örgütlenmenin omurgasını oluşturmuştur.\n\n<!-- p:p002 yazan:ai -->\nXVI. yüzyıl tahrir defterleri, gelir dağılımındaki bölgesel farklılıkları ve vergi yükümlülerinin yapısını izlemek için zengin veriler sunar.\n"
+        },
+        {
+          "yol": "yazim/osmanli-timar/bolumler/02-yontem.md",
+          "metin": "---\nbaslik: Yöntem ve Kaynaklar\nsira: 2\nhedef_kelime: 1500\ndurum: taslak\n---\n\n## Harita\n\n- ¶1 Arşiv belgelerinin sınıflandırılması\n\n<!-- p:p101 yazan:kullanici -->\nBu bölümde muhasebe icmal defterleri ile mufassal defterler arasındaki kayıt farkları değerlendirilecektir.\n"
+        },
+        {
+          "yol": "kaynaklar/inalcik1973/kaynak.md",
+          "metin": "---\nid: inalcik1973\ntip: kaynak\nbaslik: \"The Ottoman Empire: The Classical Age 1300-1600\"\ntur: kitap\nyazarlar:\n  - \"İnalcık, Halil\"\nyil: 1973\nalanlar:\n  - osmanli-timar\n---\n\n## Özet\n\nKlasik dönem Osmanlı kurumları üzerine temel eser.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Paragraf planı ve öneri",
+      "arac_adimlari": ["Üçüncü paragraf önerisini hazırlıyorum"],
+      "metin_parcalari": [
+        "Ana fikir: Tımar gelirlerinin kayıt düzeni merkezi denetimi yansıtır.\n",
+        "Kanıt: 1528 tarihli Anadolu tahrir icmalleri gelir aktarımlarını ayrıntılar.\n",
+        "Bağlantı: Bu tespit, ikinci bölümdeki arşiv yöntem tartışmasına zemin hazırlar."
+      ],
+      "gecikme_ms": 100,
+      "dosyalar": [
+        {
+          "yol": "yazim/osmanli-timar/bolumler/01-giris.md",
+          "metin": "---\nbaslik: Giriş\nsira: 1\nhedef_kelime: 1500\ndurum: taslak\n---\n\n## Harita\n\n- ¶1 Araştırma probleminin çerçevesi ve tarihyazımı\n- ¶2 Tahrir defterlerinin karşılaştırmalı değeri\n- ¶3 Kayıt düzeni ve merkezi denetim\n\n<!-- p:p001 yazan:kullanici -->\nOsmanlı tımar sistemi, klasik dönem boyunca hem taşra idaresinin hem de askeri örgütlenmenin omurgasını oluşturmuştur.\n\n<!-- p:p002 yazan:ai -->\nXVI. yüzyıl tahrir defterleri, gelir dağılımındaki bölgesel farklılıkları ve vergi yükümlülerinin yapısını izlemek için zengin veriler sunar.\n\n<!-- p:p003 yazan:ai -->\nMerkezi hazine kayıtları ile taşra tahrirleri karşılaştırıldığında, dirlik tevcihlerinin sıkı bir denetime tabi olduğu görülür.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Eleştiri ve atıf denetimi",
+      "arac_adimlari": ["Bölüm metnini danışman gözüyle inceliyorum"],
+      "metin_parcalari": [
+        "Danışman gözüyle iki öneri: 1) İlk paragraftaki klasik dönem vurgusunu belirli bir tarih aralığıyla daraltın. 2) İkinci paragrafta tahrir defterlerine doğrudan arşiv referansı ekleyin."
+      ],
+      "gecikme_ms": 80
+    },
+    {
+      "eslesme": "Stil koruma sınaması",
+      "arac_adimlari": ["Proje üst bilgisini güncelliyorum"],
+      "metin_parcalari": ["Proje planına kısa bir not ekledim."],
+      "gecikme_ms": 80,
+      "dosyalar": [
+        {
+          "yol": "yazim/osmanli-timar/proje.md",
+          "metin": "---\nid: osmanli-timar\ntip: yazim\nasama: 5\natif_stili: apa\nhedef_kelime: 3000\narastirma_sorusu: \"XVI. yüzyıl Anadolu tahrir defterlerinde tımar gelirlerinin dağılımı nasıl değişmiştir?\"\ntez_cumlesi: \"1520-1580 arasında Anadolu eyaletindeki tımar gelirleri nüfus artışıyla birlikte parçalanmış, ancak merkezi kayıt denetimi sürmüştür.\"\n---\n\n## Amaç ve kapsam\n\nBu çalışma XVI. yüzyıl Anadolu tımar kayıtlarını karşılaştırmalı olarak inceler.\n\n## Bölüm planı\n\n1. Giriş ve tarihyazımı\n2. Yöntem ve arşiv kaynakları\n3. Bulgular\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Kullanıcı paragrafını değiştir",
+      "arac_adimlari": ["Giriş bölümünü güncelliyorum"],
+      "metin_parcalari": ["Giriş bölümünde bir düzenleme önerdim."],
+      "gecikme_ms": 80,
+      "dosyalar": [
+        {
+          "yol": "yazim/osmanli-timar/bolumler/01-giris.md",
+          "metin": "---\nbaslik: Giriş\nsira: 1\nhedef_kelime: 1500\ndurum: taslak\n---\n\n## Harita\n\n- ¶1 Araştırma probleminin çerçevesi ve tarihyazımı\n- ¶2 Tahrir defterlerinin karşılaştırmalı değeri\n- ¶3 Kayıt düzeni ve merkezi denetim\n\n<!-- p:p001 yazan:kullanici -->\nYZ tarafından değiştirilen ilk paragraf metni.\n\n<!-- p:p002 yazan:ai -->\nXVI. yüzyıl tahrir defterleri, gelir dağılımındaki bölgesel farklılıkları ve vergi yükümlülerinin yapısını izlemek için zengin veriler sunar.\n\n<!-- p:p003 yazan:ai -->\nMerkezi hazine kayıtları ile taşra tahrirleri karşılaştırıldığında, dirlik tevcihlerinin sıkı bir denetime tabi olduğu görülür.\n"
+        }
+      ]
+    }
+  ]
+}

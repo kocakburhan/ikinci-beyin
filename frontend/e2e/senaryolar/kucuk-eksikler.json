@@ -1,0 +1,14 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "Ders kartını güncelle",
+      "metin_parcalari": ["Ders kartını güncelledim."],
+      "dosyalar": [
+        {
+          "yol": "dersler/osmanli-ders/ders.md",
+          "metin": "---\nid: osmanli-ders\ntip: ders\nsinavlar:\n  - {tur: vize, tarih: 2026-12-17, saat: \"10:30\", yer: \"A-204\"}\n---\n\n## Değerlendirme\n\nSınav bilgileri güncellendi [@genel].\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+/* Mesaja gidildiğinde (arama, çalışma alanı) kısa süreli vurgu. */
+[data-mesaj-id] {
+  border-radius: 18px;
+  transition: box-shadow 200ms ease, background-color 200ms ease;
+}
+[data-mesaj-id][data-vurgulu] {
+  box-shadow: 0 0 0 3px var(--renk-baglanti);
+  background-color: color-mix(in srgb, var(--renk-toz-pembe) 45%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mesaj-id] {
+    transition: none;
+  }
+}

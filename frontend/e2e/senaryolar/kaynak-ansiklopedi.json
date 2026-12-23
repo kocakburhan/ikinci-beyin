@@ -1,0 +1,38 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "Dirlik maddelerini hazırla",
+      "metin_parcalari": [
+        "İki ansiklopedi taslağı hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "wiki/kavramlar/dirlik.md",
+          "metin": "---\nid: dirlik\ntip: kavram\nbaslik: Dirlik\ndurum: taslak\nolusturan: ai\nguncellendi: 2026-12-10\nalanlar: [arsiv]\nkaynaklar: [anonimtarihsiz]\nesanlamlar: [Gelir tahsisi]\n---\n\nDirlik, belirli gelirlerin tahsis edilmesiydi. [[timar|Tımar]] bunun bir türüydü. [@anonimtarihsiz]\n"
+        },
+        {
+          "yol": "wiki/kavramlar/timar.md",
+          "metin": "---\nid: timar\ntip: kavram\nbaslik: Tımar\ndurum: taslak\nolusturan: ai\nguncellendi: 2026-12-10\nalanlar: [arsiv]\nkaynaklar: [anonimtarihsiz]\n---\n\nTımar, sipahinin hizmet karşılığında yararlandığı gelir kaynağıydı. [[eksik-defter|Eksik defter]] kaydı bulunamadı. [@anonimtarihsiz]\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Müsvedde maddeyi hazırla",
+      "metin_parcalari": [
+        "Müsvedde incelemeye hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "wiki/kavramlar/zeamet.md",
+          "metin": "---\nid: zeamet\ntip: kavram\nbaslik: Zeamet\ndurum: taslak\nolusturan: ai\nguncellendi: 2026-12-10\nalanlar: [arsiv]\nkaynaklar: [anonimtarihsiz]\n---\n\nZeamet, dirlik türlerinden biridir. [@anonimtarihsiz]\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "/wiki-bakim/SKILL.md",
+      "metin_parcalari": [
+        "Eksik defter bağlantısı için kaynak kontrolü gerekiyor."
+      ]
+    }
+  ]
+}

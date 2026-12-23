@@ -1,0 +1,657 @@
+/* Tarih Atlası sayfası — demo görsel dili ve uygulama tema belirteçleri */
+
+.atlas-sayfasi {
+  --atlas-kagit: #fffaf2;
+  --atlas-yuzey: var(--renk-yuzey, #fffdf8);
+  --atlas-zemin: var(--renk-zemin, #f4ede4);
+  --atlas-metin: var(--renk-metin, #34282b);
+  --atlas-ikincil: var(--renk-ikincil, #776763);
+  --atlas-cizgi: var(--renk-cizgi, #e8dfd4);
+  --atlas-bordo: var(--renk-bordo, #8a2841);
+  --atlas-ana: var(--renk-bordo, #8a2841);
+  --atlas-pembe: var(--renk-toz-pembe, #f6e5e4);
+  --atlas-golge: 0 3px 8px rgba(52, 34, 23, 0.08), 0 10px 28px rgba(59, 37, 21, 0.12),
+    0 0 0 1px rgba(104, 70, 40, 0.09);
+  --atlas-bas: 64px;
+  --atlas-alt: clamp(232px, 28vh, 288px);
+  --atlas-bosluk: clamp(14px, 1.8vw, 28px);
+
+  display: grid;
+  grid-template-rows: var(--atlas-bas) minmax(0, 1fr) var(--atlas-alt);
+  height: calc(100dvh - 7.5rem);
+  min-height: 500px;
+  background: var(--atlas-kagit);
+  color: var(--atlas-metin);
+  border: 1px solid var(--atlas-cizgi);
+  border-radius: var(--yaricap-kart, 18px);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .atlas-sayfasi {
+    height: calc(100dvh - 3.5rem);
+  }
+}
+
+.atlas-sayfasi.koyu,
+[data-tema='koyu'] .atlas-sayfasi {
+  --atlas-kagit: #302426;
+  --atlas-yuzey: var(--renk-yuzey, #382a2c);
+  --atlas-zemin: var(--renk-zemin, #4a373b);
+  --atlas-metin: var(--renk-metin, #fff1df);
+  --atlas-ikincil: var(--renk-ikincil, #dabeb3);
+  --atlas-cizgi: var(--renk-cizgi, #574347);
+  --atlas-bordo: #ffa8b7;
+  --atlas-ana: var(--renk-bordo, #a23a53);
+  --atlas-pembe: var(--renk-toz-pembe, #53323b);
+}
+
+.atlas-sayfasi .olay {
+  --atlas-vurgu: #992e43;
+  --atlas-acik: #f8e2e0;
+  --atlas-koyu: #90263b;
+}
+
+.atlas-sayfasi .kisi {
+  --atlas-vurgu: #246d69;
+  --atlas-acik: #e0efea;
+  --atlas-koyu: #1e6662;
+}
+
+.atlas-sayfasi .kurum {
+  --atlas-vurgu: #665089;
+  --atlas-acik: #eee8f5;
+  --atlas-koyu: #614884;
+}
+
+.atlas-sayfasi.koyu .olay,
+[data-tema='koyu'] .atlas-sayfasi .olay {
+  --atlas-acik: #592e39;
+  --atlas-koyu: #ffb6bb;
+}
+
+.atlas-sayfasi.koyu .kisi,
+[data-tema='koyu'] .atlas-sayfasi .kisi {
+  --atlas-acik: #254845;
+  --atlas-koyu: #a2ddd5;
+}
+
+.atlas-sayfasi.koyu .kurum,
+[data-tema='koyu'] .atlas-sayfasi .kurum {
+  --atlas-acik: #443753;
+  --atlas-koyu: #ddc3ff;
+}
+
+.atlas-dugme {
+  touch-action: manipulation;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: none;
+  color: inherit;
+  border-radius: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-weight: 700;
+  font-size: 14.5px;
+  transition: background-color 0.16s, color 0.16s, box-shadow 0.16s;
+}
+
+@media (hover: hover) {
+  .atlas-dugme:not(.atlas-zkayit):hover {
+    background-color: var(--atlas-zemin);
+    color: var(--atlas-bordo);
+  }
+}
+
+/* Üst çubuk */
+.atlas-ust {
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--atlas-bosluk);
+  background: var(--atlas-yuzey);
+  border-bottom: 1px solid var(--atlas-cizgi);
+  box-shadow: 0 2px 10px rgba(102, 67, 49, 0.06);
+  min-width: 0;
+}
+
+.atlas-ust-sol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.atlas-proje-geri {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--atlas-bordo);
+  background: var(--atlas-pembe);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atlas-proje-geri svg {
+  flex: none;
+}
+
+.atlas-proje-geri span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atlas-marka {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-family: var(--font-okuma);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.7px;
+  white-space: nowrap;
+}
+
+.atlas-pusula {
+  color: var(--atlas-bordo);
+  flex: none;
+}
+
+.atlas-sekmeler {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  gap: clamp(8px, 1.8vw, 28px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.atlas-sekmeler::-webkit-scrollbar {
+  display: none;
+}
+
+.atlas-sekmeler .atlas-dugme {
+  position: relative;
+  flex: none;
+  height: 100%;
+  padding: 0 8px;
+  color: var(--atlas-ikincil);
+  font-weight: 800;
+  white-space: nowrap;
+  border-radius: 0;
+}
+
+.atlas-sekmeler .atlas-dugme.secili {
+  color: var(--atlas-bordo);
+}
+
+.atlas-sekmeler .atlas-dugme.secili::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: currentColor;
+  border-radius: 4px 4px 0 0;
+}
+
+.atlas-araclar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+}
+
+.atlas-arama-dugme {
+  width: clamp(160px, 14vw, 236px);
+  justify-content: flex-start;
+  background: var(--atlas-kagit);
+  border: 1px solid var(--atlas-cizgi);
+  border-radius: 24px;
+  color: var(--atlas-ikincil);
+  font-size: 13.5px;
+  padding: 0 12px;
+}
+
+.atlas-arama-dugme kbd {
+  margin-left: auto;
+  line-height: 20px;
+  border: 1px solid var(--atlas-cizgi);
+  border-radius: 5px;
+  width: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--atlas-ikincil);
+  background: var(--atlas-yuzey);
+}
+
+/* Harita sahnesi */
+.atlas-sahne {
+  position: relative;
+  overflow: hidden;
+  background: #acc9c7;
+  min-height: 0;
+}
+
+.atlas-sayfasi.koyu .atlas-sahne,
+[data-tema='koyu'] .atlas-sayfasi .atlas-sahne {
+  background: #1f282c;
+}
+
+.atlas-harita-kabi {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.atlas-sol-panel {
+  position: absolute;
+  left: var(--atlas-bosluk);
+  top: 20px;
+  max-height: calc(100% - 64px);
+  width: clamp(300px, 23vw, 360px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.atlas-sol-panel > * {
+  flex: none;
+}
+
+.atlas-sol-panel:empty {
+  display: none;
+}
+
+.atlas-anlati-secimi {
+  background: var(--atlas-yuzey);
+  color: var(--atlas-metin);
+  border: 1px solid var(--atlas-cizgi);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--atlas-golge);
+  max-height: 60vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.atlas-anlati-secimi h2 {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--atlas-cizgi);
+  font-family: var(--font-okuma);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--atlas-metin);
+}
+
+.atlas-sag-araclar {
+  position: absolute;
+  right: var(--atlas-bosluk);
+  top: 20px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.atlas-katman-kutu,
+.atlas-yon-grubu {
+  box-shadow: var(--atlas-golge);
+  background: var(--atlas-yuzey);
+  border-radius: 13px;
+  pointer-events: auto;
+}
+
+.atlas-yon-grubu {
+  display: grid;
+  padding: 2px;
+}
+
+.atlas-yon-grubu .atlas-dugme + .atlas-dugme {
+  border-top: 1px solid var(--atlas-cizgi);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Açılır paneller (Katmanlar / Yıla git / Dizin / Ara) */
+.atlas-acilir-panel {
+  position: absolute;
+  right: calc(var(--atlas-bosluk) + 60px);
+  top: 74px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, calc(100% - 24px));
+  max-height: calc(100% - 40px);
+  background: var(--atlas-yuzey);
+  border: 1px solid var(--atlas-cizgi);
+  border-radius: 16px;
+  box-shadow: var(--atlas-golge);
+  overflow: hidden;
+}
+
+.atlas-katman-paneli {
+  top: 74px;
+  right: calc(var(--atlas-bosluk) + 60px);
+  max-height: calc(100% - 94px);
+}
+
+.atlas-dizin-paneli,
+.atlas-arama-paneli {
+  top: 20px;
+  right: calc(var(--atlas-bosluk) + 140px);
+  width: min(360px, calc(100% - var(--atlas-bosluk) * 2 - 140px));
+  max-height: calc(100% - 40px);
+}
+
+.atlas-yil-paneli {
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(320px, calc(100% - 24px));
+}
+
+.atlas-panel-baslik {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--atlas-cizgi);
+}
+
+.atlas-panel-baslik h2 {
+  margin: 0;
+  font-family: var(--font-okuma);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.atlas-panel-kapat {
+  padding: 0;
+}
+
+.atlas-panel-icerik {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.atlas-panel-govde {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 16px 16px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+
+.atlas-arama-paneli .atlas-arama {
+  max-width: none;
+}
+
+.atlas-arama-paneli .atlas-arama-panel {
+  position: static;
+  margin-top: 8px;
+  box-shadow: none;
+}
+
+.atlas-katman-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.atlas-yil-form {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px 8px;
+}
+
+.atlas-yil-form input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--atlas-cizgi);
+  background: var(--atlas-kagit);
+  color: var(--atlas-metin);
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.atlas-ana-dugme {
+  background: var(--atlas-ana);
+  color: #ffffff;
+  padding: 0 16px;
+}
+
+.atlas-yil-ipucu {
+  margin: 0;
+  padding: 0 16px 14px;
+  font-size: 12.5px;
+  color: var(--atlas-ikincil);
+}
+
+/* Durum / hata / boş kutusu */
+.atlas-durum-kutusu {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--atlas-yuzey);
+  color: var(--atlas-metin);
+  border: 1px solid var(--atlas-cizgi);
+  border-radius: 24px;
+  box-shadow: var(--atlas-golge);
+  font-size: 13.5px;
+  font-weight: 700;
+  max-width: calc(100% - 32px);
+}
+
+.atlas-hata-kutusu {
+  background: var(--renk-hata-zemin, #fde8e8);
+  color: var(--renk-hata, #b0352a);
+  border-color: var(--renk-hata, #b0352a);
+}
+
+.atlas-yenile-dugme {
+  min-height: 32px;
+  padding: 0 12px;
+  background: var(--atlas-yuzey);
+  color: var(--atlas-metin);
+  font-size: 13px;
+}
+
+/* Atıf (K13: ekranın en altında az görünür) */
+.atlas-atif {
+  position: absolute;
+  left: 10px;
+  bottom: 4px;
+  z-index: 2;
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--atlas-ikincil);
+  opacity: 0.68;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 3px var(--atlas-yuzey);
+}
+
+@media (max-width: 1024px) {
+  .atlas-ust {
+    gap: 10px;
+  }
+
+  .atlas-proje-geri {
+    max-width: 130px;
+  }
+
+  .atlas-marka {
+    font-size: 19px;
+  }
+
+  .atlas-sekmeler {
+    gap: 6px;
+  }
+
+  .atlas-arama-dugme {
+    width: auto;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+
+  .atlas-arama-dugme span,
+  .atlas-arama-dugme kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 740px) {
+  .atlas-sayfasi {
+    --atlas-bas: 54px;
+    --atlas-alt: clamp(200px, 28vh, 236px);
+    --atlas-bosluk: 10px;
+  }
+
+  .atlas-ust {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .atlas-ust-sol {
+    gap: 4px;
+    flex: none;
+  }
+
+  .atlas-proje-geri {
+    min-width: 44px;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .atlas-proje-geri span {
+    display: none;
+  }
+
+  /* Telefonda dört sekmeye yer açmak için marka gizlenir. */
+  .atlas-marka {
+    display: none;
+  }
+
+  .atlas-sekmeler {
+    flex: 1 1 auto;
+    gap: 2px;
+  }
+
+  .atlas-sekmeler .atlas-dugme {
+    font-size: 13px;
+    padding: 0 6px;
+    min-width: 44px;
+  }
+
+  .atlas-araclar {
+    gap: 2px;
+  }
+
+  .atlas-katman-kutu span {
+    display: none;
+  }
+
+  .atlas-sol-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 62%;
+    z-index: 7;
+    gap: 0;
+    background: var(--atlas-yuzey);
+    border-top: 1px solid var(--atlas-cizgi);
+    border-radius: 18px 18px 0 0;
+    box-shadow: var(--atlas-golge);
+  }
+
+  .atlas-sol-panel > * {
+    width: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .atlas-sol-panel > * + * {
+    border-top: 1px solid var(--atlas-cizgi);
+  }
+
+  .atlas-acilir-panel,
+  .atlas-katman-paneli,
+  .atlas-dizin-paneli,
+  .atlas-arama-paneli,
+  .atlas-yil-paneli {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-height: 68%;
+    z-index: 8;
+    border-radius: 18px 18px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+
+/* Basılı harita düğmesi (ör. zaman merceği açık) */
+.atlas-sag-araclar .atlas-dugme.secili {
+  background: var(--atlas-bordo);
+  border-color: var(--atlas-bordo);
+  color: var(--atlas-yuzey);
+}

@@ -1,0 +1,39 @@
+[project]
+name = "beyin"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "webauthn>=2.2,<3",
+    "argon2-cffi",
+    "pypdfium2>=5.15.2",
+    "python-pptx>=1.0.2",
+    "python-docx>=1.2",
+    "pillow>=13.0.0",
+    "readability-lxml>=0.9",
+    "lxml>=6.2.1",
+    "pyyaml>=6.0.4",
+    "yt-dlp>=2026.12.6",
+    "python-multipart>=0.0.34",
+    "fsrs>=6.3.4",
+    "pywebpush>=2,<3",
+    "cryptography>=51.0.1",
+    "requests>=2.34.2",
+    "httpx",
+    "fastembed>=0.9.1",
+    "numpy>=2.5.5",
+    "fsrs-rs-python==0.9.3",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+

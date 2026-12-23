@@ -1,0 +1,293 @@
+.atlas-karsilastir {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  font-family: var(--font-arayuz);
+}
+
+.atlas-karsilastir-perde {
+  position: absolute;
+  left: var(--atlas-bolme, 50%);
+  top: 0;
+  bottom: 0;
+  width: 52px;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  touch-action: none;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    90deg,
+    rgba(52, 28, 18, 0) 24%,
+    rgba(52, 28, 18, 0.15) 46%,
+    var(--renk-yuzey) 47% 53%,
+    rgba(52, 28, 18, 0.15) 54%,
+    rgba(52, 28, 18, 0) 76%
+  );
+}
+
+.atlas-karsilastir-perde:focus-visible {
+  outline: none;
+}
+
+.atlas-karsilastir-perde:focus-visible .atlas-karsilastir-tutamac {
+  outline: 3px solid var(--renk-baglanti);
+  outline-offset: 2px;
+}
+
+.atlas-karsilastir-tutamac {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--renk-yuzey);
+  color: var(--renk-bordo);
+  border: 1px solid var(--renk-cizgi);
+  box-shadow:
+    0 3px 8px rgba(52, 34, 23, 0.12),
+    0 10px 28px rgba(59, 37, 21, 0.16);
+}
+
+.atlas-karsilastir-yil-grup {
+  position: absolute;
+  top: 20px;
+  z-index: 2;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.atlas-karsilastir-sol {
+  left: 25%;
+}
+
+.atlas-karsilastir-sag {
+  left: 75%;
+}
+
+.atlas-karsilastir-yil-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 12px;
+  background: var(--renk-yuzey);
+  color: var(--renk-bordo);
+  font-family: var(--font-okuma);
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 3px 8px rgba(52, 34, 23, 0.08),
+    0 10px 28px rgba(59, 37, 21, 0.12);
+  transition: background-color 0.16s, border-color 0.16s;
+}
+
+.atlas-karsilastir-yil-dugme:hover {
+  background: var(--renk-zemin);
+  border-color: var(--renk-bordo);
+}
+
+.atlas-karsilastir-kapat {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 999px;
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  cursor: pointer;
+  box-shadow:
+    0 3px 8px rgba(52, 34, 23, 0.08),
+    0 10px 28px rgba(59, 37, 21, 0.12);
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.atlas-karsilastir-kapat:hover {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-bordo);
+}
+
+.atlas-karsilastir-secici {
+  margin-top: 8px;
+  width: min(268px, 84vw);
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  box-shadow:
+    0 4px 12px rgba(52, 34, 23, 0.12),
+    0 14px 32px rgba(59, 37, 21, 0.18);
+}
+
+.atlas-karsilastir-secici-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.atlas-karsilastir-secici-baslik {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--renk-ikincil);
+}
+
+.atlas-karsilastir-secici-kapat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--renk-zemin);
+  color: var(--renk-metin);
+  cursor: pointer;
+}
+
+.atlas-karsilastir-secici-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-karsilastir-cag {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-zemin);
+}
+
+.atlas-karsilastir-cag-dugme {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--renk-ikincil);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.atlas-karsilastir-cag-dugme.etkin {
+  background: var(--renk-yuzey);
+  color: var(--renk-bordo);
+  box-shadow: 0 1px 3px rgba(52, 34, 23, 0.12);
+}
+
+.atlas-karsilastir-girdi {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 10px;
+  background: var(--renk-zemin);
+  color: var(--renk-metin);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-karsilastir-uygula {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--renk-bordo);
+  color: var(--renk-bordo-uzeri);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.16s;
+}
+
+.atlas-karsilastir-uygula:hover {
+  background: var(--renk-bordo-hover);
+}
+
+.atlas-karsilastir-adimlar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.atlas-karsilastir-adimlar button {
+  min-height: 32px;
+  padding: 0 4px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 8px;
+  background: var(--renk-zemin);
+  color: var(--renk-metin);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.atlas-karsilastir-adimlar button:hover {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-bordo);
+  border-color: var(--renk-bordo);
+}
+
+[data-tema='koyu'] .atlas-karsilastir-perde {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 24%,
+    rgba(0, 0, 0, 0.35) 46%,
+    var(--renk-yuzey) 47% 53%,
+    rgba(0, 0, 0, 0.35) 54%,
+    rgba(0, 0, 0, 0) 76%
+  );
+}
+
+@media (max-width: 740px) {
+  .atlas-karsilastir-yil-grup {
+    top: 12px;
+  }
+
+  .atlas-karsilastir-sol {
+    left: 22%;
+  }
+
+  .atlas-karsilastir-sag {
+    left: 72%;
+  }
+
+  .atlas-karsilastir-yil-dugme {
+    font-size: 16px;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .atlas-karsilastir-kapat {
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

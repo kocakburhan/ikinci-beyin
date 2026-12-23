@@ -1,0 +1,93 @@
+/*
+ * Projeler yenilemesinin renk belirteçleri (onaylı demo: Projeler.html).
+ * Liste ve detay ekranları yalnızca bu değişkenleri kullanır; sabit renk yazılmaz.
+ * Koyu/açık değerler demonun body ve body.light değerleridir. İstanbul silüeti yok:
+ * üst alanlar düz renk geçişidir (--pj-sahne-*).
+ */
+[data-tema='koyu'] .pj,
+[data-tema='koyu'] .pj-katman {
+  --pj-zemin: #1d181b;
+  --pj-yuzey: #292226;
+  --pj-alan: #342a30;
+  --pj-cizgi: #45373e;
+  --pj-soluk: #c3afb8;
+  --pj-metin: #fff2ef;
+  --pj-vurgu: #ffa9bf;
+  --pj-ton: #492a37;
+  --pj-ana: #b43f62;
+  --pj-ana-uzeri: #ffffff;
+  --pj-tehlike: #fc8792;
+  --pj-golge: #0004;
+  --pj-perde: #130b11a6;
+  --pj-klasor-golge: #1b111735;
+  --pj-klasor-koyu: #32242c;
+
+  --pj-sahne-zemin: linear-gradient(110deg, #39222f, #572d40 65%, #70394b);
+  --pj-sahne-cizgi: #754257;
+  --pj-sahne-metin: #fff0e8;
+  --pj-sahne-ust: #ffc6c2;
+  --pj-sahne-alt: #f9e2da;
+  --pj-sahne-dugme: #2a192885;
+  --pj-sahne-dugme-metin: #fff1e9;
+  --pj-sahne-dugme-cizgi: #ffe4da65;
+  --pj-sahne-ana: #ffd4d9;
+  --pj-sahne-ana-metin: #562432;
+
+  /* Tür renkleri: ders, araştırma, yazım, içerik, genel. */
+  --pj-tur-ders: #ff9aaf;
+  --pj-tur-arastirma: #82d2b8;
+  --pj-tur-yazim: #b5acff;
+  --pj-tur-icerik: #f2b175;
+  --pj-tur-genel: #90c6eb;
+  /* Tür etiketinin yazı rengi (koyuda tür renginin kendisi). */
+  --pj-etiket-karisim: transparent;
+}
+
+/* Açık tema varsayılandır; koyu blok daha özgül olduğu için koyu temada o kazanır. */
+.pj,
+.pj-katman {
+  --pj-zemin: #faf5f2;
+  --pj-yuzey: #fffefd;
+  --pj-alan: #f8efef;
+  --pj-cizgi: #e7dad8;
+  --pj-soluk: #795f6b;
+  --pj-metin: #35232d;
+  --pj-vurgu: #982f50;
+  --pj-ton: #fbe2e9;
+  --pj-ana: #972e50;
+  --pj-ana-uzeri: #ffffff;
+  --pj-tehlike: #ad2138;
+  --pj-golge: #4a243326;
+  --pj-perde: #130b11a6;
+  --pj-klasor-golge: #1b111735;
+  --pj-klasor-koyu: #32242c;
+
+  --pj-sahne-zemin: linear-gradient(110deg, #f7e0e5, #f4e9e4);
+  --pj-sahne-cizgi: #ead3d9;
+  --pj-sahne-metin: #452333;
+  --pj-sahne-ust: #8e324f;
+  --pj-sahne-alt: #663e4d;
+  --pj-sahne-dugme: #ffffff99;
+  --pj-sahne-dugme-metin: #77334b;
+  --pj-sahne-dugme-cizgi: #d9b1bd;
+  --pj-sahne-ana: #963250;
+  --pj-sahne-ana-metin: #ffffff;
+
+  --pj-tur-ders: #ff9aaf;
+  --pj-tur-arastirma: #82d2b8;
+  --pj-tur-yazim: #b5acff;
+  --pj-tur-icerik: #f2b175;
+  --pj-tur-genel: #90c6eb;
+  /* Açıkta tür etiketi okunur olsun diye koyulaştırılır: color-mix(--renk 55%, #201720). */
+  --pj-etiket-karisim: #201720;
+}
+
+/* Değişmeyen ölçüler ve yazı tipleri. */
+.pj,
+.pj-katman {
+  --pj-baslik-font: 600 30px/1.32 var(--font-okuma);
+  --pj-yaricap: 18px;
+  --pj-yaricap-sahne: 20px;
+  --pj-yaricap-dugme: 11px;
+  color: var(--pj-metin);
+}

@@ -1,0 +1,16 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "Defter notunu hazırla",
+      "metin_parcalari": [
+        "Defter notu hazır."
+      ],
+      "dosyalar": [
+        {
+          "yol": "projeler/rumeli-arsivi/defter-notu.md",
+          "metin": "---\nbaslik: Defter karşılaştırma notu\n---\n\nRumeli tahrirlerinde mülazemet kaydını karşılaştır. [@anonimtarihsiz]\n"
+        }
+      ]
+    }
+  ]
+}

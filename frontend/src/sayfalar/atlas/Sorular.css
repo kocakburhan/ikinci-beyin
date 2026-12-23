@@ -1,0 +1,303 @@
+.atlas-sorular-kok {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-arayuz);
+}
+
+.atlas-sorular-isaret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 999px;
+  background: var(--renk-yuzey);
+  color: var(--renk-bordo);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(52, 34, 23, 0.08);
+  transition: background-color 0.16s, border-color 0.16s;
+}
+
+.atlas-sorular-isaret:hover,
+.atlas-sorular-isaret.etkin {
+  background: var(--renk-toz-pembe);
+  border-color: var(--renk-bordo);
+}
+
+.atlas-sorular-sayi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--renk-bordo);
+  color: var(--renk-bordo-uzeri);
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-soru-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 25;
+  width: min(400px, 92vw);
+  max-height: min(74dvh, 620px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  box-shadow:
+    0 6px 18px rgba(52, 34, 23, 0.12),
+    0 18px 42px rgba(59, 37, 21, 0.18);
+  overflow: hidden;
+  animation: atlas-soru-gel 0.2s ease;
+}
+
+.atlas-soru-panel-ust {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 14px 20px;
+  border-bottom: 1px solid var(--renk-cizgi);
+}
+
+.atlas-soru-panel-baslik {
+  margin: 0;
+  font-family: var(--font-okuma);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: var(--renk-metin);
+}
+
+.atlas-soru-panel-alt {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--renk-ikincil);
+}
+
+.atlas-soru-panel-kapat {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--renk-zemin);
+  color: var(--renk-metin);
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.atlas-soru-panel-kapat:hover {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-bordo);
+}
+
+.atlas-soru-panel-liste {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.atlas-soru-kart {
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-zemin);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.atlas-soru-kart.odakli {
+  border-color: var(--renk-bordo);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--renk-bordo) 18%, transparent);
+}
+
+.atlas-soru-ozet {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--renk-metin);
+}
+
+.atlas-soru-metin {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--renk-ikincil);
+  white-space: pre-wrap;
+}
+
+.atlas-soru-kaynaklar {
+  border-top: 1px solid var(--renk-ince-cizgi);
+  padding-top: 6px;
+}
+
+.atlas-soru-kaynaklar-baslik {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--renk-ikincil);
+  cursor: pointer;
+  user-select: none;
+}
+
+.atlas-soru-kaynaklar-baslik:hover {
+  color: var(--renk-bordo);
+}
+
+.atlas-soru-kaynaklar-liste {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--renk-ikincil);
+}
+
+.atlas-soru-kaynak-bag {
+  color: var(--renk-baglanti);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.atlas-soru-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.atlas-soru-etiket {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.atlas-soru-girdi {
+  width: 100%;
+  resize: vertical;
+  min-height: 58px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.atlas-soru-girdi::placeholder {
+  color: var(--renk-ikincil);
+}
+
+.atlas-soru-hata {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--renk-hata-zemin);
+  color: var(--renk-hata);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.atlas-soru-islemler {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-soru-gonder {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--renk-bordo);
+  color: var(--renk-bordo-uzeri);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.16s, opacity 0.16s;
+}
+
+.atlas-soru-gonder:hover:not(:disabled) {
+  background: var(--renk-bordo-hover);
+}
+
+.atlas-soru-gonder:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.atlas-soru-onemsiz {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 10px;
+  background: var(--renk-yuzey);
+  color: var(--renk-ikincil);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.atlas-soru-onemsiz:hover:not(:disabled) {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-bordo);
+}
+
+.atlas-soru-onemsiz:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@keyframes atlas-soru-gel {
+  from {
+    opacity: 0.25;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 740px) {
+  .atlas-soru-panel {
+    position: fixed;
+    top: auto;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100dvh - 140px - env(safe-area-inset-bottom));
+  }
+
+  .atlas-soru-panel-liste {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}

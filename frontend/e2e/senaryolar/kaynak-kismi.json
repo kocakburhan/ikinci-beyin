@@ -1,0 +1,16 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "/kaynak-isle/SKILL.md",
+      "metin_parcalari": [
+        "Giriş bölümü işlendi.\nDURUM: KISMİ"
+      ],
+      "dosyalar": [
+        {
+          "yol": "kaynaklar/anonimtarihsiz/kaynak.md",
+          "metin": "---\nbaslik: Tahrir defterlerinde dirlik kayıtları\ntur: web\nyazarlar: [Ayşe Demir]\nyil: 1998\ndil: tr\nbirincil: false\nkunye_eksik: false\nislenen_bolumler: [Giriş]\ncsl:\n  type: webpage\n  title: Tahrir defterlerinde dirlik kayıtları\n---\n## Özet\n\nTahrir defterleri üzerinden Rumeli'de dirlik tahsisi incelenir.\n\n## İçindekiler\n\n- Giriş — s. 1\n"
+        }
+      ]
+    }
+  ]
+}

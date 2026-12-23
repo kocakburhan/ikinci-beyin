@@ -1,0 +1,7 @@
+#!/bin/sh
+# Harness, Codex ikilisini ve app-server argümanını sona ekler.
+case "${1:-}" in
+    arka-plan) adres=agent-arka-plan:4500 ;;
+    *) adres=agent-kontrol:4500 ;;
+esac
+exec socat - "TCP:${adres},connect-timeout=5"

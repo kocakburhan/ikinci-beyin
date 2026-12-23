@@ -1,0 +1,1617 @@
+/*
+ * Civciv maskot. Sahneler sahneler.tsx'te, kendiliğinden hareketler davranis.ts'te.
+ * Bütün dönüş ve ölçek noktaları 512'lik çizim alanının koordinatlarıyla verilir.
+ * "Hareketi azalt" açıkken sahneler durağan kalır.
+ */
+
+:root,
+[data-tema='acik'] {
+  --maskot-parilti: #e8a317;
+  --maskot-golge: rgba(90, 40, 60, 0.14);
+  --maskot-dizustu-ust: #a63b5c;
+  --maskot-dizustu-alt: #7a2236;
+  --maskot-dizustu-taban: #e3c9d0;
+  --maskot-masa-ust: #ecd2c2;
+  --maskot-masa-on: #e3c3b0;
+  --maskot-masa-golge: #cfa792;
+  --maskot-kagit: #fffdf8;
+  --maskot-kagit-cizgi: #ebd5db;
+  --maskot-kalp: #f07f9e;
+  --maskot-bulut: #ffffff;
+  --maskot-bulut-cizgi: #f1d6de;
+  --maskot-sayfa: #fff9ea;
+  --maskot-puf: #fbe3ea;
+  --maskot-z: #8e2c48;
+}
+
+[data-tema='koyu'] {
+  --maskot-parilti: #f5c842;
+  --maskot-golge: rgba(0, 0, 0, 0.35);
+  --maskot-dizustu-ust: #b54d6d;
+  --maskot-dizustu-alt: #812b45;
+  --maskot-dizustu-taban: #6e4a56;
+  --maskot-masa-ust: #5e3e49;
+  --maskot-masa-on: #4c313a;
+  --maskot-masa-golge: #3a242c;
+  --maskot-kagit: #3c2b32;
+  --maskot-kagit-cizgi: #6e4f5b;
+  --maskot-kalp: #f2a7ba;
+  --maskot-bulut: #3d2c33;
+  --maskot-bulut-cizgi: #6a4a56;
+  --maskot-sayfa: #f6ecd6;
+  --maskot-puf: #6a3a4a;
+  --maskot-z: #f2a7ba;
+}
+
+.maskot {
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.maskot__tuval {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.maskot__tuval * {
+  transform-box: view-box;
+}
+
+.maskot--yuz {
+  border-radius: 9999px;
+  overflow: hidden;
+  background: var(--renk-maskot-zemin);
+}
+
+.maskot--yuz .maskot__tuval {
+  overflow: hidden;
+}
+
+.maskot--yuz .m-golge {
+  display: none;
+}
+
+.m-golge {
+  fill: var(--maskot-golge);
+  transform-origin: 256px 500px;
+}
+
+/* ====================================================================== */
+/* Sahne geçişleri                                                        */
+/* ====================================================================== */
+
+.maskot__katman {
+  transform-origin: 256px 500px;
+}
+
+.maskot__katman--giris {
+  animation: m-gir 560ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+.maskot__katman--cikis {
+  animation: m-cik 420ms cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+
+.maskot--sasirmis .maskot__katman--giris {
+  animation: m-saskin-gir 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.maskot--uyuyor .maskot__katman--giris {
+  animation: m-uykuya-dal 900ms ease-out both;
+}
+
+@keyframes m-gir {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.7, 0.55);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-16px) scale(0.95, 1.1);
+  }
+  78% {
+    transform: translateY(0) scale(1.06, 0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes m-cik {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.05, 0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.55, 0.35);
+  }
+}
+
+@keyframes m-saskin-gir {
+  0% {
+    opacity: 0;
+    transform: scale(0.8, 0.6);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-60px) scale(0.9, 1.18);
+  }
+  55% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  68% {
+    transform: translateX(-6px) rotate(-2deg);
+  }
+  78% {
+    transform: translateX(6px) rotate(2deg);
+  }
+  88% {
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes m-uykuya-dal {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) rotate(1deg) scale(1.02, 0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Geçişte etrafa saçılan pofuduk bulutçuklar */
+.m-puf circle {
+  fill: var(--maskot-puf);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-puf 620ms ease-out both;
+}
+
+@keyframes m-puf {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.2);
+  }
+  60% {
+    opacity: 0.7;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4) translateY(-14px);
+  }
+}
+
+/* ====================================================================== */
+/* Kemikli civciv: nefes, baş, tüy, göz kapağı, gözlük parıltısı          */
+/* ====================================================================== */
+
+.m-eylem {
+  transform-origin: 256px 500px;
+}
+
+.m-govde {
+  transform-origin: 256px 505px;
+  animation: m-nefes 3.6s ease-in-out infinite;
+}
+
+.m-bas-eylem,
+.m-bas {
+  transform-origin: 258px 262px;
+}
+
+.m-bas {
+  animation: m-bas-nefes 3.6s ease-in-out infinite;
+}
+
+.m-tuy {
+  transform-origin: 246px 84px;
+  animation: m-tuy-esinti 2.9s ease-in-out infinite;
+}
+
+.m-gozkapagi {
+  transform: translateY(-66px);
+}
+
+.m-yanak ellipse {
+  fill: #f49aae;
+  opacity: 0;
+  filter: blur(5px);
+  transition: opacity 300ms ease;
+}
+
+.m-parilti-bant {
+  transform: translateX(-170px);
+  animation: m-gozluk-parla 11s ease-in-out infinite 2.5s;
+}
+
+@keyframes m-nefes {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 1.024);
+  }
+}
+
+@keyframes m-bas-nefes {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-2px) rotate(-0.9deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(0.9deg);
+  }
+}
+
+@keyframes m-tuy-esinti {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes m-gozluk-parla {
+  0% {
+    transform: translateX(-170px);
+  }
+  8%,
+  100% {
+    transform: translateX(300px);
+  }
+}
+
+/* Göz kırpma */
+.maskot[data-kirp='1'] .m-gozkapagi {
+  animation: m-kirp 200ms ease-in-out;
+}
+
+.maskot[data-kirp='2'] .m-gozkapagi {
+  animation: m-kirp 170ms ease-in-out 2;
+}
+
+@keyframes m-kirp {
+  0%,
+  100% {
+    transform: translateY(-66px);
+  }
+  45%,
+  60% {
+    transform: translateY(0);
+  }
+}
+
+/* ---- Kendiliğinden küçük hareketler ---- */
+
+.maskot[data-eylem='egil-sol'] .m-bas-eylem {
+  animation: m-egil-sol 1.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.maskot[data-eylem='egil-sag'] .m-bas-eylem {
+  animation: m-egil-sag 1.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.maskot[data-eylem='yukari'] .m-bas-eylem {
+  animation: m-yukari 1.5s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.maskot[data-eylem='merak'] .m-bas-eylem {
+  animation: m-merak 1.9s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.maskot[data-eylem='silkin'] .m-bas-eylem {
+  animation: m-silkin 0.9s ease-in-out;
+}
+
+.maskot[data-eylem='zipla'] .m-eylem {
+  animation: m-zipla 0.9s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+.maskot[data-eylem='zipla'] .m-golge {
+  animation: m-golge-zipla 0.9s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+.maskot[data-eylem='kipir'] .m-eylem {
+  animation: m-kipir 1.2s ease-in-out;
+}
+
+.maskot[data-eylem='sallan'] .m-poz {
+  animation: m-sallan 1.6s ease-in-out;
+}
+
+.maskot[data-eylem='pirilti'] .m-parilti-bant {
+  animation: m-gozluk-tek 1s ease-in-out;
+}
+
+.maskot[data-eylem] .m-tuy {
+  animation: m-tuy-yay 1.2s ease-out;
+}
+
+@keyframes m-egil-sol {
+  0%,
+  100% {
+    transform: none;
+  }
+  22%,
+  72% {
+    transform: rotate(-7deg) translateX(-5px);
+  }
+  30% {
+    transform: rotate(-8deg) translateX(-6px);
+  }
+}
+
+@keyframes m-egil-sag {
+  0%,
+  100% {
+    transform: none;
+  }
+  22%,
+  72% {
+    transform: rotate(7deg) translateX(5px);
+  }
+  30% {
+    transform: rotate(8deg) translateX(6px);
+  }
+}
+
+@keyframes m-yukari {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  70% {
+    transform: translateY(-12px) rotate(-2deg) scale(1.01);
+  }
+}
+
+@keyframes m-merak {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: rotate(10deg) translateY(-4px);
+  }
+  32% {
+    transform: rotate(7deg) translateY(-2px);
+  }
+  44% {
+    transform: rotate(10deg) translateY(-4px);
+  }
+  75% {
+    transform: rotate(9deg) translateY(-3px);
+  }
+}
+
+@keyframes m-silkin {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: rotate(-6deg);
+  }
+  30% {
+    transform: rotate(6deg);
+  }
+  45% {
+    transform: rotate(-5deg);
+  }
+  60% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes m-zipla {
+  0%,
+  100% {
+    transform: none;
+  }
+  16% {
+    transform: scale(1.07, 0.9);
+  }
+  42% {
+    transform: translateY(-42px) scale(0.95, 1.08);
+  }
+  52% {
+    transform: translateY(-46px) scale(1, 1);
+  }
+  74% {
+    transform: translateY(0) scale(1.09, 0.9);
+  }
+  88% {
+    transform: scale(0.98, 1.03);
+  }
+}
+
+@keyframes m-golge-zipla {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  48% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+}
+
+@keyframes m-kipir {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: rotate(-3deg) scale(1.02, 0.98);
+  }
+  35% {
+    transform: rotate(3deg) scale(0.98, 1.02);
+  }
+  55% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes m-sallan {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes m-gozluk-tek {
+  0% {
+    transform: translateX(-170px);
+  }
+  100% {
+    transform: translateX(300px);
+  }
+}
+
+@keyframes m-tuy-yay {
+  0% {
+    transform: rotate(0deg);
+  }
+  14% {
+    transform: rotate(-14deg);
+  }
+  32% {
+    transform: rotate(11deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+  68% {
+    transform: rotate(4deg);
+  }
+  84% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* ---- Dokununca kıkırdama ---- */
+
+.maskot[data-durt] .m-eylem {
+  animation: m-durt 650ms cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+.maskot[data-durt] .m-yanak ellipse {
+  opacity: 0.55;
+}
+
+.m-durt-kalp path {
+  fill: var(--maskot-kalp);
+  opacity: 0;
+  transform-origin: 256px 74px;
+}
+
+.maskot[data-durt] .m-durt-kalp path {
+  animation: m-durt-kalp 1s ease-out;
+}
+
+.maskot[data-durt='2'] .m-durt-kalp {
+  transform: translateX(-70px) rotate(-12deg);
+}
+
+.maskot[data-durt='3'] .m-durt-kalp {
+  transform: translateX(80px) rotate(12deg);
+}
+
+@keyframes m-durt {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.1, 0.86);
+  }
+  45% {
+    transform: translateY(-14px) scale(0.94, 1.08);
+  }
+  65% {
+    transform: scale(1.04, 0.96) rotate(-2deg);
+  }
+  82% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes m-durt-kalp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) scale(0.9);
+  }
+}
+
+/* ====================================================================== */
+/* Ortak süsler                                                           */
+/* ====================================================================== */
+
+.m-pirilti {
+  fill: var(--maskot-parilti);
+  opacity: 0;
+  animation: m-yildiz 2s ease-in-out infinite;
+}
+
+@keyframes m-yildiz {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.9) rotate(60deg);
+  }
+}
+
+.m-kalp {
+  fill: var(--maskot-kalp);
+  opacity: 0;
+  animation: m-kalp-uc 2.8s ease-out infinite;
+}
+
+@keyframes m-kalp-uc {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.3) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1.1) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-50px) scale(0.95) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) scale(0.8) rotate(-6deg);
+  }
+}
+
+/* ====================================================================== */
+/* Yazıyor                                                                */
+/* ====================================================================== */
+
+.m-sahne-yaziyor .m-bas {
+  animation: m-yazar-bas 0.92s ease-in-out infinite;
+}
+
+.m-kanat--sol {
+  transform-origin: 190px 300px;
+  animation: m-tus 0.38s ease-in-out infinite;
+}
+
+.m-kanat--sag {
+  transform-origin: 322px 300px;
+  animation: m-tus 0.46s ease-in-out infinite 0.17s;
+}
+
+.m-ekran-isigi {
+  animation: m-ekran 3.1s ease-in-out infinite;
+}
+
+.m-dizustu-simge {
+  transform-origin: 256px 372px;
+  animation: m-simge 2.6s ease-in-out infinite;
+}
+
+.m-ucan-harf {
+  fill: var(--renk-bordo);
+  font-weight: 800;
+  font-family: inherit;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-harf-uc 3.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+.m-tik path {
+  stroke: var(--maskot-parilti);
+  stroke-width: 5;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0;
+  animation: m-tik 0.69s ease-out infinite;
+}
+
+@keyframes m-yazar-bas {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(3px) rotate(-1.2deg);
+  }
+  65% {
+    transform: translateY(1px) rotate(1deg);
+  }
+}
+
+@keyframes m-tus {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(13px) rotate(-4deg);
+  }
+}
+
+@keyframes m-ekran {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes m-simge {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes m-harf-uc {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.3) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(0, -20px) scale(1.1) rotate(-6deg);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sapma, 20px), -230px) scale(0.75) rotate(18deg);
+  }
+}
+
+@keyframes m-tik {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2) translateY(-6px);
+  }
+}
+
+/* ====================================================================== */
+/* Araştırıyor                                                            */
+/* ====================================================================== */
+
+.m-kagit {
+  transform: rotate(var(--aci));
+  animation: m-kagit 5s ease-in-out infinite;
+}
+
+.m-buldum line {
+  stroke: var(--maskot-parilti);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.m-buldum {
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+.m-buldum--oynat {
+  animation: m-buldum 0.9s ease-out;
+}
+
+@keyframes m-kagit {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--aci));
+  }
+  50% {
+    transform: translateY(-16px) rotate(calc(var(--aci) + 5deg));
+  }
+}
+
+@keyframes m-buldum {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* ====================================================================== */
+/* İnternette                                                             */
+/* ====================================================================== */
+
+.m-sahne-internette .m-bas-eylem {
+  transform: rotate(4deg);
+}
+
+.m-kure {
+  animation: m-kure-suzul 4.4s ease-in-out infinite;
+}
+
+.m-kure-hale {
+  fill: var(--maskot-parilti);
+  opacity: 0.14;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-hale 2.2s ease-in-out infinite;
+}
+
+.m-kitalar {
+  animation: m-kita-don 7s linear infinite;
+}
+
+.m-uydu {
+  animation: m-uydu-x 3.2s ease-in-out infinite;
+}
+
+.m-uydu circle {
+  animation: m-uydu-y 3.2s linear infinite;
+}
+
+.m-baglanti {
+  opacity: 0;
+  animation: m-baglanti 4s ease-in-out infinite;
+}
+
+@keyframes m-kure-suzul {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes m-hale {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.22;
+  }
+}
+
+@keyframes m-kita-don {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--genislik)));
+  }
+}
+
+@keyframes m-uydu-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(calc(-2 * var(--rx)));
+  }
+}
+
+@keyframes m-uydu-y {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: translateY(var(--ry));
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  75% {
+    transform: translateY(calc(-1 * var(--ry)));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes m-baglanti {
+  0% {
+    opacity: 0;
+    transform: translate(-10px, 20px);
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -40px);
+  }
+}
+
+/* ====================================================================== */
+/* Yardımcılar                                                            */
+/* ====================================================================== */
+
+.m-minik-yol {
+  animation: m-minik-yol 6.3s ease-in-out infinite;
+}
+
+.m-minik-yon {
+  transform-origin: 64px 450px;
+  animation: m-minik-yon 6.3s steps(1) infinite;
+}
+
+.m-minik {
+  transform-origin: 64px 508px;
+  animation: m-minik-kos 0.34s ease-in-out infinite alternate;
+}
+
+.m-minik-kagit {
+  transform-origin: 62px 392px;
+  animation: m-minik-kagit 0.68s ease-in-out infinite;
+}
+
+.m-toz circle {
+  fill: var(--maskot-puf);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-toz 0.68s ease-out infinite;
+}
+
+@keyframes m-minik-yol {
+  0%,
+  100% {
+    transform: translate(-10px, var(--y, 0));
+  }
+  46%,
+  54% {
+    transform: translate(390px, var(--y, 0));
+  }
+}
+
+@keyframes m-minik-yon {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes m-minik-kos {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+@keyframes m-minik-kagit {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-8deg) translateY(-3px);
+  }
+}
+
+@keyframes m-toz {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6) translate(-8px, -4px);
+  }
+}
+
+/* ====================================================================== */
+/* Mutlu, alkış                                                           */
+/* ====================================================================== */
+
+.m-poz {
+  transform-origin: 256px 500px;
+}
+
+.m-poz--mutlu {
+  animation: m-sevinc 1.15s ease-in-out infinite;
+}
+
+.m-sahne-mutlu .m-golge {
+  animation: m-golge-sevinc 1.15s ease-in-out infinite;
+}
+
+.m-poz--alkis {
+  animation: m-alkis 0.5s ease-in-out infinite;
+}
+
+.m-alkis-darbe line {
+  stroke: var(--maskot-parilti);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: m-darbe 0.5s ease-out infinite;
+}
+
+.maskot__konfeti {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-konfeti 2.6s linear infinite;
+}
+
+@keyframes m-sevinc {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: scale(1.05, 0.93);
+  }
+  45% {
+    transform: translateY(-28px) scale(0.97, 1.05) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(0) scale(1.06, 0.94) rotate(1deg);
+  }
+  86% {
+    transform: scale(0.99, 1.01) rotate(0deg);
+  }
+}
+
+@keyframes m-golge-sevinc {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: scale(0.72);
+    opacity: 0.6;
+  }
+}
+
+@keyframes m-alkis {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-5px) scale(0.985, 1.015);
+  }
+  55% {
+    transform: translateY(0) scale(1.02, 0.98);
+  }
+}
+
+@keyframes m-darbe {
+  0%,
+  45% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes m-konfeti {
+  0% {
+    opacity: 0;
+    transform: translate(0, -30px) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--kay, 0), 540px) rotate(var(--don, 360deg));
+  }
+}
+
+/* ====================================================================== */
+/* Düşünceli                                                              */
+/* ====================================================================== */
+
+.m-poz--dusunceli {
+  animation: m-hmm 5.2s ease-in-out infinite;
+}
+
+.maskot__baloncuk,
+.m-bulut-govde {
+  fill: var(--maskot-bulut);
+  stroke: var(--maskot-bulut-cizgi);
+  stroke-width: 3;
+}
+
+.maskot__baloncuk {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  animation: m-balon-cik 4.2s ease-in-out infinite both;
+}
+
+.m-bulut {
+  animation-name: m-bulut;
+}
+
+.m-disli {
+  fill: var(--renk-bordo);
+  opacity: 0.85;
+  stroke: none;
+}
+
+.m-disli--buyuk {
+  animation: m-don 5s linear infinite;
+}
+
+.m-disli--kucuk {
+  fill: #c9a24a;
+  animation: m-don 3.4s linear infinite reverse;
+}
+
+.m-disliler {
+  animation: m-disli-gor 7s ease-in-out infinite;
+}
+
+.m-ampul {
+  opacity: 0;
+  transform-origin: 476px 44px;
+  animation: m-ampul 7s ease-in-out infinite;
+}
+
+.m-ampul-isik line {
+  stroke: var(--maskot-parilti);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 12 40;
+  stroke-dashoffset: -22;
+}
+
+.m-ampul-isik {
+  transform-origin: 476px 34px;
+  animation: m-isik 7s ease-in-out infinite;
+}
+
+.maskot__nokta {
+  fill: var(--renk-ikincil);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-nokta 1.2s ease-in-out infinite;
+}
+
+@keyframes m-hmm {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-3px);
+  }
+}
+
+@keyframes m-balon-cik {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  18%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes m-bulut {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  22% {
+    transform: scale(1);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes m-don {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes m-disli-gor {
+  0%,
+  58% {
+    opacity: 1;
+  }
+  64%,
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes m-ampul {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  74%,
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes m-isik {
+  0%,
+  66% {
+    opacity: 0;
+    transform: scale(0.7) rotate(0deg);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.1) rotate(10deg);
+  }
+  90% {
+    opacity: 0.8;
+    transform: scale(1) rotate(25deg);
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes m-nokta {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* ====================================================================== */
+/* Okuyor                                                                 */
+/* ====================================================================== */
+
+.m-poz--okuyor {
+  animation: m-okur 4.6s ease-in-out infinite;
+}
+
+.m-sayfa path:first-child {
+  fill: var(--maskot-sayfa);
+  stroke: #e2d2b8;
+  stroke-width: 2;
+}
+
+.m-sayfa-cizgi {
+  fill: none;
+  stroke: #d9c6a5;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.m-sayfa {
+  opacity: 0;
+  transform-origin: 262px 292px;
+  animation: m-sayfa-cevir 3.8s ease-in-out infinite;
+}
+
+.maskot__harf {
+  fill: var(--renk-bordo);
+  font-weight: 800;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-harf-uc 4.2s ease-out infinite;
+}
+
+@keyframes m-okur {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(1.4deg) translateY(1px);
+  }
+  70% {
+    transform: rotate(-0.8deg);
+  }
+}
+
+@keyframes m-sayfa-cevir {
+  0%,
+  52% {
+    opacity: 0;
+    transform: scaleX(1) skewY(0deg);
+  }
+  56% {
+    opacity: 1;
+    transform: scaleX(1) skewY(-4deg) translateY(-4px);
+  }
+  80% {
+    opacity: 1;
+    transform: scaleX(-1) skewY(-8deg) translateY(-8px);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: scaleX(-1) skewY(0deg);
+  }
+}
+
+/* ====================================================================== */
+/* Uyuyor                                                                 */
+/* ====================================================================== */
+
+.m-poz--uyuyor {
+  animation: m-uyku 4.4s ease-in-out infinite;
+}
+
+.m-burun-balonu {
+  animation: m-burun-balonu 4.4s ease-in-out infinite;
+}
+
+.maskot__z {
+  fill: var(--maskot-z);
+  font-weight: 800;
+  font-family: inherit;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m-z 3.6s ease-out infinite;
+}
+
+.m-ay path {
+  fill: #f5d76e;
+}
+
+.m-ay {
+  transform-origin: 90px 70px;
+  animation: m-ay 6s ease-in-out infinite;
+}
+
+@keyframes m-uyku {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.018, 1.035);
+  }
+}
+
+@keyframes m-burun-balonu {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  46% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  52% {
+    transform: scale(1.08, 0.96);
+  }
+  58% {
+    transform: scale(0.98, 1.03);
+  }
+  90% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+}
+
+@keyframes m-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.5) rotate(-10deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(30px, -70px) scale(1.1) rotate(14deg);
+  }
+}
+
+@keyframes m-ay {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+/* ====================================================================== */
+/* Şaşkın                                                                 */
+/* ====================================================================== */
+
+.m-poz--sasirmis {
+  animation: m-titre 3.6s ease-in-out infinite 0.8s;
+}
+
+.m-unlem {
+  fill: var(--renk-bordo);
+  transform-origin: 425px 112px;
+  animation: m-unlem 1.8s cubic-bezier(0.3, 1.6, 0.5, 1) infinite;
+}
+
+.maskot__cizgi path {
+  stroke: var(--renk-bordo);
+  stroke-width: 7;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.maskot__cizgi {
+  transform-origin: 90px 80px;
+  animation: m-cizgi 1.8s ease-out infinite;
+}
+
+.m-ter {
+  fill: #9ccbe5;
+  animation: m-ter 3s ease-in infinite 0.6s;
+  opacity: 0;
+}
+
+@keyframes m-titre {
+  0%,
+  10%,
+  100% {
+    transform: none;
+  }
+  2% {
+    transform: translateX(-3px) rotate(-1deg);
+  }
+  4% {
+    transform: translateX(3px) rotate(1deg);
+  }
+  6% {
+    transform: translateX(-2px);
+  }
+  8% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes m-unlem {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  10% {
+    transform: scale(1.3, 0.8) rotate(-8deg);
+  }
+  25% {
+    transform: scale(0.9, 1.15) rotate(6deg);
+  }
+  40% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes m-cizgi {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes m-ter {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+    transform: translateY(46px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+
+/* ====================================================================== */
+/* Hareketi azalt                                                         */
+/* ====================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .maskot *,
+  .maskot *::before,
+  .maskot *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .maskot__z,
+  .m-kalp,
+  .m-pirilti,
+  .maskot__baloncuk,
+  .maskot__konfeti,
+  .m-baglanti,
+  .m-disliler {
+    opacity: 1;
+  }
+
+  .m-ucan-harf,
+  .maskot__harf,
+  .m-tik path,
+  .m-puf,
+  .m-durt-kalp,
+  .m-buldum,
+  .m-sayfa,
+  .m-ampul,
+  .m-ter {
+    opacity: 0;
+  }
+}

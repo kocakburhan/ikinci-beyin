@@ -1,0 +1,181 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Sayfa from '../components/Sayfa.astro';
+import { digerDil, diller, disBaglanti, dosyaYolu, goreli, koken, menu, metin, profil,
+  sayfaYolu, siteAdi, sonParca, yayinlar, yazilariAl, yerel } from '../veri';
+import type { Dil, Yayin, Yazi } from '../veri';
+
+type Props = { dil: Dil; bolum: string; slug?: string; sayfa?: CollectionEntry<'sayfalar'>;
+  yazi?: Yazi; yayin?: Yayin; yedekDil?: boolean; alternatif?: string };
+
+export async function getStaticPaths() {
+  const sayfalar = await getCollection('sayfalar');
+  const yazilar = await yazilariAl();
+  const slugGecerli = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+  for (const entry of [...sayfalar, ...yazilar]) {
+    if (/\[\[|\[@genel\]/u.test((entry.body ?? '') + JSON.stringify(entry.data))) throw new Error(`Yayın kopyasında özel işaret var: ${entry.id}`);
+  }
+  if (![...menu, ...yayinlar].every((oge) => slugGecerli(oge.slug))
+      || !yazilar.every((yazi) => slugGecerli(sonParca(yazi.id)))) {
+    throw new Error('Bölüm, yazı veya yayın adresi geçersiz.');
+  }
+
+  function rota(props: Props, ...parcalar: string[]) {
+    const yol = sayfaYolu(props.dil, ...parcalar).slice(1, -1) || undefined;
+    return { params: { yol }, props };
+  }
+
+  // Menü bölümleri tek sayfalık ana sayfanın içindedir. Ayrı adres yalnızca yazı/yayın listeleri
+  // ve tek tek yazı/yayın sayfalarıdır.
+  const bolumler = [...(yazilar.length ? ['yazilar'] : []), ...(yayinlar.length ? ['yayinlar'] : [])];
+  const yazilarById = new Map(yazilar.map((yazi) => [yazi.id, yazi]));
+  const yazilarSlug = new Set(yazilar.map((yazi) => sonParca(yazi.id)));
+  return diller.flatMap((dil) => [
+    rota({ dil, bolum: '' }),
+    ...bolumler.map((bolum) => rota({ dil, bolum }, bolum)),
+    ...[...yazilarSlug].map((slug) => {
+      const yazi = yazilarById.get(`${dil}/yazilar/${slug}`);
+      return rota({ dil, bolum: 'yazilar', slug, yazi, yedekDil: !yazi,
+        alternatif: sayfaYolu(digerDil(dil), 'yazilar', slug) }, 'yazilar', slug);
+    }),
+    ...yayinlar.map((yayin) => rota({ dil, bolum: 'yayinlar', slug: yayin.slug, yayin }, 'yayinlar', yayin.slug)),
+  ]);
+}
+
+const { dil, bolum, slug, sayfa, yazi, yayin, yedekDil, alternatif } = Astro.props;
+const yol = sayfaYolu(dil, bolum, slug ?? '');
+const t = metin[dil];
+const diger = alternatif ?? sayfaYolu(digerDil(dil), bolum, slug ?? '');
+const link = (hedef: string) => goreli(yol, hedef);
+const menuAdi = menu.find((oge) => oge.slug === bolum)?.[dil];
+const baslik = yazi?.data.baslik ?? (yayin && yerel(yayin.baslik, dil)) ?? sayfa?.data.baslik
+  ?? (yedekDil ? t.yazilar : menuAdi || (bolum ? bolum : siteAdi));
+const aciklama = (yazi?.data.yayin_bicimi === 'kunye' ? undefined : yazi?.data.ozet) ?? (yayin && yerel(yayin.ozet, dil)) ?? sayfa?.data.ozet;
+const giris = yazi?.data.yayin_bicimi === 'tam' ? yazi : sayfa;
+const Content = giris ? (await render(giris)).Content : null;
+const tumYazilar = !bolum || (bolum === 'yazilar' && !slug)
+  ? (await yazilariAl()).filter((oge) => oge.data.dil === dil) : [];
+const kartlar = tumYazilar;
+const tarih = new Intl.DateTimeFormat(dil, { dateStyle: 'long', timeZone: 'UTC' });
+const cv = dosyaYolu('cv.pdf');
+const kapak = dosyaYolu(yazi?.data.kapak);
+const pdf = dosyaYolu(yayin?.pdf);
+const doi = yayin?.doi ?? yazi?.data.doi;
+const dergi = yayin?.dergi ?? yazi?.data.dergi;
+const yazarlar = yayin?.yazarlar ?? (profil.ad ? [profil.ad] : []);
+const yayinTarihi = yazi?.data.tarih.toISOString().slice(0, 10);
+const kunye: [string, string | number | undefined][] = yayin || yazi?.data.tur === 'makale' ? [
+  ['citation_title', baslik], ...yazarlar.map((ad): [string, string] => ['citation_author', ad]),
+  ['citation_publication_date', yayinTarihi?.replaceAll('-', '/') ?? yayin?.yil],
+  ['citation_journal_title', dergi], ['citation_doi', doi],
+  ['citation_volume', yayin?.cilt], ['citation_issue', yayin?.sayi],
+  ['citation_firstpage', yayin?.ilk_sayfa], ['citation_lastpage', yayin?.son_sayfa],
+  ['citation_pdf_url', pdf && koken + pdf], ['citation_language', dil],
+] : [];
+const orcid = profil.orcid && (/^\d{4}-\d{4}-\d{4}-[\dX]{4}$/i.test(profil.orcid)
+  ? `https://orcid.org/${profil.orcid}` : disBaglanti(profil.orcid));
+const scholar = disBaglanti(profil.scholar);
+const eposta = profil.eposta && /^[^\s?&#]+@[^\s?&#]+$/.test(profil.eposta) ? profil.eposta : '';
+const baglanti = disBaglanti(yayin?.baglanti ?? yazi?.data.baglanti);
+const yayinListesi = [...yayinlar].sort((a, b) => (b.yil ?? 0) - (a.yil ?? 0));
+// Tek sayfalık ana sayfa: menüdeki her bölüm sırayla bir kesit olarak gösterilir.
+const tumSayfalar = bolum ? [] : await getCollection('sayfalar');
+const kesitler = bolum ? [] : await Promise.all(menu.map(async (oge) => {
+  const giris = tumSayfalar.find(({ id }) => id === `${dil}/sayfalar/${oge.slug}`);
+  return { slug: oge.slug, ad: oge[dil], Icerik: giris ? (await render(giris)).Content : null };
+}));
+const calismalar = bolum ? [] : [
+  ...tumYazilar.map(({ id, data }) => ({
+    baslik: data.baslik, tur: t[data.tur], tarih: data.tarih, yil: data.tarih.getUTCFullYear(),
+    ozet: data.yayin_bicimi === 'kunye' ? undefined : data.ozet,
+    adres: sayfaYolu(dil, 'yazilar', sonParca(id)),
+  })),
+  ...yayinListesi.map((kayit) => ({
+    baslik: yerel(kayit.baslik, dil), tur: yerel(kayit.tur, dil) || t.yayinTuru, tarih: undefined,
+    yil: kayit.yil, ozet: yerel(kayit.ozet, dil) || undefined, adres: sayfaYolu(dil, 'yayinlar', kayit.slug),
+  })),
+].sort((a, b) => (b.yil ?? 0) - (a.yil ?? 0));
+---
+<Sayfa {dil} {yol} alternatif={diger} {baslik} {aciklama} {kunye} etkin={bolum} {yedekDil}
+  tur={yazi || yayin ? 'article' : 'website'} ogTarih={yayinTarihi} gorsel={yazi?.data.kapak ?? yayin?.paylasim_gorseli}>
+  {!bolum ? (<>
+    <section class="hero kesit" id="ana-sayfa">
+      <h1>{siteAdi}</h1>
+      {(profil.unvan?.[dil] || profil.kurum?.[dil]) && <p>{[profil.unvan?.[dil], profil.kurum?.[dil]].filter(Boolean).join(' · ')}</p>}
+      <p>{profil.biyografi?.[dil] || t.aciklama}</p>
+      {kesitler[0] && <a class="hero-dugme" href={`#${kesitler[0].slug}`}>{kesitler[0].ad}</a>}
+    </section>
+    {kesitler.map(({ slug: kesit, ad, Icerik }) => (
+      <section class="kesit" id={kesit} aria-labelledby={`${kesit}-baslik`}>
+        <h2 id={`${kesit}-baslik`}>{ad}</h2>
+        {Icerik && <div class="okuma"><Icerik /></div>}
+        {kesit === 'calismalar' && (calismalar.length ? (
+          <div class="kartlar">{calismalar.map((calisma) => (
+            <article class="kart">
+              <span class="kunye">{calisma.tur}{calisma.tarih
+                ? <> · <time datetime={calisma.tarih.toISOString().slice(0, 10)}>{tarih.format(calisma.tarih)}</time></>
+                : calisma.yil ? ` · ${calisma.yil}` : ''}</span>
+              <h3><a href={link(calisma.adres)}>{calisma.baslik}</a></h3>
+              {calisma.ozet && <p>{calisma.ozet}</p>}
+            </article>
+          ))}</div>
+        ) : <p class="bos-mesaj">{t.calismaBos}</p>)}
+        {kesit === 'iletisim' && eposta && <div class="baglantilar"><a href={`mailto:${eposta}`}>{eposta}</a></div>}
+        {kesit === 'hakkimda' && (orcid || scholar || (profil.sosyal ?? []).length > 0) && <div class="baglantilar">
+          {orcid && <a href={orcid} rel="me">ORCID</a>}
+          {scholar && <a href={scholar} rel="me">Google Scholar</a>}
+          {(profil.sosyal ?? []).map(({ ad, baglanti }) => disBaglanti(baglanti) && <a href={disBaglanti(baglanti)} rel="me">{ad}</a>)}
+        </div>}
+        {kesit === 'cv' && cv && <div class="baglantilar"><a href={link(cv)} download>{t.pdf}</a></div>}
+      </section>
+    ))}
+  </>) : <h1>{baslik}</h1>}
+
+  {(bolum === 'yazilar' && !slug) && (
+    <section class={bolum ? undefined : 'kahraman-alt'} aria-label={t.son}>
+      {!bolum && <h2>{t.son}</h2>}
+      {kartlar.length ? <div class="kartlar">{kartlar.map(({ id, data }) => (
+        <article class="kart">
+          <span class="kunye">{t[data.tur]} · <time datetime={data.tarih.toISOString().slice(0, 10)}>{tarih.format(data.tarih)}</time></span>
+          {bolum
+            ? <h2><a href={link(sayfaYolu(dil, 'yazilar', sonParca(id)))}>{data.baslik}</a></h2>
+            : <h3><a href={link(sayfaYolu(dil, 'yazilar', sonParca(id)))}>{data.baslik}</a></h3>}
+          {data.ozet && data.yayin_bicimi !== 'kunye' && <p>{data.ozet}</p>}
+        </article>
+      ))}</div> : <p>{t.bos}</p>}
+    </section>
+  )}
+
+  {yedekDil && <p><a href={link(diger)}>{t.diger}</a></p>}
+  {yazi && <>
+    <p class="kunye"><time datetime={yayinTarihi}>{tarih.format(yazi.data.tarih)}</time> · {t[yazi.data.tur]}</p>
+    {kapak && <img class="kapak" src={link(kapak)} alt="" decoding="async" />}
+    {yazi.data.ozet && yazi.data.yayin_bicimi !== 'kunye' && <p class="ozet">{yazi.data.ozet}</p>}
+    {yazi.data.etiketler.length > 0 && <p class="etiket">{yazi.data.etiketler.join(' · ')}</p>}
+  </>}
+
+  {bolum === 'yayinlar' && !slug && (yayinListesi.length ? (
+    <ol class="yayin-listesi">{yayinListesi.map((kayit) => (
+      <li>
+        <h2><a href={link(sayfaYolu(dil, 'yayinlar', kayit.slug))}>{yerel(kayit.baslik, dil)}</a></h2>
+        {yerel(kayit.tur, dil) && <span class="kunye">{yerel(kayit.tur, dil)}</span>}
+        <p>{yerel(kayit.kunye, dil)}</p>
+        {dosyaYolu(kayit.pdf) && <a href={link(dosyaYolu(kayit.pdf)!)}>{t.pdf}</a>}
+      </li>
+    ))}</ol>
+  ) : <p>{t.yayinBos}</p>)}
+  {yayin && <>
+    <p class="kunye">{yerel(yayin.kunye, dil)}</p>
+    {aciklama && <p class="ozet">{aciklama}</p>}
+  </>}
+  {Content && <div class="okuma"><Content /></div>}
+  {(pdf || doi || baglanti || slug) && (
+    <div class="baglantilar">
+      {pdf && <a href={link(pdf)} download>{t.pdf}</a>}
+      {doi && <a href={`https://doi.org/${encodeURI(doi)}`}>{t.doi} {doi}</a>}
+      {baglanti && <a href={baglanti}>{t.dis}</a>}
+      {slug && <a href={link(sayfaYolu(dil)) + '#calismalar'}>{t.geri}</a>}
+    </div>
+  )}
+</Sayfa>

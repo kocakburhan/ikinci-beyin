@@ -1,0 +1,52 @@
+{
+  "adimlar": [
+    {
+      "eslesme": "İçerik taslaklarını oluştur",
+      "arac_adimlari": ["Seri belgelerini ve taslakları hazırlıyorum"],
+      "metin_parcalari": ["Instagram karusel, X gönderi dizisi, YouTube video metni ve blog makalesi taslaklarını hazırladım."],
+      "gecikme_ms": 100,
+      "dosyalar": [
+        {
+          "yol": "icerik/osmanli-icerik/_alan.md",
+          "metin": "---\nid: osmanli-icerik\ntip: icerik\n---\n\n## Seri hedefi\n\nOsmanlı sosyal ve ekonomik tarihini arşiv örnekleriyle geniş okur kitlesine anlaşılır biçimde anlatmak.\n"
+        },
+        {
+          "yol": "icerik/osmanli-icerik/uslup.md",
+          "metin": "---\nid: osmanli-icerik\ntip: uslup\n---\n\nAçık, akıcı ve kaynağa dayalı bir tarih anlatımı kullanılır; abartılı başlıklardan kaçınılır.\n"
+        },
+        {
+          "yol": "icerik/osmanli-icerik/kararlar.md",
+          "metin": "---\nid: osmanli-icerik\ntip: kararlar\n---\n\n- Her karusel en fazla 5 slayttan oluşacak.\n- Tarih iddiaları mutlaka birincil veya güvenilir ikincil kaynakla desteklenecek.\n"
+        },
+        {
+          "yol": "icerik/osmanli-icerik/taslaklar/karusel-timar.md",
+          "metin": "---\ntip: icerik\nseri: osmanli-icerik\nbaslik: Tımar Sistemi Nasıl İşlerdi?\nplatform: instagram\nbicim: karusel\ndogrulama: tamam\nyayin_durumu: hazir\nyayin_tarihi: \"2026-12-15\"\n---\n\n# Taslak\n\n**Kapak:** Osmanlı taşrasında maaş yerine toprak geliri: Tımar sistemi nedir?\n\n---\n\nSipahi, kendisine ayrılan köy vergilerini toplar ve karşılığında cebelü yetiştirirdi [@inalcik1973, s. 107].\n\n---\n\nMülkiyet devlette kalır, yalnızca vergi toplama yetkisi devredilirdi.\n\n## Kaynaklar\n\n- Halil İnalcık, Osmanlı İmparatorluğu Klasik Çağ (1300-1600).\n\n## Doğrulama notları\n\nTüm tarihî kavramlar ve sayfa göndermeleri kaynakla uyumludur.\n"
+        },
+        {
+          "yol": "icerik/osmanli-icerik/taslaklar/flood-tahrir.md",
+          "metin": "---\ntip: icerik\nseri: osmanli-icerik\nbaslik: Tahrir Defterlerinden 5 Şaşırtıcı Detay\nplatform: x\nbicim: flood\ndogrulama: bekliyor\nyayin_durumu: taslak\n---\n\n1/3 XVI. yüzyıl tahrir defterleri yalnızca vergi listesi değil, köy köy nüfus ve üretim fotoğrafıdır.\n\n2/3 Değirmenlerden bağlara, arı kovanlarından pazar bacına kadar her gelir kalemi tek tek kaydedilirdi.\n\n3/3 Bu kayıtlar sayesinde 500 yıl önceki Anadolu köylerinin geçim düzenini izleyebiliyoruz.\n\n## Kaynaklar\n\n- Ömer Lütfi Barkan, Tarihi Demografi Araştırmaları.\n"
+        },
+        {
+          "yol": "icerik/osmanli-icerik/taslaklar/video-vakif.md",
+          "metin": "---\ntip: icerik\nseri: osmanli-icerik\nbaslik: Osmanlı Şehirlerinde Vakıf Mutfakları\nplatform: youtube\nbicim: video-metni\ndogrulama: eksik\nyayin_durumu: taslak\nyayin_tarihi: \"2026-12-20\"\n---\n\n[Giriş - 00:00] Bir Osmanlı şehrinde yolcuların ve öğrencilerin ücretsiz yemek yediği imaretler nasıl finanse edilirdi?\n\n[Gelişme - 01:30] Vakfiyeler, günlük kazan başına düşen pirinç, et ve odun miktarını ayrıntıyla belirlerdi.\n\n## Doğrulama notları\n\nİmaret günlük porsiyon sayısı için arşiv belgesi referansı eklenmeli.\n"
+        },
+        {
+          "yol": "icerik/osmanli-icerik/taslaklar/blog-lonca.md",
+          "metin": "---\ntip: icerik\nseri: osmanli-icerik\nbaslik: Esnaf Loncaları ve Narh Düzeni\nplatform: blog\nbicim: makale\ndogrulama: tamam\nyayin_durumu: hazir\nyayin_tarihi: \"2026-12-22\"\n---\n\nOsmanlı şehir ekonomisinde kadı sicilleri, esnaf loncalarının kalite ve fiyat denetimini nasıl yürüttüğünü gösterir.\n\nNarh defterleri, temel gıda maddelerinde mevsimsel fiyat dalgalanmalarını izlemek için vazgeçilmezdir.\n\n## Kaynaklar\n\n- Suraiya Faroqhi, Osmanlı Kültürü ve Gündelik Yaşam.\n"
+        }
+      ]
+    },
+    {
+      "eslesme": "Blog metnini düzenle",
+      "arac_adimlari": ["Blog taslağını güncelliyorum"],
+      "metin_parcalari": ["Esnaf loncaları blog taslağının girişini güncelledim."],
+      "gecikme_ms": 80,
+      "dosyalar": [
+        {
+          "yol": "icerik/osmanli-icerik/taslaklar/blog-lonca.md",
+          "metin": "---\ntip: icerik\nseri: osmanli-icerik\nbaslik: Esnaf Loncaları ve Narh Düzeni\nplatform: blog\nbicim: makale\ndogrulama: tamam\nyayin_durumu: hazir\nyayin_tarihi: \"2026-12-22\"\n---\n\nGüncel giriş: Osmanlı şehir ekonomisinde kadı sicilleri ve ihtisab kanunnameleri, esnaf loncalarının kalite ve fiyat denetimini ayrıntılarıyla gösterir.\n\nNarh defterleri, temel gıda maddelerinde mevsimsel fiyat dalgalanmalarını izlemek için vazgeçilmezdir.\n\n## Kaynaklar\n\n- Suraiya Faroqhi, Osmanlı Kültürü ve Gündelik Yaşam.\n"
+        }
+      ]
+    }
+  ]
+}

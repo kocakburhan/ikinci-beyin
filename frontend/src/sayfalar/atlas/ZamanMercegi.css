@@ -1,0 +1,132 @@
+/* Zaman merceği: sürükleme tutamağı (merceğin dairesi) ve üstteki ayar çubuğu */
+
+.atlas-mercek-tutamak {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.atlas-mercek-tutamak:active {
+  cursor: grabbing;
+}
+
+.atlas-mercek-tutamak:focus-visible {
+  outline: 2px dashed var(--atlas-bordo);
+  outline-offset: 4px;
+}
+
+.atlas-mercek-cubugu {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--atlas-cizgi);
+  border-radius: 999px;
+  background: var(--atlas-yuzey);
+  color: var(--atlas-metin);
+  box-shadow: var(--atlas-golge);
+  white-space: nowrap;
+}
+
+.atlas-mercek-baslik {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.atlas-mercek-farklar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.atlas-mercek-fark {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--atlas-ikincil);
+  font: inherit;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.atlas-mercek-fark:hover {
+  color: var(--atlas-metin);
+  background: var(--atlas-pembe);
+}
+
+.atlas-mercek-fark[aria-pressed='true'] {
+  background: var(--atlas-bordo);
+  color: var(--atlas-yuzey);
+  font-weight: 650;
+}
+
+.atlas-mercek-birim {
+  margin-left: 4px;
+  font-size: 12.5px;
+  color: var(--atlas-ikincil);
+}
+
+.atlas-mercek-kapat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--atlas-ikincil);
+  cursor: pointer;
+}
+
+.atlas-mercek-kapat:hover {
+  background: var(--atlas-pembe);
+  color: var(--atlas-bordo);
+}
+
+@media (max-width: 740px) {
+  /* Telefonda sağdaki harita düğmelerinin solunda kalır */
+  .atlas-mercek-cubugu {
+    top: 10px;
+    left: 8px;
+    transform: none;
+    gap: 2px;
+    max-width: calc(100% - 76px);
+    padding: 4px 4px 4px 6px;
+  }
+
+  .atlas-mercek-birim {
+    margin-left: 2px;
+    font-size: 12px;
+  }
+
+  .atlas-mercek-kapat {
+    width: 34px;
+    height: 34px;
+  }
+
+  .atlas-mercek-baslik {
+    display: none;
+  }
+
+  .atlas-mercek-fark {
+    min-width: 34px;
+    min-height: 40px;
+    padding: 0 4px;
+  }
+}

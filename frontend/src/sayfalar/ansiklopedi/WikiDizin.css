@@ -1,0 +1,1450 @@
+.wiki-dizin {
+  --wiki-alan: color-mix(in srgb, var(--renk-zemin) 55%, var(--renk-yuzey));
+  --wiki-tip-kisi: #735193;
+  --wiki-tip-olay: #92501d;
+  --wiki-tip-yer: #436a32;
+  --wiki-tip-kurum: #39688a;
+  --wiki-tip-kavram: var(--renk-baglanti);
+  --wiki-tip-donem: #7b4b85;
+  --wiki-tip-tartisma: #296557;
+  --wiki-durum-onayli: var(--renk-yesil-metin);
+  --wiki-durum-taslak: var(--renk-seftali-metin);
+  --wiki-durum-eskimis: #735193;
+
+  width: 100%;
+  max-width: 1320px;
+  min-width: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-tema='koyu'] .wiki-dizin {
+  --wiki-alan: #30272c;
+  --wiki-tip-kisi: #c8b1eb;
+  --wiki-tip-olay: #f3be86;
+  --wiki-tip-yer: #acd595;
+  --wiki-tip-kurum: #a5c8e5;
+  --wiki-tip-kavram: var(--renk-baglanti);
+  --wiki-tip-donem: #deb0ea;
+  --wiki-tip-tartisma: #8fd6ca;
+  --wiki-durum-eskimis: #c8b1eb;
+}
+
+.wiki-dizin--harita {
+  max-width: 1380px;
+  gap: 10px;
+}
+
+.wiki-ico {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wiki-ico--kucuk {
+  width: 16px;
+  height: 16px;
+}
+
+.wiki-ico--buyuk {
+  width: 32px;
+  height: 32px;
+}
+
+/* Üst başlık */
+.wiki-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.wiki-baslik__sol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wiki-baslik__ikon {
+  color: var(--renk-baglanti);
+}
+
+.wiki-baslik h1 {
+  margin: 0;
+  font-family: var(--font-okuma);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--renk-metin);
+}
+
+.wiki-dizin--harita .wiki-baslik h1 {
+  font-size: 26px;
+}
+
+.wiki-sayac-hap {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--wiki-alan);
+  border: 1px solid var(--renk-ince-cizgi);
+  color: var(--renk-ikincil);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wiki-baslik__sag {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sağlık özeti (masaüstünde tam kart, mobilde nabız + sayı) */
+.wiki-saglik-ozeti {
+  position: relative;
+}
+
+.wiki-saglik-ozeti__sayi--sifir {
+  display: none;
+}
+
+/* Üst arama, kompakt süzme paneli ve görünüm seçici */
+.wiki-kontrol-cubugu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wiki-kontrol-cubugu__ana {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wiki-arama {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-ikincil);
+  transition: border-color 0.18s;
+}
+
+.wiki-arama:focus-within {
+  border-color: var(--renk-baglanti);
+  outline: 2px solid var(--renk-baglanti);
+  outline-offset: 1px;
+}
+
+.wiki-arama input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--renk-metin);
+  font-size: 15px;
+  outline: none;
+}
+
+.wiki-arama input::placeholder {
+  color: var(--renk-ikincil);
+  opacity: 0.85;
+}
+
+.wiki-arama__temizle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: -4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--renk-ikincil);
+  cursor: pointer;
+  flex: none;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.wiki-arama__temizle:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-metin);
+}
+
+.wiki-filtre-sarici {
+  position: relative;
+  flex: none;
+}
+
+.wiki-filtre-dugme {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 14px;
+}
+
+.wiki-filtre-dugme__sayac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--renk-baglanti);
+  color: var(--renk-yuzey);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.wiki-filtre-dugme.aktif .wiki-filtre-dugme__sayac {
+  background: var(--renk-toz-pembe-metin);
+  color: var(--renk-toz-pembe);
+}
+
+.wiki-filtre-kaplama {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 45;
+}
+
+.wiki-filtre-panel {
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(76dvh, 620px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  box-shadow: 0 16px 42px rgba(15, 10, 14, 0.24);
+}
+
+.wiki-filtre-panel__ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wiki-filtre-panel__ust h2 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-okuma);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--renk-metin);
+}
+
+.wiki-filtre-panel__ust-sayac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--renk-toz-pembe);
+  color: var(--renk-toz-pembe-metin);
+  font-family: var(--font-arayuz, inherit);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wiki-filtre-panel__ust-sag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wiki-filtre-panel__kapat {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.wiki-filtre-panel__satir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wiki-filtre-panel__proje {
+  flex: 1 1 170px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  justify-content: space-between;
+}
+
+.wiki-filtre-panel__proje .wiki-secim__metin {
+  flex: 1;
+  max-width: none;
+  text-align: left;
+}
+
+.wiki-filtre-panel__kayit {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.wiki-filtre-panel__kayit small {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.wiki-filtre-panel__bolum {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wiki-filtre-panel__etiket {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--renk-ikincil);
+}
+
+.wiki-filtre-panel__turler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wiki-filtre-cip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--renk-cizgi);
+  background: transparent;
+  color: var(--renk-metin);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s;
+}
+
+.wiki-filtre-cip small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--renk-ikincil);
+}
+
+.wiki-filtre-cip:hover {
+  border-color: var(--renk-baglanti);
+  background: var(--wiki-alan);
+}
+
+.wiki-filtre-cip.aktif {
+  background: var(--renk-toz-pembe);
+  border-color: transparent;
+  color: var(--renk-toz-pembe-metin);
+}
+
+.wiki-filtre-cip.aktif small {
+  color: inherit;
+  opacity: 0.9;
+}
+
+.wiki-filtre-panel__durum {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wiki-filtre-panel__durum button {
+  min-height: 38px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  gap: 4px;
+}
+
+.wiki-filtre-panel__harfler {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.wiki-filtre-panel__harfler button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 40px;
+  padding: 2px;
+  border-radius: 9px;
+  border: 1px solid var(--renk-cizgi);
+  background: transparent;
+  color: var(--renk-metin);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s, opacity 0.16s;
+}
+
+.wiki-filtre-panel__harfler button:first-child {
+  grid-column: span 2;
+  font-size: 12.5px;
+}
+
+.wiki-filtre-panel__harfler button small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--renk-ikincil);
+  line-height: 1;
+}
+
+.wiki-filtre-panel__harfler button:hover {
+  border-color: var(--renk-baglanti);
+  background: var(--wiki-alan);
+  opacity: 1;
+}
+
+.wiki-filtre-panel__harfler button.aktif {
+  background: var(--renk-toz-pembe);
+  border-color: transparent;
+  color: var(--renk-toz-pembe-metin);
+  opacity: 1;
+}
+
+.wiki-filtre-panel__harfler button.aktif small {
+  color: inherit;
+  opacity: 0.9;
+}
+
+.wiki-filtre-panel__harfler button.bos {
+  opacity: 0.42;
+}
+
+.wiki-filtre-panel__alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--renk-ince-cizgi);
+}
+
+.wiki-filtre-panel__baglanti {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+  color: var(--renk-ikincil);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.wiki-filtre-panel__baglanti:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+}
+
+.wiki-filtre-cip:focus-visible,
+.wiki-filtre-panel__harfler button:focus-visible,
+.wiki-filtre-panel__baglanti:focus-visible,
+.wiki-arama__temizle:focus-visible,
+.wiki-kutu-dugme:focus-visible,
+.wiki-grup button:focus-visible {
+  outline: 2px solid var(--renk-baglanti);
+  outline-offset: 2px;
+}
+
+.wiki-gorunum-secici {
+  min-height: 44px;
+}
+
+.wiki-gorunum-secici button {
+  min-height: 36px;
+}
+
+.wiki-secim {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+  transition: border-color 0.18s, background-color 0.18s;
+}
+
+.wiki-secim:hover {
+  border-color: var(--renk-baglanti);
+}
+
+.wiki-secim:focus-within {
+  outline: 2px solid var(--renk-baglanti);
+  outline-offset: 1px;
+}
+
+.wiki-secim__metin {
+  max-width: 170px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wiki-secim select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.wiki-secim--sade {
+  border: none;
+  background: transparent;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
+}
+
+.wiki-secim--sade:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+}
+
+.wiki-grup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  flex: none;
+}
+
+.wiki-grup button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--renk-ikincil);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.wiki-grup button:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+}
+
+.wiki-grup button.aktif {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-toz-pembe-metin);
+}
+
+.wiki-grup small {
+  font-size: 12px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.wiki-kutu-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s;
+}
+
+.wiki-kutu-dugme:hover {
+  border-color: var(--renk-baglanti);
+  color: var(--renk-baglanti);
+}
+
+.wiki-kutu-dugme.aktif {
+  background: var(--renk-toz-pembe);
+  border-color: transparent;
+  color: var(--renk-toz-pembe-metin);
+}
+
+/* Harita sahnesi: en az 480px yükseklik ve geniş alan */
+.wiki-harita-sahne {
+  min-height: max(480px, calc(100dvh - 210px));
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Alfabe şeridi */
+.wiki-alfabe {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0 10px;
+  border-bottom: 1px solid var(--renk-cizgi);
+}
+
+.wiki-alfabe button {
+  flex: 1;
+  min-height: 40px;
+  min-width: 24px;
+  padding: 0 2px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--renk-ikincil);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s, opacity 0.16s;
+}
+
+.wiki-alfabe button:first-child {
+  flex: 1.7;
+  padding: 0 8px;
+}
+
+.wiki-alfabe button:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+  opacity: 1;
+}
+
+.wiki-alfabe button.aktif {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-toz-pembe-metin);
+  opacity: 1;
+}
+
+.wiki-alfabe button.bos {
+  opacity: 0.45;
+}
+
+/* Aktif süzme çipleri */
+.wiki-aktif-cipler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.wiki-aktif-cip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: none;
+  background: var(--renk-toz-pembe);
+  color: var(--renk-toz-pembe-metin);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wiki-aktif-cip:hover {
+  filter: brightness(0.96);
+}
+
+.wiki-temizle-dugme {
+  min-height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--renk-baglanti);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wiki-temizle-dugme:hover {
+  background: var(--wiki-alan);
+}
+
+/* 2 sütunlu dizin düzeni */
+.wiki-duzen {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.wiki-ray {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wiki-ray__baslik {
+  margin: 6px 10px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--renk-ikincil);
+}
+
+.wiki-ray__oge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--renk-metin);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.wiki-ray__oge:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+}
+
+.wiki-ray__oge.aktif {
+  background: var(--renk-toz-pembe);
+  color: var(--renk-toz-pembe-metin);
+}
+
+.wiki-ray__oge--ikincil {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--renk-ikincil);
+}
+
+.wiki-ray__sayac {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--renk-ikincil);
+}
+
+.wiki-ray__oge.aktif .wiki-ray__sayac {
+  color: inherit;
+}
+
+.wiki-ray hr {
+  border: none;
+  border-top: 1px solid var(--renk-cizgi);
+  margin: 10px 0;
+}
+
+/* Tür renkleri */
+.wiki-tip-kisi {
+  color: var(--wiki-tip-kisi);
+}
+.wiki-tip-olay {
+  color: var(--wiki-tip-olay);
+}
+.wiki-tip-yer {
+  color: var(--wiki-tip-yer);
+}
+.wiki-tip-kurum {
+  color: var(--wiki-tip-kurum);
+}
+.wiki-tip-kavram {
+  color: var(--wiki-tip-kavram);
+}
+.wiki-tip-donem {
+  color: var(--wiki-tip-donem);
+}
+.wiki-tip-tartisma {
+  color: var(--wiki-tip-tartisma);
+}
+
+/* Sağ ana kolon araç çubuğu */
+.wiki-araclar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wiki-araclar__sol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wiki-araclar h2 {
+  margin: 0;
+  font-family: var(--font-okuma);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--renk-metin);
+}
+
+.wiki-araclar__sag {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wiki-araclar .wiki-grup {
+  padding: 2px;
+  border-radius: 12px;
+}
+
+.wiki-araclar .wiki-grup button {
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* Sonuç ızgarası ve liste */
+.wiki-sonuclar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wiki-sonuclar--liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--renk-cizgi);
+}
+
+/* Kart bileşeni */
+.wiki-kart {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 18px 0;
+  border-radius: 17px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.wiki-kart:hover,
+.wiki-kart:focus-within {
+  border-color: var(--renk-baglanti);
+  box-shadow: 0 5px 16px rgba(19, 14, 21, 0.08);
+}
+
+.wiki-kart__ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-right: 40px;
+}
+
+.wiki-tur-rozeti {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.wiki-durum-etiketi {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--wiki-durum-taslak);
+}
+
+.wiki-durum-etiketi--onayli {
+  color: var(--wiki-durum-onayli);
+}
+
+.wiki-durum-etiketi--eskimis {
+  color: var(--wiki-durum-eskimis);
+}
+
+.wiki-kart__kaydet {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--renk-ikincil);
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.wiki-kart__kaydet:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+}
+
+.wiki-kart__kaydet.kayitli {
+  color: var(--renk-baglanti);
+}
+
+.wiki-kart__kaydet.kayitli .wiki-ico {
+  fill: currentColor;
+}
+
+.wiki-kart__govde {
+  flex: 1;
+  min-width: 0;
+}
+
+.wiki-kart__baslik {
+  margin: 10px 0 6px;
+  font-family: var(--font-okuma);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--renk-metin);
+  overflow-wrap: anywhere;
+}
+
+.wiki-kart__baslik a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wiki-kart__baslik a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.wiki-kart__baslik a:focus-visible {
+  outline: none;
+}
+
+.wiki-kart__ozet {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--renk-ikincil);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.wiki-kart__diger-adlar {
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  color: var(--renk-ikincil);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wiki-kart__diger-adlar em {
+  font-style: normal;
+  color: var(--renk-metin);
+}
+
+.wiki-kart__alt {
+  margin-top: 14px;
+  border-top: 1px solid var(--renk-ince-cizgi);
+  padding: 8px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  font-size: 12.5px;
+  color: var(--renk-ikincil);
+}
+
+.wiki-kart__alt-oge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.wiki-kart__alt-dugme {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 6px;
+  margin: -6px 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--renk-ikincil);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wiki-kart__alt-dugme:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+}
+
+.wiki-kart__guncelleme {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.wiki-kart__ok {
+  color: var(--renk-baglanti);
+  opacity: 0.85;
+}
+
+/* Liste görünümü satırları */
+.wiki-kart--liste {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--renk-cizgi);
+  border-radius: 0;
+  padding: 13px 10px;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  box-shadow: none;
+}
+
+.wiki-kart--liste:hover,
+.wiki-kart--liste:focus-within {
+  background: var(--renk-yuzey);
+  border-color: var(--renk-cizgi);
+  box-shadow: none;
+}
+
+.wiki-kart--liste .wiki-kart__ust {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding-right: 0;
+}
+
+.wiki-kart--liste .wiki-kart__baslik {
+  margin: 0 40px 3px 0;
+  font-size: 18px;
+}
+
+.wiki-kart--liste .wiki-kart__ozet {
+  -webkit-line-clamp: 1;
+}
+
+.wiki-kart--liste .wiki-kart__diger-adlar {
+  margin-top: 4px;
+}
+
+.wiki-kart--liste .wiki-kart__alt {
+  grid-column: 2;
+  margin-top: 6px;
+  padding: 4px 0 0;
+  border-top: none;
+}
+
+.wiki-kart--liste .wiki-kart__ok {
+  display: none;
+}
+
+/* Diyalog (Bağlantılar) */
+.wiki-diyalog-kaplama {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(19, 12, 18, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.wiki-diyalog {
+  width: min(520px, 100%);
+  max-height: 86dvh;
+  overflow-y: auto;
+  border-radius: 20px;
+  border: 1px solid var(--renk-cizgi);
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  padding: 20px;
+  box-shadow: 0 18px 48px rgba(15, 10, 14, 0.28);
+}
+
+.wiki-diyalog__ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.wiki-diyalog__ust h2 {
+  margin: 0;
+  font-family: var(--font-okuma);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.wiki-diyalog__harfler {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.wiki-diyalog__harfler button {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--renk-cizgi);
+  background: transparent;
+  color: var(--renk-metin);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wiki-diyalog__harfler button.aktif {
+  background: var(--renk-toz-pembe);
+  border-color: transparent;
+  color: var(--renk-toz-pembe-metin);
+}
+
+.wiki-diyalog__harfler button.bos {
+  opacity: 0.45;
+}
+
+.wiki-diyalog__alt-baslik {
+  margin: 14px 0 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--renk-ikincil);
+}
+
+.wiki-baglanti-satiri {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--renk-metin);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s, color 0.16s;
+}
+
+.wiki-baglanti-satiri:hover {
+  background: var(--wiki-alan);
+  color: var(--renk-baglanti);
+}
+
+.wiki-baglanti-satiri small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--renk-ikincil);
+}
+
+.wiki-diyalog__aksiyonlar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--renk-ince-cizgi);
+}
+
+/* Responsive kurallar */
+@media (max-width: 1160px) {
+  .wiki-duzen {
+    grid-template-columns: 178px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .wiki-kart {
+    padding: 14px 15px 0;
+  }
+
+  .wiki-kart__ok {
+    display: none;
+  }
+
+  .wiki-kart__guncelleme-etiket {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .wiki-duzen {
+    display: block;
+  }
+
+  .wiki-ray,
+  .wiki-alfabe {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .wiki-dizin {
+    gap: 8px;
+  }
+
+  .wiki-baslik {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .wiki-baslik__sol {
+    flex: 1;
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .wiki-baslik__ikon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .wiki-baslik h1,
+  .wiki-dizin--harita .wiki-baslik h1 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .wiki-baslik .wiki-sayac-hap {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+
+  .wiki-baslik__sag {
+    flex: none;
+  }
+
+  .wiki-saglik-ozeti {
+    min-height: 44px;
+    padding: 0 10px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .wiki-saglik-ozeti__metin,
+  .wiki-saglik-ozeti__etiket {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .wiki-saglik-ozeti__sayi--sifir {
+    display: inline;
+  }
+
+  .wiki-saglik-ozeti__rozet {
+    padding: 2px 7px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .wiki-kontrol-cubugu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .wiki-kontrol-cubugu__ana {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .wiki-filtre-dugme {
+    padding: 0 11px;
+  }
+
+  .wiki-filtre-cip:focus-visible,
+.wiki-filtre-panel__harfler button:focus-visible,
+.wiki-filtre-panel__baglanti:focus-visible,
+.wiki-arama__temizle:focus-visible,
+.wiki-kutu-dugme:focus-visible,
+.wiki-grup button:focus-visible {
+  outline: 2px solid var(--renk-baglanti);
+  outline-offset: 2px;
+}
+
+.wiki-gorunum-secici {
+    width: 100%;
+  }
+
+  .wiki-gorunum-secici button {
+    flex: 1;
+    min-height: 36px;
+    padding: 0 8px;
+  }
+
+  .wiki-filtre-kaplama {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgba(19, 12, 18, 0.56);
+    backdrop-filter: blur(4px);
+  }
+
+  .wiki-filtre-panel {
+    width: 100%;
+    max-width: 520px;
+    max-height: 82dvh;
+    border-radius: 20px;
+    padding: 16px 14px;
+  }
+
+  .wiki-filtre-panel__harfler {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .wiki-araclar {
+    margin-bottom: 10px;
+  }
+
+  .wiki-araclar h2 {
+    font-size: 18px;
+  }
+
+  .wiki-sonuclar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .wiki-kart--liste {
+    display: block;
+    padding: 12px 6px;
+  }
+
+  .wiki-kart--liste .wiki-kart__ust {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+    padding-right: 40px;
+  }
+
+  .wiki-diyalog__harfler {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .wiki-harita-sahne {
+    min-height: max(460px, calc(100dvh - 240px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiki-dizin *,
+  .wiki-diyalog-kaplama * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

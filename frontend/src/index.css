@@ -1,0 +1,84 @@
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/500.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';
+@import '@fontsource/literata/400.css';
+@import '@fontsource/literata/600.css';
+@import 'tailwindcss';
+@import './tema/belirtecler.css';
+
+@theme {
+  --color-zemin: var(--renk-zemin);
+  --color-yuzey: var(--renk-yuzey);
+  --color-metin: var(--renk-metin);
+  --color-ikincil: var(--renk-ikincil);
+  --color-cizgi: var(--renk-cizgi);
+  --color-ince-cizgi: var(--renk-ince-cizgi);
+  --color-bordo: var(--renk-bordo);
+  --color-bordo-hover: var(--renk-bordo-hover);
+  --color-bordo-uzeri: var(--renk-bordo-uzeri);
+  --color-baglanti: var(--renk-baglanti);
+  --color-baglanti-hover: var(--renk-baglanti-hover);
+  --color-toz-pembe: var(--renk-toz-pembe);
+  --color-toz-pembe-metin: var(--renk-toz-pembe-metin);
+  --color-fistik: var(--renk-fistik);
+  --color-onay-zemin: var(--renk-onay-zemin);
+  --color-onay-metin: var(--renk-onay-metin);
+  --color-yesil-metin: var(--renk-yesil-metin);
+  --color-seftali: var(--renk-seftali);
+  --color-seftali-metin: var(--renk-seftali-metin);
+  --color-hata: var(--renk-hata);
+  --color-hata-zemin: var(--renk-hata-zemin);
+
+  --font-arayuz: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-okuma: 'Literata', Georgia, serif;
+
+  --radius-kart: var(--yaricap-kart);
+  --radius-dugme: var(--yaricap-dugme);
+  --radius-dugme-kucuk: var(--yaricap-dugme-kucuk);
+  --radius-cip: var(--yaricap-cip);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background-color: var(--renk-zemin);
+    color: var(--renk-metin);
+    font-family: var(--font-arayuz);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  a {
+    color: var(--renk-baglanti);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--renk-baglanti-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--renk-baglanti);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,199 @@
+.atlas-arama {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  font-family: var(--font-arayuz);
+}
+
+.atlas-arama-kutu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 999px;
+  background: var(--renk-yuzey);
+  color: var(--renk-metin);
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.atlas-arama-kutu:focus-within {
+  border-color: var(--renk-bordo);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--renk-bordo) 18%, transparent);
+}
+
+.atlas-arama-ikon {
+  flex: none;
+  display: inline-flex;
+  color: var(--renk-ikincil);
+}
+
+.atlas-arama-girdi {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--renk-metin);
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+}
+
+.atlas-arama-girdi::placeholder {
+  color: var(--renk-ikincil);
+  font-weight: 500;
+}
+
+.atlas-arama-girdi::-webkit-search-cancel-button {
+  display: none;
+}
+
+.atlas-arama-temizle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--renk-zemin);
+  color: var(--renk-ikincil);
+  cursor: pointer;
+}
+
+.atlas-arama-temizle:hover {
+  color: var(--renk-bordo);
+}
+
+.atlas-arama-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--renk-yuzey);
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 12px rgba(52, 34, 23, 0.1),
+    0 14px 32px rgba(59, 37, 21, 0.16);
+  overflow: hidden;
+}
+
+.atlas-arama-liste {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+
+.atlas-arama-sonuc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+
+.atlas-arama-sonuc.aktif,
+.atlas-arama-sonuc:hover {
+  background: var(--renk-zemin);
+}
+
+.atlas-arama-sonuc-ikon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--atlas-acik, var(--renk-toz-pembe));
+  color: var(--atlas-koyu, var(--renk-bordo));
+}
+
+.atlas-arama-sonuc-govde {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.atlas-arama-sonuc-ad {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--renk-metin);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-arama-sonuc-meta {
+  font-size: 12px;
+  color: var(--renk-ikincil);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-arama-bos {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--renk-ikincil);
+}
+
+/* Tip renkleri — Arama bağımsız kullanıldığında da geçerli olsun */
+.atlas-arama .atlas-tip-olay {
+  --atlas-acik: #f8e2e0;
+  --atlas-koyu: #90263b;
+}
+
+.atlas-arama .atlas-tip-kisi {
+  --atlas-acik: #e0efea;
+  --atlas-koyu: #1e6662;
+}
+
+.atlas-arama .atlas-tip-kurum {
+  --atlas-acik: #eee8f5;
+  --atlas-koyu: #614884;
+}
+
+.atlas-arama .atlas-tip-yer {
+  --atlas-acik: #edf5e4;
+  --atlas-koyu: #3a6321;
+}
+
+.atlas-arama .atlas-tip-donem {
+  --atlas-acik: #fdebd8;
+  --atlas-koyu: #824416;
+}
+
+[data-tema='koyu'] .atlas-arama .atlas-tip-olay {
+  --atlas-acik: #592e39;
+  --atlas-koyu: #ffb6bb;
+}
+
+[data-tema='koyu'] .atlas-arama .atlas-tip-kisi {
+  --atlas-acik: #254845;
+  --atlas-koyu: #a2ddd5;
+}
+
+[data-tema='koyu'] .atlas-arama .atlas-tip-kurum {
+  --atlas-acik: #443753;
+  --atlas-koyu: #ddc3ff;
+}
+
+[data-tema='koyu'] .atlas-arama .atlas-tip-yer {
+  --atlas-acik: #283a22;
+  --atlas-koyu: #b5d99a;
+}
+
+[data-tema='koyu'] .atlas-arama .atlas-tip-donem {
+  --atlas-acik: #45311f;
+  --atlas-koyu: #f2c094;
+}

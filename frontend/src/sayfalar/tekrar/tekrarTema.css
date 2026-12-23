@@ -1,0 +1,47 @@
+/*
+ * Tekrar ekranının ortak renk belirteçleri (onaylı Tekrar-Egri demosu).
+ * Sahibi müdür. Bileşen CSS'leri yalnızca bu değişkenleri kullanır; renk sabiti yazmaz
+ * (kâğıt ve gravür tonları tekrar.css içinde tanımlıdır).
+ * Kök: .tekrar-sayfa. Açık tema varsayılan; koyu tema [data-tema='koyu'].
+ */
+.tekrar-sayfa {
+  --tk-zemin: #f7f2ee;
+  --tk-kutu: #fffdfa;
+  --tk-cizgi: #e1d4cd;
+  --tk-metin: #352329;
+  --tk-soluk: #806570;
+  --tk-pembe: #a53357;
+  --tk-dolgu: #bf4669;
+  --tk-tint: #f9e2e7;
+  --tk-odak: #eb7696;
+  --tk-hover: #ac809322;
+  --tk-seri: #984516;
+  --tk-seri-zemin: #dc803018;
+  --tk-cubuk: #a9758d55;
+  /* Dereceler: düğme kenarı/yazısı ve grafik renkleri */
+  --tk-d1: #ae324a;
+  --tk-d2: #99551a;
+  --tk-d3: #3167a3;
+  --tk-d4: #267255;
+  --tk-g1: #f37786;
+  --tk-g2: #efae67;
+  --tk-g3: #8fb5ed;
+  --tk-g4: #7dceaf;
+  --tk-yeni: #7dceaf;
+  color: var(--tk-metin);
+  font-family: var(--font-arayuz, 'Nunito', system-ui, sans-serif);
+}
+
+[data-tema='koyu'] .tekrar-sayfa {
+  --tk-zemin: #1d171b;
+  --tk-kutu: #2a2127;
+  --tk-cizgi: #45363e;
+  --tk-metin: #fff4ed;
+  --tk-soluk: #c3afb8;
+  --tk-pembe: #ff9cb4;
+  --tk-dolgu: #d96486;
+  --tk-tint: #4b2936;
+  --tk-seri: #ef9a60;
+  --tk-seri-zemin: #dc803018;
+  --tk-cubuk: #a9758d77;
+}

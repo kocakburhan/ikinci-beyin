@@ -1,0 +1,721 @@
+/* Takvim öğe düzenleyicisi ve hızlı ekleme stilleri (docs/TAKVIM.md §9, Takvim.html) */
+
+@keyframes tk-pop {
+  from {
+    opacity: 0.1;
+    transform: translateY(7px);
+  }
+}
+
+/* ===== Ortak köken çipi ===== */
+.takvim-koken {
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.takvim-koken[data-koken='kullanici'] {
+  background: color-mix(in srgb, var(--tk-ton-yesil) 16%, var(--tk-panel));
+  color: var(--tk-ton-yesil);
+}
+
+.takvim-koken[data-koken='ai'] {
+  background: color-mix(in srgb, var(--tk-ton-gul) 16%, var(--tk-panel));
+  color: var(--tk-ton-gul);
+}
+
+.takvim-koken[data-koken='karma'] {
+  background: color-mix(in srgb, var(--tk-ton-amber) 16%, var(--tk-panel));
+  color: var(--tk-ton-amber);
+}
+
+/* ===== Sekme çubuğu (Görev · Etkinlik · Hedef) ===== */
+.takvim-duzen__sekmeler {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 4px;
+  gap: 2px;
+  background: var(--tk-zemin);
+  border: 1px solid var(--tk-cizgi);
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.tk-katman .takvim-duzen__sekme {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--tk-yaricap-dugme);
+  background: transparent;
+  color: var(--tk-soluk);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--tk-gecis), color var(--tk-gecis);
+}
+
+.tk-katman .takvim-duzen__sekme:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.tk-katman .takvim-duzen__sekme--secili,
+.tk-katman .takvim-duzen__sekme--secili:hover {
+  background: color-mix(in srgb, var(--tk-vurgu) 14%, var(--tk-panel));
+  color: var(--tk-vurgu);
+}
+
+.tk-katman .takvim-duzen__sekme:focus-visible,
+.tk-katman .takvim-duzen__kapat:focus-visible,
+.tk-katman .takvim-duzen__dugme:focus-visible,
+.tk-katman .takvim-sure-dugme:focus-visible,
+.tk-katman .takvim-adim__sil:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+/* ===== Ortak diyalog düğmeleri (Takvim.html) ===== */
+.tk-katman .takvim-duzen__dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--tk-dokunma);
+  padding: 0 16px;
+  border-radius: var(--tk-yaricap-dugme);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--tk-gecis), color var(--tk-gecis), border-color var(--tk-gecis), filter var(--tk-gecis), transform var(--tk-gecis);
+}
+
+.tk-katman .takvim-duzen__dugme:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tk-katman .takvim-duzen__dugme:disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.tk-katman .takvim-duzen__dugme--ana,
+.tk-katman .takvim-duzen__dugme--ana:hover:not(:disabled) {
+  border: 0;
+  background: var(--tk-ana);
+  color: var(--tk-ana-uzeri);
+}
+
+.tk-katman .takvim-duzen__dugme--ana:hover:not(:disabled) {
+  filter: brightness(1.13);
+}
+
+.tk-katman .takvim-duzen__dugme--sade {
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-zemin);
+  color: var(--tk-metin);
+}
+
+.tk-katman .takvim-duzen__dugme--sade:hover:not(:disabled) {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+  border-color: var(--tk-vurgu);
+}
+
+.tk-katman .takvim-duzen__dugme--onay {
+  border: 1px solid color-mix(in srgb, var(--tk-ton-yesil) 35%, transparent);
+  background: color-mix(in srgb, var(--tk-ton-yesil) 16%, var(--tk-panel));
+  color: var(--tk-ton-yesil);
+}
+
+.tk-katman .takvim-duzen__dugme--onay:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tk-ton-yesil) 24%, var(--tk-panel));
+}
+
+.tk-katman .takvim-duzen__dugme--sessiz {
+  border: 0;
+  background: transparent;
+  color: var(--tk-soluk);
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.tk-katman .takvim-duzen__dugme--sessiz:hover:not(:disabled) {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+/* ===== Hızlı ekleme ===== */
+.takvim-hizli__perde {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 8, 13, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.takvim-hizli__kutu {
+  width: min(475px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-panel);
+  color: var(--tk-metin);
+  box-shadow: 0 30px 90px var(--tk-golge);
+  animation: tk-pop 0.24s ease-out;
+}
+
+.takvim-hizli__kutu > * {
+  flex-shrink: 0;
+}
+
+.takvim-hizli__baslik-cubuk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.takvim-hizli__baslik {
+  margin: 0;
+  font: 600 20px/1.28 var(--font-okuma);
+  letter-spacing: -0.5px;
+  color: var(--tk-metin);
+}
+
+.takvim-hizli__girdi {
+  width: 100%;
+  min-height: var(--tk-dokunma);
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-zemin);
+  color: var(--tk-metin);
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color var(--tk-gecis), box-shadow var(--tk-gecis);
+}
+
+.takvim-hizli__girdi:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.takvim-hizli__girdi::placeholder {
+  color: var(--tk-soluk);
+  font-weight: 500;
+}
+
+.takvim-hizli__cipler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+}
+
+.takvim-hizli__cip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.takvim-hizli__cip--yesil {
+  background: color-mix(in srgb, var(--tk-ton-yesil) 14%, var(--tk-panel));
+  color: var(--tk-ton-yesil);
+}
+
+.takvim-hizli__cip--seftali {
+  background: color-mix(in srgb, var(--tk-ton-amber) 14%, var(--tk-panel));
+  color: var(--tk-ton-amber);
+}
+
+.takvim-hizli__cip--sade {
+  background: var(--tk-katman);
+  color: var(--tk-soluk);
+}
+
+.takvim-hizli__hata {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tk-uyari) 12%, var(--tk-panel));
+  color: var(--tk-uyari);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.takvim-hizli__alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.takvim-hizli__alt-sol,
+.takvim-hizli__alt-sag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Telefonda alttan sayfa */
+@media (max-width: 639px) {
+  .takvim-hizli__perde {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .takvim-hizli__kutu {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ===== Öğe düzenleyici ===== */
+.takvim-duzen__perde {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  background: rgba(15, 8, 13, 0.64);
+  backdrop-filter: blur(4px);
+}
+
+.takvim-duzen__panel {
+  width: 460px;
+  max-width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--tk-panel);
+  color: var(--tk-metin);
+  border-left: 1px solid var(--tk-cizgi);
+  box-shadow: -12px 0 40px var(--tk-golge);
+  animation: tk-pop 0.24s ease-out;
+}
+
+.takvim-duzen__tutamac {
+  display: none;
+}
+
+.takvim-duzen__baslik-cubuk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--tk-ince);
+  flex-shrink: 0;
+}
+
+.takvim-duzen__baslik-sol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.takvim-duzen__baslik {
+  margin: 0;
+  font: 600 20px/1.28 var(--font-okuma);
+  letter-spacing: -0.5px;
+  color: var(--tk-metin);
+  overflow-wrap: anywhere;
+}
+
+.tk-katman .takvim-duzen__kapat {
+  min-width: var(--tk-dokunma);
+  min-height: var(--tk-dokunma);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 0;
+  background: transparent;
+  color: var(--tk-metin);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--tk-gecis), color var(--tk-gecis);
+}
+
+.tk-katman .takvim-duzen__kapat:hover {
+  background: var(--tk-katman);
+  color: var(--tk-vurgu);
+}
+
+.takvim-duzen__oneri-not {
+  margin: 12px 20px 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 2px dashed var(--tk-vurgu);
+  background: color-mix(in srgb, var(--tk-vurgu) 9%, var(--tk-panel));
+  color: var(--tk-vurgu);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.takvim-duzen__govde {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.takvim-duzen__hata {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tk-uyari) 12%, var(--tk-panel));
+  color: var(--tk-uyari);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.takvim-duzen__cakisma {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tk-uyari) 12%, var(--tk-panel));
+  border: 1px solid color-mix(in srgb, var(--tk-uyari) 35%, transparent);
+  color: var(--tk-uyari);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.takvim-duzen__not {
+  margin: 0;
+  font-size: 12px;
+  color: var(--tk-soluk);
+  line-height: 1.45;
+}
+
+.takvim-duzen__bilgi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--tk-zemin);
+  border: 1px solid var(--tk-ince);
+  font-size: 13px;
+  color: var(--tk-soluk);
+}
+
+.takvim-duzen__bilgi strong {
+  color: var(--tk-metin);
+}
+
+.takvim-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.takvim-alan__etiket {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tk-soluk);
+}
+
+.takvim-girdi,
+.takvim-secim,
+.takvim-metin-alani {
+  width: 100%;
+  min-height: var(--tk-dokunma);
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-zemin);
+  color: var(--tk-metin);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color var(--tk-gecis), box-shadow var(--tk-gecis);
+}
+
+.takvim-secim option {
+  background: var(--tk-panel);
+  color: var(--tk-metin);
+}
+
+.takvim-metin-alani {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.takvim-girdi:focus-visible,
+.takvim-secim:focus-visible,
+.takvim-metin-alani:focus-visible {
+  outline: 2px solid var(--tk-vurgu);
+  outline-offset: 2px;
+}
+
+.takvim-girdi:disabled,
+.takvim-secim:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.takvim-ikili {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.takvim-uclu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Süre hazır seçenekleri */
+.takvim-sure-secici {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tk-katman .takvim-sure-dugme {
+  min-height: var(--tk-dokunma);
+  min-width: 48px;
+  padding: 0 10px;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-zemin);
+  color: var(--tk-metin);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--tk-gecis), border-color var(--tk-gecis), color var(--tk-gecis);
+}
+
+.tk-katman .takvim-sure-dugme:hover {
+  background: var(--tk-katman);
+  border-color: var(--tk-vurgu);
+  color: var(--tk-vurgu);
+}
+
+.tk-katman .takvim-sure-dugme--secili,
+.tk-katman .takvim-sure-dugme--secili:hover {
+  background: color-mix(in srgb, var(--tk-vurgu) 14%, var(--tk-panel));
+  border-color: var(--tk-vurgu);
+  color: var(--tk-vurgu);
+}
+
+.takvim-sure-serbest {
+  width: 96px;
+  min-height: var(--tk-dokunma);
+}
+
+/* Adımlar */
+.takvim-adimlar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.takvim-adim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.takvim-adim__isaret {
+  min-width: var(--tk-dokunma);
+  min-height: var(--tk-dokunma);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.takvim-adim__isaret input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--tk-ana);
+  cursor: pointer;
+}
+
+.takvim-adim__girdi {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.takvim-adim__girdi--tamam {
+  text-decoration: line-through;
+  opacity: 0.62;
+}
+
+.tk-katman .takvim-adim__sil {
+  min-width: var(--tk-dokunma);
+  min-height: var(--tk-dokunma);
+  padding: 0;
+  border-radius: var(--tk-yaricap-dugme);
+  border: 1px solid var(--tk-cizgi);
+  background: var(--tk-zemin);
+  color: var(--tk-uyari);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.takvim-adim__yeni {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Onay / Kapsam kutusu */
+.takvim-duzen__onay {
+  margin: 0 20px 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--tk-ton-amber) 45%, var(--tk-cizgi));
+  background: color-mix(in srgb, var(--tk-ton-amber) 12%, var(--tk-panel));
+  color: var(--tk-metin);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.takvim-duzen__onay-metin {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.takvim-duzen__onay-dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.takvim-duzen__alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-top: 1px solid var(--tk-ince);
+  background: var(--tk-panel);
+  flex-shrink: 0;
+}
+
+.takvim-duzen__alt-sol,
+.takvim-duzen__alt-sag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tk-katman .takvim-duzen__sil-dugme {
+  color: var(--tk-uyari);
+  border-color: color-mix(in srgb, var(--tk-uyari) 40%, var(--tk-cizgi));
+}
+
+.tk-katman .takvim-duzen__sil-dugme:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tk-uyari) 12%, var(--tk-panel));
+  color: var(--tk-uyari);
+  border-color: var(--tk-uyari);
+}
+
+/* <900 px: alttan açılan sayfa */
+@media (max-width: 899px) {
+  .takvim-duzen__perde {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .takvim-duzen__panel {
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    border-left: none;
+    border-top: 1px solid var(--tk-cizgi);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -10px 32px var(--tk-golge);
+  }
+
+  .takvim-duzen__tutamac {
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--tk-cizgi);
+    margin: 10px auto 2px;
+    flex-shrink: 0;
+  }
+
+  .takvim-duzen__alt {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 480px) {
+  .takvim-uclu {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .takvim-ikili {
+    grid-template-columns: 1fr;
+  }
+}

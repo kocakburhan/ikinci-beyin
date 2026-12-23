@@ -1,0 +1,318 @@
+.ib-okuyucu {
+  --oku-zemin: #fffbf8;
+  --oku-yuzey: #ffffff;
+  --oku-yuzey-yumusak: #fbf4f1;
+  --oku-metin: #3a2a32;
+  --oku-ikincil: #766069;
+  --oku-cizgi: #f1e1e4;
+  --oku-ince-cizgi: #f7ebec;
+  --oku-vurgu: #8e2c48;
+  --oku-vurgu-hover: #6c1f35;
+  --oku-wiki-altcizgi: #f2bcca;
+  --oku-atif-zemin: #fbe3ea;
+  --oku-atif-metin: #8e2c48;
+  --oku-seftali-zemin: #fdebd8;
+  --oku-seftali-metin: #94501c;
+  --oku-seftali-kart-zemin: #fff5ec;
+  --oku-seftali-kart-cizgi: #f4d7be;
+  --oku-yesil-zemin: #eef7e5;
+  --oku-yesil-cizgi: #8cc06c;
+  --oku-yesil-metin: #2c4419;
+  --oku-hata-zemin: #fde8e8;
+  --oku-hata-cizgi: #e5a39c;
+  --oku-hata-metin: #b0352a;
+  --oku-kod-zemin: #f5ece8;
+
+  background-color: var(--oku-zemin);
+  color: var(--oku-metin);
+  font-family: var(--font-okuma, 'Literata', Georgia, serif);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.ib-okuyucu[data-okuma-tema='sepya'] {
+  --oku-zemin: #f3e9d6;
+  --oku-yuzey: #faf3e4;
+  --oku-yuzey-yumusak: #ebdEC4;
+  --oku-metin: #5a4630;
+  --oku-ikincil: #7e674c;
+  --oku-cizgi: #dfd0b4;
+  --oku-ince-cizgi: #e8dcc4;
+  --oku-vurgu: #853143;
+  --oku-vurgu-hover: #662231;
+  --oku-wiki-altcizgi: #d296a4;
+  --oku-atif-zemin: #e9d7be;
+  --oku-atif-metin: #772c3d;
+  --oku-seftali-zemin: #eddac0;
+  --oku-seftali-metin: #82491b;
+  --oku-seftali-kart-zemin: #f7ebd7;
+  --oku-seftali-kart-cizgi: #dfc5a0;
+  --oku-yesil-zemin: #e6ecd9;
+  --oku-yesil-cizgi: #7aa362;
+  --oku-yesil-metin: #334a22;
+  --oku-hata-zemin: #f3ded9;
+  --oku-hata-cizgi: #c9867d;
+  --oku-hata-metin: #962f25;
+  --oku-kod-zemin: #e9ddc7;
+}
+
+.ib-okuyucu[data-okuma-tema='koyu'] {
+  --oku-zemin: #1e1719;
+  --oku-yuzey: #2a2024;
+  --oku-yuzey-yumusak: #241b1e;
+  --oku-metin: #f3e7ea;
+  --oku-ikincil: #c4aeb6;
+  --oku-cizgi: #3d2f35;
+  --oku-ince-cizgi: #352930;
+  --oku-vurgu: #f2a7ba;
+  --oku-vurgu-hover: #f7c6d3;
+  --oku-wiki-altcizgi: #8a4a5c;
+  --oku-atif-zemin: #4a2733;
+  --oku-atif-metin: #f2a7ba;
+  --oku-seftali-zemin: #45311f;
+  --oku-seftali-metin: #f2c094;
+  --oku-seftali-kart-zemin: #3a2c22;
+  --oku-seftali-kart-cizgi: #5c4330;
+  --oku-yesil-zemin: #2c3a24;
+  --oku-yesil-cizgi: #8cc06c;
+  --oku-yesil-metin: #d5ebc5;
+  --oku-hata-zemin: #4a2424;
+  --oku-hata-cizgi: #8c4842;
+  --oku-hata-metin: #f28e82;
+  --oku-kod-zemin: #2f2428;
+}
+
+.ib-okuyucu h1,
+.ib-okuyucu h2,
+.ib-okuyucu h3,
+.ib-okuyucu h4,
+.ib-okuyucu h5,
+.ib-okuyucu h6 {
+  font-family: var(--font-arayuz, 'Nunito', system-ui, sans-serif);
+  color: var(--oku-metin);
+  line-height: 1.25;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.ib-okuyucu h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 0;
+}
+
+.ib-okuyucu h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.ib-okuyucu h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.ib-okuyucu h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ib-okuyucu p {
+  margin: 0 0 1rem;
+}
+
+.ib-okuyucu p:last-child {
+  margin-bottom: 0;
+}
+
+.ib-okuyucu a {
+  color: var(--oku-vurgu);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ib-okuyucu a:hover {
+  color: var(--oku-vurgu-hover);
+}
+
+.ib-okuyucu ul,
+.ib-okuyucu ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.ib-okuyucu ul {
+  list-style-type: disc;
+}
+
+.ib-okuyucu ol {
+  list-style-type: decimal;
+}
+
+.ib-okuyucu li {
+  margin-bottom: 0.35rem;
+}
+
+.ib-okuyucu blockquote {
+  margin: 1.1rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 3px solid var(--oku-wiki-altcizgi);
+  background-color: var(--oku-yuzey-yumusak);
+  border-radius: 0 12px 12px 0;
+  color: var(--oku-metin);
+}
+
+.ib-okuyucu code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background-color: var(--oku-kod-zemin);
+  padding: 0.12em 0.38em;
+  border-radius: 6px;
+}
+
+.ib-okuyucu pre {
+  margin: 1rem 0;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--oku-kod-zemin);
+  border: 1px solid var(--oku-cizgi);
+  border-radius: 14px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.ib-okuyucu pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.ib-okuyucu hr {
+  border: 0;
+  border-top: 1px solid var(--oku-cizgi);
+  margin: 1.5rem 0;
+}
+
+.ib-okuyucu table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  font-family: var(--font-arayuz, 'Nunito', system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.45;
+  border: 1px solid var(--oku-cizgi);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ib-okuyucu th,
+.ib-okuyucu td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--oku-ince-cizgi);
+}
+
+.ib-okuyucu th {
+  background-color: var(--oku-yuzey-yumusak);
+  font-weight: 700;
+}
+
+/* Satır içi wiki bağlantısı */
+.ib-wiki-baglanti {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--oku-metin);
+  border-bottom: 2px solid var(--oku-wiki-altcizgi);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ib-wiki-baglanti:hover {
+  background-color: var(--oku-atif-zemin);
+  border-bottom-color: var(--oku-vurgu);
+}
+
+.ib-wiki-baglanti[data-eksik='true'] {
+  color: var(--oku-ikincil);
+  border-bottom: 2px dashed var(--oku-ikincil);
+}
+
+/* Satır içi atıf çipi */
+.ib-atif-cipi {
+  font-family: var(--font-arayuz, 'Nunito', system-ui, sans-serif);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  padding: 1px 8px;
+  margin: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--oku-atif-zemin);
+  color: var(--oku-atif-metin);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ib-atif-cipi:hover {
+  filter: brightness(0.95);
+}
+
+/* [@genel] çipi */
+.ib-genel-cipi {
+  font-family: var(--font-arayuz, 'Nunito', system-ui, sans-serif);
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  padding: 2px 9px;
+  margin: 0;
+  border-radius: 8px;
+  background-color: var(--oku-seftali-zemin);
+  color: var(--oku-seftali-metin);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Blok kartları ortak kabuk */
+.ib-blok-kart {
+  font-family: var(--font-arayuz, 'Nunito', system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.5;
+  background-color: var(--oku-yuzey);
+  border: 1px solid var(--oku-cizgi);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin: 1.25rem 0;
+  color: var(--oku-metin);
+}
+
+.ib-blok-baslik {
+  margin: 0 0 10px;
+  font-family: var(--font-arayuz, 'Nunito', system-ui, sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--oku-metin);
+}
+
+.ib-blok-kaynak {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--oku-ince-cizgi);
+  font-size: 13px;
+  color: var(--oku-ikincil);
+}
+
+/* Kart ve balon içinde: kabın zeminini ve yazı ölçüsünü kullan. */
+.ib-okuyucu.ib-gomulu {
+  background-color: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1.6;
+}

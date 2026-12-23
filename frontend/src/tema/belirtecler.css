@@ -1,0 +1,103 @@
+:root,
+[data-tema='acik'] {
+  color-scheme: light;
+
+  /* Ana yüzeyler ve metinler (Main.dc.html) */
+  --renk-zemin: #FBF4F1;
+  --renk-yuzey: #FFFFFF;
+  --renk-metin: #3A2A32;
+  --renk-ikincil: #766069;
+  --renk-cizgi: #F1E1E4;
+  --renk-ince-cizgi: #F7EBEC;
+
+  /* Bordo ve bağlantılar */
+  --renk-bordo: #8E2C48;
+  --renk-bordo-hover: #6C1F35;
+  --renk-bordo-uzeri: #FFFFFF;
+  --renk-baglanti: #8E2C48;
+  --renk-baglanti-hover: #6C1F35;
+
+  /* Pastel vurgular ve durumlar */
+  --renk-toz-pembe: #FBE3EA;
+  --renk-toz-pembe-metin: #8E2C48;
+  --renk-fistik: #A6D08A;
+  --renk-onay-zemin: #B5D99A;
+  --renk-onay-metin: #2C4419;
+  --renk-yesil-metin: #4A7A2C;
+  --renk-yesil-kart-zemin: #F0F7E8;
+  --renk-yesil-kart-cizgi: #D9EBC9;
+
+  --renk-seftali: #FDEBD8;
+  --renk-seftali-metin: #94501C;
+  --renk-seftali-kart-zemin: #FFF1E4;
+  --renk-seftali-kart-cizgi: #F6DCC4;
+
+  --renk-pembe-kart-zemin: #FDEDF1;
+  --renk-pembe-kart-cizgi: #F5D3DC;
+
+  /* Hata (Gelen.dc.html) */
+  --renk-hata: #B0352A;
+  --renk-hata-zemin: #FDE8E8;
+
+  /* Bileşen özel tonları (Ayarlar.dc.html, Main.dc.html) */
+  --renk-anahtar-pasif: #EFDCE0;
+  --renk-anahtar-topuz: #FFFFFF;
+  --renk-maskot-zemin: #FBE0E8;
+  --renk-maskot-govde: #A9D18E;
+  --renk-maskot-yuz: #3A2A32;
+
+  /* Köşe yarıçapları ve dokunma hedefi */
+  --yaricap-kart: 18px;
+  --yaricap-dugme: 14px;
+  --yaricap-dugme-kucuk: 12px;
+  --yaricap-cip: 999px;
+  --dokunma-en-az: 44px;
+}
+
+[data-tema='koyu'] {
+  color-scheme: dark;
+
+  /* Ana yüzeyler ve metinler (Main-Koyu.dc.html) */
+  --renk-zemin: #1E1719;
+  --renk-yuzey: #2A2024;
+  --renk-metin: #F3E7EA;
+  --renk-ikincil: #C4AEB6;
+  --renk-cizgi: #3D2F35;
+  --renk-ince-cizgi: #352930;
+
+  /* Bordo ve bağlantılar */
+  --renk-bordo: #B0405F;
+  --renk-bordo-hover: #C25170;
+  --renk-bordo-uzeri: #FFFFFF;
+  --renk-baglanti: #F2A7BA;
+  --renk-baglanti-hover: #F7C6D3;
+
+  /* Pastel vurgular ve durumlar */
+  --renk-toz-pembe: #4A2733;
+  --renk-toz-pembe-metin: #F2A7BA;
+  --renk-fistik: #8FBF73;
+  --renk-onay-zemin: #B5D99A;
+  --renk-onay-metin: #2C4419;
+  --renk-yesil-metin: #B5D99A;
+  --renk-yesil-kart-zemin: #28321F;
+  --renk-yesil-kart-cizgi: #3E5130;
+
+  --renk-seftali: #45311F;
+  --renk-seftali-metin: #F2C094;
+  --renk-seftali-kart-zemin: #3A2C22;
+  --renk-seftali-kart-cizgi: #5C4330;
+
+  --renk-pembe-kart-zemin: #3E2730;
+  --renk-pembe-kart-cizgi: #5E3A47;
+
+  /* Hata (Gelen-Koyu.dc.html) */
+  --renk-hata: #F28E82;
+  --renk-hata-zemin: #4A2424;
+
+  /* Bileşen özel tonları (Ayarlar-Koyu.dc.html, Main-Koyu.dc.html) */
+  --renk-anahtar-pasif: #45363C;
+  --renk-anahtar-topuz: #2A2024;
+  --renk-maskot-zemin: #4A2733;
+  --renk-maskot-govde: #A9D18E;
+  --renk-maskot-yuz: #2A1E23;
+}
